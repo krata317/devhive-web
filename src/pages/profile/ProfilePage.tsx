@@ -115,10 +115,16 @@ export function ProfilePage() {
   const hiddenStats = data.stats.followers === null || data.stats.following === null;
 
   const tabs = [
-    { value: 'posts', label: 'Posts' },
-    { value: 'followers', label: 'Followers' },
-    { value: 'following', label: 'Following' },
-  ] as const;
+    { value: 'posts' as const, label: 'Posts' },
+    ...(data.stats.followers !== null
+      ? [{ value: 'followers' as const, label: 'Followers' }]
+      : []),
+    ...(data.stats.following !== null
+      ? [{ value: 'following' as const, label: 'Following' }]
+      : []),
+  ];
+  // A bookmarked link to a hidden tab falls back to posts instead of showing an error.
+  const activeTab = tabs.some((item) => item.value === tab) ? tab : 'posts';
 
   const selectTab = (next: string) => {
     const search = new URLSearchParams(params);
@@ -252,10 +258,10 @@ export function ProfilePage() {
               key={item.value}
               type="button"
               onClick={() => selectTab(item.value)}
-              aria-current={tab === item.value ? 'page' : undefined}
+              aria-current={activeTab === item.value ? 'page' : undefined}
               className={cn(
                 'focus-ring whitespace-nowrap border-b-2 px-3 py-2.5 text-[13.5px] font-medium transition-colors',
-                tab === item.value
+                activeTab === item.value
                   ? 'border-accent text-ink'
                   : 'border-transparent text-muted hover:border-lineStrong hover:text-ink',
               )}
@@ -266,9 +272,13 @@ export function ProfilePage() {
         </nav>
       </div>
 
-      {tab === 'posts' ? <ProfilePosts username={data.username} /> : null}
-      {tab === 'followers' ? <ProfileDirectory username={data.username} kind="followers" /> : null}
-      {tab === 'following' ? <ProfileDirectory username={data.username} kind="following" /> : null}
+      {activeTab === 'posts' ? <ProfilePosts username={data.username} /> : null}
+      {activeTab === 'followers' ? (
+        <ProfileDirectory username={data.username} kind="followers" />
+      ) : null}
+      {activeTab === 'following' ? (
+        <ProfileDirectory username={data.username} kind="following" />
+      ) : null}
 
       <Modal
         open={blockOpen}
@@ -428,9 +438,9 @@ function ProfileDirectory({
 function DeletedProfile() {
   return (
     <div className="space-y-5">
-      <PageHeader title="Squashed Bug" eyebrow="Deleted account" />
+      <PageHeader title="Developer 404" eyebrow="Deleted account" />
       <div className={cn('card flex flex-col items-center px-6 py-14 text-center')}>
-        <Avatar name="Squashed Bug" size="lg" />
+        <Avatar name="Developer 404" size="lg" />
         <p className="mt-4 text-[14.5px] font-medium text-ink">This account was deleted</p>
         <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-muted">
           Posts written by this account stay visible, but the author is anonymised and no profile

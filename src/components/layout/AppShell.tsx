@@ -7,7 +7,7 @@ import { ConnectionBanner } from './ConnectionBanner';
 import { useAuth } from '@/providers/AuthProvider';
 import { AccountHoldPage } from '@/pages/account/AccountHoldPage';
 
-const SIDEBAR_KEY = 'bnb.sidebar.v1';
+const SIDEBAR_KEY = 'devhive.sidebar.v1';
 
 export function AppShell() {
   const { pendingDeletion } = useAuth();

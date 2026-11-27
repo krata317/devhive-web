@@ -108,7 +108,7 @@ export function RepostDialog({ post, open, onClose }: RepostDialogProps) {
           label="Add a note"
           htmlFor="repost-note"
           optional
-          hint="Plain text. Formatting is not available on repost notes."
+          hint="Plain text."
         >
           <Textarea
             id="repost-note"

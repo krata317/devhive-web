@@ -1,13 +1,15 @@
 import type { ApiErrorBody } from './types';
 
-const DEFAULT_BASE_URL = 'http://localhost:4000/api/v1';
+// Relative by default: the API is served from the same origin as the site. Set
+// VITE_API_BASE_URL only for a deployment that splits the two.
+const DEFAULT_BASE_URL = '/api/v1';
 
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? DEFAULT_BASE_URL).replace(
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_BASE_URL).replace(
   /\/+$/,
   '',
 );
 
-export const UNAUTHORIZED_EVENT = 'bnb:unauthorized';
+export const UNAUTHORIZED_EVENT = 'devhive:unauthorized';
 
 export type AuthScope = 'user' | 'admin' | 'none';
 
@@ -44,7 +46,7 @@ export class ApiError extends Error {
 
 /** The request never reached the server, or the connection dropped. */
 export class NetworkError extends Error {
-  constructor(message = 'We could not reach Buzz and Bugs. Check your connection and try again.') {
+  constructor(message = 'We could not reach DevHive. Check your connection and try again.') {
     super(message);
     this.name = 'NetworkError';
   }
@@ -67,8 +69,8 @@ export function errorMessage(error: unknown): string {
 const UNSAFE_METHODS = new Set(['POST', 'PATCH', 'DELETE']);
 
 const CSRF_COOKIE: Record<Exclude<AuthScope, 'none'>, string> = {
-  user: 'bnb_csrf',
-  admin: 'bnb_admin_csrf',
+  user: 'devhive_csrf',
+  admin: 'devhive_admin_csrf',
 };
 
 function readCookie(name: string): string | null {
@@ -98,7 +100,10 @@ export interface RequestOptions {
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const method = options.method ?? 'GET';
   const scope = options.scope ?? 'user';
-  const url = new URL(`${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`);
+  const url = new URL(
+    `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`,
+    window.location.origin,
+  );
 
   if (options.query) {
     for (const [key, value] of Object.entries(options.query)) {
@@ -183,3 +188,30 @@ export const api = {
   delete: <T>(path: string, options: Omit<RequestOptions, 'method' | 'body'> = {}) =>
     request<T>(path, { ...options, method: 'DELETE' }),
 };
+
+/** Fetches a file with the session cookie and hands it to the browser as a download. */
+export async function downloadFile(path: string, filename: string): Promise<void> {
+  const url = new URL(`${API_BASE_URL}${path}`, window.location.origin);
+  const response = await fetch(url.toString(), {
+    credentials: 'include',
+    headers: { accept: 'application/json' },
+  });
+
+  if (!response.ok) {
+    throw new ApiError(
+      response.status,
+      `HTTP_${response.status}`,
+      statusFallback(response.status),
+    );
+  }
+
+  const blob = await response.blob();
+  const href = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(href);
+}

@@ -1,4 +1,4 @@
-/** Shapes returned by the Buzz and Bugs API. Kept in one place so the UI never guesses. */
+/** Shapes returned by the DevHive API. Kept in one place so the UI never guesses. */
 
 export interface ApiEnvelope<T> {
   data: T;
@@ -8,9 +8,7 @@ export interface PageMeta {
   nextCursor?: string | null;
   hasMore?: boolean;
   limit?: number;
-  offset?: number;
   total?: number;
-  seed?: string;
 }
 
 export interface PageEnvelope<T> {

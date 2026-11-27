@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { KeyRound, LogOut, Trash2, UserX } from 'lucide-react';
+import { Download, KeyRound, LogOut, Trash2, UserX } from 'lucide-react';
 import { authApi, errorMessage, isApiError } from '@/lib/api';
 import { queryKeys } from '@/features/queryKeys';
 import { useAuth } from '@/providers/AuthProvider';
 import { useBlockedUsers, useBlock } from '@/features/users/queries';
-import { validatePassword } from '@/lib/validation';
+import { validateEmail, validatePassword } from '@/lib/validation';
 import { useToast } from '@/providers/ToastProvider';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
@@ -30,6 +30,18 @@ export function AccountSettings() {
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteCode, setDeleteCode] = useState('');
   const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const [emailStep, setEmailStep] = useState<'idle' | 'code'>('idle');
+  const [newEmail, setNewEmail] = useState('');
+  const [emailCode, setEmailCode] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
+
+  const requestEmailChange = useMutation({ mutationFn: authApi.requestEmailChange });
+  const completeEmailChange = useMutation({
+    mutationFn: (input: { email: string; code: string }) =>
+      authApi.completeEmailChange(input.email, input.code),
+  });
 
   const blocked = useBlockedUsers();
   const block = useBlock();
@@ -87,8 +99,149 @@ export function AccountSettings() {
     });
   };
 
+  const submitEmailRequest = () => {
+    const validation = validateEmail(newEmail);
+    if (validation) {
+      setEmailError(validation);
+      return;
+    }
+    setEmailError(null);
+    requestEmailChange.mutate(newEmail.trim().toLowerCase(), {
+      onSuccess: () => {
+        setEmailStep('code');
+        toast.push({
+          title: 'Code sent',
+          description: 'Enter the six-digit code we sent to the new address.',
+          tone: 'success',
+        });
+      },
+      onError: (error) => setEmailError(errorMessage(error)),
+    });
+  };
+
+  const submitEmailCode = () => {
+    if (!/^\d{6}$/.test(emailCode.trim())) {
+      setEmailError('Enter the six-digit code from the new inbox.');
+      return;
+    }
+    setEmailError(null);
+    completeEmailChange.mutate(
+      { email: newEmail.trim().toLowerCase(), code: emailCode.trim() },
+      {
+        onSuccess: (data) => {
+          setEmailStep('idle');
+          setNewEmail('');
+          setEmailCode('');
+          toast.push({ title: 'Email updated', description: data.email, tone: 'success' });
+          void queryClient.invalidateQueries({ queryKey: queryKeys.me });
+        },
+        onError: (error) => setEmailError(errorMessage(error)),
+      },
+    );
+  };
+
+  const exportData = async () => {
+    if (!me) return;
+    setExporting(true);
+    try {
+      await authApi.exportData(me.user.username);
+      toast.push({
+        title: 'Download started',
+        description: 'Your data is on its way.',
+        tone: 'success',
+      });
+    } catch (error) {
+      toast.push({
+        title: 'Could not export your data',
+        description: errorMessage(error),
+        tone: 'error',
+      });
+    } finally {
+      setExporting(false);
+    }
+  };
+
   return (
     <div className="space-y-4">
+      <SettingsCard
+        title="Email address"
+        description="Used to sign in and to receive security codes."
+      >
+        <div className="space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-line bg-raised/50 px-3 py-2.5">
+            <div className="min-w-0">
+              <p className="truncate font-mono text-[12.5px] text-ink">{me?.user.email}</p>
+              <p className="text-[11px] text-subtle">Current address</p>
+            </div>
+          </div>
+
+          {emailStep === 'idle' ? (
+            <>
+              <Field
+                label="New email address"
+                htmlFor="new-email"
+                hint="We send a code to the new address. Nothing changes until you confirm it."
+              >
+                <Input
+                  id="new-email"
+                  type="email"
+                  value={newEmail}
+                  autoComplete="email"
+                  onChange={(event) => {
+                    setNewEmail(event.target.value);
+                    setEmailError(null);
+                  }}
+                />
+              </Field>
+
+              {emailError ? <InlineError>{emailError}</InlineError> : null}
+
+              <Button
+                variant="secondary"
+                loading={requestEmailChange.isPending}
+                onClick={submitEmailRequest}
+              >
+                Send code
+              </Button>
+            </>
+          ) : (
+            <>
+              <Field label={`Code sent to ${newEmail}`} htmlFor="email-code">
+                <Input
+                  id="email-code"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={emailCode}
+                  autoComplete="one-time-code"
+                  onChange={(event) => {
+                    setEmailCode(event.target.value.replace(/\D/g, ''));
+                    setEmailError(null);
+                  }}
+                />
+              </Field>
+
+              {emailError ? <InlineError>{emailError}</InlineError> : null}
+
+              <div className="flex flex-wrap gap-2">
+                <Button loading={completeEmailChange.isPending} onClick={submitEmailCode}>
+                  Confirm change
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setEmailStep('idle');
+                    setEmailCode('');
+                    setEmailError(null);
+                  }}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+      </SettingsCard>
+
       <SettingsCard
         title="Password"
         description="Changing your password signs out every active session, including this one."
@@ -214,6 +367,26 @@ export function AccountSettings() {
         ) : null}
       </SettingsCard>
 
+      <SettingsCard
+        title="Your data"
+        description="Download a copy of everything this account stores, as a JSON file."
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="max-w-md text-[12.5px] leading-relaxed text-muted">
+            Posts, replies, votes, follows, blocks, settings and moderation history. Nothing about
+            other people beyond their usernames.
+          </p>
+          <Button
+            variant="secondary"
+            iconLeft={<Download size={14} />}
+            loading={exporting}
+            onClick={() => void exportData()}
+          >
+            Download my data
+          </Button>
+        </div>
+      </SettingsCard>
+
       <SettingsCard title="Session" description="Sign out of this browser.">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-[12.5px] text-muted">
@@ -236,7 +409,7 @@ export function AccountSettings() {
       <SettingsCard
         tone="danger"
         title="Delete account"
-        description="Deletion starts a seven-day recovery window. After that, posts are anonymised as Squashed Bug and personal data is removed."
+        description="Deletion starts a seven-day recovery window. After that, posts are anonymised as Developer 404 and personal data is removed."
       >
         {deleteStep === 'idle' ? (
           <div className="space-y-3">

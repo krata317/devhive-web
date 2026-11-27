@@ -23,7 +23,8 @@ import { Menu, Modal } from '@/components/ui/overlay';
 import { RichText } from '@/components/posts/RichText';
 import { RepostQuote } from '@/components/posts/RepostQuote';
 import { VoteControl } from '@/components/posts/VoteControl';
-import { ShareButton } from '@/components/posts/ShareButton';
+import { ShareButton } from '@/components/share/ShareButton';
+import { postShareUrl } from '@/lib/share';
 import { ReplyComposer } from '@/components/posts/ReplyComposer';
 import { ReplyThread } from '@/components/posts/ReplyThread';
 import { ReportDialog } from '@/components/posts/ReportDialog';
@@ -215,7 +216,7 @@ export function PostPage() {
             Repost
           </button>
 
-          <ShareButton postId={data.id} title={data.title} className="h-8 px-2.5" />
+          <ShareButton url={postShareUrl(data.id)} title={data.title} className="h-8 px-2.5" />
         </footer>
       </article>
 

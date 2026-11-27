@@ -1,7 +1,7 @@
 import type { AccentColor, DisplayMode, RichTextDoc } from './api/types';
 import { isRichTextDoc } from './richText';
 
-const THEME_KEY = 'bnb.theme.v1';
+const THEME_KEY = 'devhive.theme.v1';
 
 export interface ThemePreference {
   mode: DisplayMode;
@@ -60,9 +60,9 @@ export interface ComposerDraft {
 }
 
 export const draftKeys = {
-  newPost: 'bnb.draft.post.v1',
-  editPost: (id: string) => `bnb.draft.edit.${id}.v1`,
-  reply: (postId: string) => `bnb.draft.reply.${postId}.v1`,
+  newPost: 'devhive.draft.post.v1',
+  editPost: (id: string) => `devhive.draft.edit.${id}.v1`,
+  reply: (postId: string) => `devhive.draft.reply.${postId}.v1`,
 };
 
 export function readDraft(key: string): ComposerDraft | null {

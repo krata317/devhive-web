@@ -1,4 +1,4 @@
-import { api } from './client';
+import { api, downloadFile } from './client';
 import type { ApiEnvelope, LoginResponse, MeResponse, SessionInfo } from './types';
 
 export const authApi = {
@@ -123,4 +123,16 @@ export const authApi = {
     api
       .post<ApiEnvelope<{ status: string }>>('/auth/account-deletion/cancel')
       .then((response) => response.data),
+
+  requestEmailChange: (email: string) =>
+    api
+      .post<ApiEnvelope<{ status: string }>>('/auth/email/request', { email })
+      .then((response) => response.data),
+
+  completeEmailChange: (email: string, code: string) =>
+    api
+      .post<ApiEnvelope<{ email: string }>>('/auth/email/complete', { email, code })
+      .then((response) => response.data),
+
+  exportData: (username: string) => downloadFile('/auth/export', `devhive-${username}.json`),
 };

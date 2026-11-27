@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   type ReactNode,
@@ -29,6 +30,8 @@ const MODAL_SIZES = {
 
 export function Modal({ open, onClose, title, description, children, footer, size = 'md' }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Several dialogs can be mounted at once (one per card), so the heading id must be unique.
+  const titleId = useId();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -52,7 +55,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
     <dialog
       ref={ref}
       onClose={onClose}
-      aria-labelledby="modal-title"
+      aria-labelledby={titleId}
       className={cn(
         'w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface p-0 text-ink shadow-lift',
         'open:animate-scale-in',
@@ -61,7 +64,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
     >
       <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
         <div className="min-w-0">
-          <h2 id="modal-title" className="text-[15px] font-semibold tracking-tight">
+          <h2 id={titleId} className="text-[15px] font-semibold tracking-tight">
             {title}
           </h2>
           {description ? (

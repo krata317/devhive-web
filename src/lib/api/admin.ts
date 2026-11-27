@@ -16,12 +16,33 @@ import type {
 
 const scope = 'admin' as const;
 
+/** The single operator account. The backend fixes this username. */
+export const ADMIN_USERNAME = 'DevHiveAdmin';
+
 export const adminApi = {
   login: (username: string, password: string) =>
     api
       .post<ApiEnvelope<{ admin: AdminIdentity; expiresAt: string }>>(
         '/admin/auth/login',
         { username, password },
+        { scope: 'none' },
+      )
+      .then((response) => response.data),
+
+  requestPasswordReset: () =>
+    api
+      .post<ApiEnvelope<{ status: string }>>(
+        '/admin/auth/password/request',
+        undefined,
+        { scope: 'none' },
+      )
+      .then((response) => response.data),
+
+  completePasswordReset: (code: string, newPassword: string) =>
+    api
+      .post<ApiEnvelope<{ status: string }>>(
+        '/admin/auth/password/complete',
+        { code, newPassword },
         { scope: 'none' },
       )
       .then((response) => response.data),

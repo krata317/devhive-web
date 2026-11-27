@@ -5,6 +5,6 @@ export { usersApi } from './users';
 export { externalApi, type ExternalKind } from './external';
 export { notificationsApi } from './notifications';
 export { settingsApi } from './settings';
-export { adminApi } from './admin';
+export { adminApi, ADMIN_USERNAME } from './admin';
 export { appealsApi } from './appeals';
 export type * from './types';

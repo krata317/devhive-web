@@ -214,7 +214,7 @@ function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-[11.5px] text-subtle sm:flex-row sm:items-center sm:justify-between">
-          <span>© {year} Buzz and Bugs</span>
+          <span>© {year} DevHive</span>
           <span>News, events, trending items and podcasts link to their original publishers.</span>
         </div>
       </div>

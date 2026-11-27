@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Copy,
   Flag,
-  Link2,
   MessageSquare,
   MoreHorizontal,
   Repeat2,
@@ -21,7 +19,8 @@ import { Badge } from '@/components/ui/feedback';
 import { Button } from '@/components/ui/Button';
 import { Menu, Modal } from '@/components/ui/overlay';
 import { VoteControl } from './VoteControl';
-import { ShareButton } from './ShareButton';
+import { ShareButton } from '@/components/share/ShareButton';
+import { postShareUrl } from '@/lib/share';
 import { RepostQuote } from './RepostQuote';
 import { ReportDialog } from './ReportDialog';
 import { RepostDialog } from './RepostDialog';
@@ -45,16 +44,6 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
   const isOwner = Boolean(user && post.author.id === user.id);
   const authorHref = post.author.username ? `/users/${post.author.username}` : '/users/deleted';
 
-  const copyLink = async () => {
-    const url = `${window.location.origin}/posts/${post.id}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.push({ title: 'Link copied', tone: 'success' });
-    } catch {
-      toast.push({ title: 'Could not copy the link', tone: 'error' });
-    }
-  };
-
   const menuItems = [
     ...(isOwner
       ? [
@@ -75,11 +64,6 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
           },
         ]
       : []),
-    {
-      label: 'Copy link',
-      icon: <Link2 size={13} />,
-      onSelect: () => void copyLink(),
-    },
   ];
 
   return (
@@ -118,11 +102,13 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
         </div>
 
         <div className="ml-auto flex items-center gap-0.5">
-          <Menu
-            trigger={<MoreHorizontal size={16} />}
-            triggerLabel="Post actions"
-            items={menuItems}
-          />
+          {menuItems.length > 0 ? (
+            <Menu
+              trigger={<MoreHorizontal size={16} />}
+              triggerLabel="Post actions"
+              items={menuItems}
+            />
+          ) : null}
         </div>
       </header>
 
@@ -169,16 +155,7 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
           <span className="hidden sm:inline">Repost</span>
         </button>
 
-        <ShareButton postId={post.id} title={post.title} />
-
-        <button
-          type="button"
-          onClick={() => void copyLink()}
-          className="focus-ring ml-auto hidden h-7 w-7 items-center justify-center rounded-md text-subtle opacity-0 transition-opacity hover:bg-raised hover:text-ink focus-visible:opacity-100 group-hover:opacity-100 sm:inline-flex"
-          aria-label="Copy post link"
-        >
-          <Copy size={13} aria-hidden="true" />
-        </button>
+        <ShareButton url={postShareUrl(post.id)} title={post.title} />
       </footer>
 
       {reportOpen ? (

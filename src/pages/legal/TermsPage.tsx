@@ -8,15 +8,19 @@ export function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      updated="6 November 2026"
-      intro="These terms describe what you can expect from Buzz and Bugs and what we expect from you."
+      updated="27 November 2026"
+      intro="These terms describe what you can expect from DevHive and what we expect from you."
     >
       <section>
         <h2>1. Who we are</h2>
         <p>
-          Buzz and Bugs is a community platform for developers. You can reach us at buzzandbugs.admin@gmail.com. By
-          creating an account or using the platform you agree to these terms. If you do not agree,
-          please do not use the service.
+          DevHive is a community platform for developers, operated by an individual based in India.
+          You can reach us at devhive.admin@gmail.com. By creating an account or using the platform
+          you agree to these terms. If you do not agree, please do not use the service.
+        </p>
+        <p>
+          These terms are governed by the laws of India, and the courts of India have exclusive
+          jurisdiction over any dispute arising from them.
         </p>
       </section>
 
@@ -25,6 +29,8 @@ export function TermsPage() {
         <ul>
           <li>
             You must provide a valid email address and verify it before your account is created.
+            You can change it later from Settings; the new address must be verified with a code
+            before it takes effect.
           </li>
           <li>
             Your username is permanent and public. Your display name and profile details can be
@@ -65,7 +71,7 @@ export function TermsPage() {
             scrape or automate access in a way that degrades the service for others, or circumvent
             rate limits;
           </li>
-          <li>upload malware, or content you do not have the rights to publish.</li>
+          <li>post malware, or content you do not have the rights to publish.</li>
         </ul>
       </section>
 
@@ -73,9 +79,9 @@ export function TermsPage() {
         <h2>4. Your content</h2>
         <p>
           You keep ownership of the posts, replies and profile content you publish. By publishing,
-          you grant us a non-exclusive licence to store, display and distribute that content on the
-          platform, and to include it in previews of the platform. This licence ends when the content
-          is deleted, except where content has been anonymised and retained as described below.
+          you grant us a non-exclusive licence to store and display that content on the platform.
+          This licence ends when the content is deleted, except where content has been anonymised
+          and retained as described below.
         </p>
         <p>
           You are responsible for what you publish. Do not publish personal information about other
@@ -126,7 +132,7 @@ export function TermsPage() {
         <p>
           You can request deletion from Settings at any time. Deletion begins a seven-day recovery
           window during which you can cancel by signing in again. After that window, your posts and
-          replies are anonymised under the name &ldquo;Squashed Bug&rdquo;, your profile and personal
+          replies are anonymised under the name &ldquo;Developer 404&rdquo;, your profile and personal
           data are removed, and your username is released.
         </p>
         <p>
@@ -134,8 +140,8 @@ export function TermsPage() {
           as described in section 5.
         </p>
         <p>
-          We may suspend or terminate an account that materially breaches these terms, or where
-          required by law. Where it is reasonable to do so, we will explain the reason.
+          An account that repeatedly breaches these terms collects warnings, and warnings carry
+          temporary or permanent bans. You can delete your own account at any time.
         </p>
       </section>
 
@@ -156,8 +162,8 @@ export function TermsPage() {
       <section>
         <h2>9. Changes</h2>
         <p>
-          We may update these terms as the platform changes. Material changes will be announced on
-          the platform before they take effect. Continuing to use the service after that point means
+          We may update these terms as the platform changes. Material changes will be published on
+          this page before they take effect. Continuing to use the service after that point means
           you accept the updated terms.
         </p>
       </section>
@@ -165,7 +171,7 @@ export function TermsPage() {
       <section>
         <h2>10. Contact</h2>
         <p>
-          Questions about these terms: buzzandbugs.admin@gmail.com. For privacy questions, see our{' '}
+          Questions about these terms: devhive.admin@gmail.com. For privacy questions, see our{' '}
           <Link to="/privacy">Privacy Policy</Link>.
         </p>
       </section>

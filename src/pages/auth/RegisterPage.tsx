@@ -123,7 +123,7 @@ export function RegisterPage() {
         password,
       });
       await queryClient.invalidateQueries({ queryKey: queryKeys.me });
-      toast.push({ title: 'Welcome to Buzz and Bugs', tone: 'success' });
+      toast.push({ title: 'Welcome to DevHive', tone: 'success' });
       navigate('/buzz', { replace: true });
     } catch (createError) {
       setError(errorMessage(createError));

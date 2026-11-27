@@ -26,7 +26,12 @@ export function LoginPage() {
 
   const state = location.state as { from?: string } | null;
   const requestedFrom = state?.from;
-  const from = requestedFrom && requestedFrom.startsWith('/') ? requestedFrom : '/buzz';
+  // Only a same-site path is allowed. A value like "//evil.example" also starts with "/" but
+  // browsers treat it as another host, so it must be rejected too.
+  const from =
+    requestedFrom && requestedFrom.startsWith('/') && !requestedFrom.startsWith('//')
+      ? requestedFrom
+      : '/buzz';
 
   if (isAuthenticated) return <Navigate to={from} replace />;
 

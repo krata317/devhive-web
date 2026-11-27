@@ -1,6 +1,6 @@
 {
-  "name": "Buzz and Bugs",
-  "short_name": "Buzz & Bugs",
+  "name": "DevHive",
+  "short_name": "DevHive",
   "description": "A developer community for discussion, curated reading, podcasts and events.",
   "start_url": "/",
   "display": "standalone",

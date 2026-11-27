@@ -41,7 +41,7 @@ export function AdminUsersPage() {
           <EmptyState
             compact
             title="Enter at least one character"
-            description="Results are limited to 20 accounts, newest first."
+            description="Showing the first 20 matches, newest first."
           />
         ) : null}
 

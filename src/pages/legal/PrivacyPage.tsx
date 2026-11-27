@@ -8,11 +8,15 @@ export function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="7 November 2026"
-      intro="What Buzz and Bugs collects, why it is collected, how long it is kept, and what you can ask us to do with it."
+      updated="27 November 2026"
+      intro="What DevHive collects, why it is collected, how long it is kept, and what you can ask us to do with it."
     >
       <section>
         <h2>1. What we collect</h2>
+        <p>
+          DevHive is operated by an individual based in India, who is responsible for the personal
+          data described in this policy.
+        </p>
         <ul>
           <li>
             <strong>Account data:</strong> email address, username, display name, and a password
@@ -57,14 +61,16 @@ export function PrivacyPage() {
       <section>
         <h2>3. Cookies and sessions</h2>
         <p>
-          Signing in sets two cookies. A session cookie keeps you signed in for up to 90 days and is
-          not readable by scripts. A second, readable cookie is used to protect forms against
-          cross-site request forgery; it contains no personal information. Signing out, changing your
-          password, or deleting your account invalidates the session on the server.
+          Signing in sets two cookies. A session cookie keeps you signed in, and its 90-day lifetime
+          is renewed as you use the site (at most once a day) so an active session does not expire
+          mid-visit. It is not readable by scripts. A second, readable cookie is used to protect
+          forms against cross-site request forgery; it contains no personal information. Signing
+          out, changing your password, or deleting your account invalidates the session on the
+          server.
         </p>
         <p>
-          Your theme and sidebar preferences are stored in your browser, not on our servers, unless
-          you are signed in and have chosen to save them to your account.
+          Your theme preference is stored in this browser, and saved to your account when you are
+          signed in. Sidebar state and unsent drafts stay in this browser only.
         </p>
       </section>
 
@@ -83,6 +89,11 @@ export function PrivacyPage() {
           <li>
             <strong>Fonts:</strong> typefaces are loaded from Google Fonts, which receives the
             request for the font files.
+          </li>
+          <li>
+            <strong>Link previews:</strong> when the operator enables a preview provider, the
+            address of a news article may be sent to it to fetch a title and image. This applies to
+            articles from external publications, never to your posts.
           </li>
           <li>
             <strong>Publishers:</strong> news, podcast, event and trending items link to external
@@ -143,8 +154,9 @@ export function PrivacyPage() {
             applies before deletion is completed.
           </li>
           <li>
-            You can ask for a copy of your account data, or ask us to correct it, by writing to
-            buzzandbugs.admin@gmail.com.
+            You can download a copy of your account data as a JSON file from Settings → Account,
+            at any time. You can ask us to correct anything that is wrong by writing to
+            devhive.admin@gmail.com.
           </li>
           <li>
             You can object to a moderation decision through the appeal link sent to you, or by
@@ -178,8 +190,8 @@ export function PrivacyPage() {
       <section>
         <h2>9. Changes and contact</h2>
         <p>
-          Material changes to this policy will be announced on the platform. Privacy questions and
-          requests: buzzandbugs.admin@gmail.com. See also our <Link to="/terms">Terms of Service</Link>.
+          Material changes to this policy will be published on this page. Privacy questions and
+          requests: devhive.admin@gmail.com. See also our <Link to="/terms">Terms of Service</Link>.
         </p>
       </section>
     </LegalPage>

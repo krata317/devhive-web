@@ -7,7 +7,7 @@ import { isNetworkError } from '@/lib/api';
 import { PageHeader } from '@/components/ui/nav';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/feedback';
 import { SectionNav } from '@/components/external/SectionNav';
-import { EventCard, eventStatus } from '@/components/external/EventCard';
+import { EventCard, eventStatus, isDeadlineEvent } from '@/components/external/EventCard';
 
 export function EventsPage() {
   useDocumentTitle('Events');
@@ -17,7 +17,7 @@ export function EventsPage() {
 
   const ongoingCount = sections
     .flatMap((section) => section.items)
-    .filter((item) => eventStatus(item) === 'ongoing').length;
+    .filter((item) => !isDeadlineEvent(item) && eventStatus(item) === 'ongoing').length;
 
   return (
     <div className="space-y-6">

@@ -4,6 +4,7 @@ import type { ExternalItem } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { formatCount, formatDate, hostOf } from '@/lib/format';
 import { numberMeta, stringListMeta, stringMeta } from '@/lib/sections';
+import { ShareButton } from '@/components/share/ShareButton';
 
 function Stat({ icon: Icon, value }: { icon: typeof Star; value: number | null }) {
   if (value === null) return null;
@@ -23,27 +24,40 @@ function Topic({ children }: { children: string }) {
   );
 }
 
+/**
+ * Shared card frame: the link wraps the content (so text stays selectable), and the share
+ * control sits in a reserved strip at the bottom of the card.
+ */
 function Shell({
   href,
+  title,
   children,
   className,
 }: {
   href: string;
+  title: string;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer noopener"
+    <article
       className={cn(
-        'focus-ring group block rounded-lg border border-line bg-surface p-4 transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft',
+        'group relative rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft',
         className,
       )}
     >
-      {children}
-    </a>
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="focus-ring block rounded-lg p-4 pb-10"
+      >
+        {children}
+      </a>
+      <span className="absolute bottom-2 right-2">
+        <ShareButton url={href} title={title} iconOnly />
+      </span>
+    </article>
   );
 }
 
@@ -55,7 +69,7 @@ function RepositoryCard({ item }: { item: ExternalItem }) {
   const topics = stringListMeta(item.metadata, 'topics').slice(0, 3);
 
   return (
-    <Shell href={item.url}>
+    <Shell href={item.url} title={item.title}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate font-mono text-[11px] text-subtle">{owner ?? hostOf(item.url)}</p>
@@ -97,7 +111,7 @@ function ModelCard({ item }: { item: ExternalItem }) {
   const tags = stringListMeta(item.metadata, 'tags').slice(0, 3);
 
   return (
-    <Shell href={item.url}>
+    <Shell href={item.url} title={item.title}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="truncate font-mono text-[13px] font-medium text-ink transition-colors group-hover:text-accent">
@@ -131,7 +145,7 @@ function DatasetCard({ item }: { item: ExternalItem }) {
   const tags = stringListMeta(item.metadata, 'tags').slice(0, 3);
 
   return (
-    <Shell href={item.url}>
+    <Shell href={item.url} title={item.title}>
       <h3 className="truncate font-mono text-[13px] font-medium text-ink transition-colors group-hover:text-accent">
         {item.title}
       </h3>
@@ -155,7 +169,7 @@ function PaperCard({ item }: { item: ExternalItem }) {
   const authors = stringListMeta(item.metadata, 'authors');
 
   return (
-    <Shell href={item.url}>
+    <Shell href={item.url} title={item.title}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-[14.5px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
           {item.title}
@@ -181,42 +195,47 @@ function VideoCard({ item }: { item: ExternalItem }) {
   const views = numberMeta(item.metadata, 'views');
 
   return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noreferrer noopener"
-      className="focus-ring group block overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft"
-    >
-      {item.imageUrl && !failed ? (
-        <div className="relative aspect-video w-full overflow-hidden bg-raised">
-          <img
-            src={item.imageUrl}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => setFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-          <span className="absolute bottom-2 right-2 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-white">
-            YouTube
-          </span>
+    <article className="group relative overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft">
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="focus-ring block pb-10"
+      >
+        {item.imageUrl && !failed ? (
+          <div className="relative aspect-video w-full overflow-hidden bg-raised">
+            <img
+              src={item.imageUrl}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setFailed(true)}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+            <span className="absolute bottom-2 right-2 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-white">
+              YouTube
+            </span>
+          </div>
+        ) : (
+          <div className="flex aspect-video items-center justify-center bg-raised">
+            <Play size={20} className="text-subtle" aria-hidden="true" />
+          </div>
+        )}
+        <div className="p-3.5 pb-0">
+          <h3 className="line-clamp-2 text-[13.5px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
+            {item.title}
+          </h3>
+          <p className="mt-1 truncate font-mono text-[10.5px] text-subtle">
+            {item.author ?? 'YouTube'}
+            {views !== null ? ` · ${formatCount(views)} views` : ''}
+          </p>
         </div>
-      ) : (
-        <div className="flex aspect-video items-center justify-center bg-raised">
-          <Play size={20} className="text-subtle" aria-hidden="true" />
-        </div>
-      )}
-      <div className="p-3.5">
-        <h3 className="line-clamp-2 text-[13.5px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
-          {item.title}
-        </h3>
-        <p className="mt-1 truncate font-mono text-[10.5px] text-subtle">
-          {item.author ?? 'YouTube'}
-          {views !== null ? ` · ${formatCount(views)} views` : ''}
-        </p>
-      </div>
-    </a>
+      </a>
+      <span className="absolute bottom-2 right-2">
+        <ShareButton url={item.url} title={item.title} iconOnly />
+      </span>
+    </article>
   );
 }
 
@@ -240,7 +259,7 @@ export function TrendingItem({
       return <VideoCard item={item} />;
     default:
       return (
-        <Shell href={item.url}>
+        <Shell href={item.url} title={item.title}>
           <h3 className="text-[14px] font-medium text-ink">{item.title}</h3>
           <p className="mt-1 text-[12px] text-muted">{item.summary}</p>
         </Shell>

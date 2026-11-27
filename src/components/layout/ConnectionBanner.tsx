@@ -24,7 +24,7 @@ export function ConnectionBanner() {
       >
         <span className="flex items-center gap-2">
           <AlertTriangle size={13} aria-hidden="true" />
-          We can&apos;t reach Buzz and Bugs right now. Some content may be out of date.
+          We can&apos;t reach DevHive right now. Some content may be out of date.
         </span>
         <button
           type="button"
@@ -45,7 +45,7 @@ export function ConnectionBanner() {
         className="flex items-center justify-center gap-2 border-b border-amber-500/25 bg-amber-500/10 px-4 py-2 text-[12.5px] text-amber-700 dark:text-amber-300"
       >
         <AlertTriangle size={13} aria-hidden="true" />
-        Some parts of Buzz and Bugs are temporarily unavailable. Reading still works.
+        Some parts of DevHive are temporarily unavailable. Reading still works.
       </div>
     );
   }

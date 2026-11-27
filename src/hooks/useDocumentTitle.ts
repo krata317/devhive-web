@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SUFFIX = 'Buzz and Bugs';
+const SUFFIX = 'DevHive';
 
 export function useDocumentTitle(title?: string): void {
   useEffect(() => {

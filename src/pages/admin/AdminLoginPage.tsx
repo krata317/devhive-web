@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { ShieldCheck } from 'lucide-react';
-import { adminApi, errorMessage } from '@/lib/api';
+import { adminApi, ADMIN_USERNAME, errorMessage } from '@/lib/api';
 import { queryKeys } from '@/features/queryKeys';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { Logo } from '@/components/Logo';
@@ -15,7 +15,7 @@ import { useAdminMe } from '@/features/admin/queries';
 
 export function AdminLoginPage() {
   useDocumentTitle('Admin sign in');
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState(ADMIN_USERNAME);
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -28,7 +28,7 @@ export function AdminLoginPage() {
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!username.trim() || !password) {
-      setError('Enter the admin username and password.');
+      setError('Enter the operator username and password.');
       return;
     }
 
@@ -102,8 +102,14 @@ export function AdminLoginPage() {
         </form>
 
         <p className="mt-5 text-[11.5px] leading-relaxed text-subtle">
-          Operator accounts are provisioned separately from user accounts. Contact the platform owner
-          if you need access.
+          Forgot the password?{' '}
+          <Link
+            to="/admin/forgot-password"
+            className="text-accent underline underline-offset-2"
+          >
+            Reset it by email
+          </Link>
+          . Resetting signs out every operator session.
         </p>
       </div>
     </div>

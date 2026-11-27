@@ -7,7 +7,7 @@ export interface SectionPage {
   items: ExternalItem[];
   total: number;
   hasMore: boolean;
-  offset: number;
+  nextCursor: string | null;
 }
 
 export const externalApi = {
@@ -19,12 +19,12 @@ export const externalApi = {
   sectionPage: (
     kind: ExternalKind,
     section: string,
-    options: { offset?: number; limit?: number; signal?: AbortSignal } = {},
+    options: { cursor?: string; limit?: number; signal?: AbortSignal } = {},
   ): Promise<SectionPage> =>
     api
       .get<PageEnvelope<ExternalItem>>(`/${kind}/${encodeURIComponent(section)}`, {
         query: {
-          offset: options.offset ?? 0,
+          cursor: options.cursor,
           limit: options.limit,
         },
         signal: options.signal,
@@ -33,6 +33,6 @@ export const externalApi = {
         items: response.data,
         total: response.meta.total ?? response.data.length,
         hasMore: Boolean(response.meta.hasMore),
-        offset: response.meta.offset ?? options.offset ?? 0,
+        nextCursor: response.meta.nextCursor ?? null,
       })),
 };

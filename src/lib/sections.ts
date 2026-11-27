@@ -1,7 +1,7 @@
 import type { EventSection, NewsSection, PodcastSection, TrendingSection } from './api/types';
 
-export const NEWS_SECTIONS: NewsSection[] = ['trending', 'ai', 'security', 'leaders', 'india'];
-export const EVENT_SECTIONS: EventSection[] = ['hackathons', 'contests', 'ctf'];
+export const NEWS_SECTIONS: NewsSection[] = ['trending', 'leaders', 'ai', 'security', 'india'];
+export const EVENT_SECTIONS: EventSection[] = ['contests', 'hackathons', 'ctf'];
 export const TRENDING_SECTIONS: TrendingSection[] = [
   'youtube',
   'repositories',

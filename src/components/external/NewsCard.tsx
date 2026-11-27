@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { ExternalItem } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { cleanText, hostOf } from '@/lib/format';
+import { ShareButton } from '@/components/share/ShareButton';
 
 function Thumbnail({ src, className }: { src: string | null; className?: string }) {
   const [failed, setFailed] = useState(false);
@@ -45,21 +46,31 @@ function Meta({ item }: { item: ExternalItem }) {
   );
 }
 
+/** A small floating chip keeps the control legible when it sits over artwork. */
+function ShareChip({ url, title }: { url: string; title: string }) {
+  return (
+    <span className="absolute bottom-2 right-2 rounded-md border border-line bg-surface/95 p-0.5 shadow-soft backdrop-blur-sm">
+      <ShareButton url={url} title={title} iconOnly />
+    </span>
+  );
+}
+
 export function NewsLeadCard({ item }: { item: ExternalItem }) {
   const summary = cleanText(item.summary);
+  const title = cleanText(item.title);
 
   return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noreferrer noopener"
-      className="focus-ring group grid grid-cols-1 gap-4 rounded-xl border border-line bg-surface p-4 transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] sm:p-5"
-    >
-      <div className="order-2 flex min-w-0 flex-col justify-between sm:order-1">
+    <article className="group grid grid-cols-1 gap-4 rounded-xl border border-line bg-surface p-4 transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] sm:p-5">
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="focus-ring order-2 flex min-w-0 flex-col justify-between rounded-md sm:order-1"
+      >
         <div className="min-w-0">
           <Meta item={item} />
           <h3 className="mt-2 break-words font-serif text-[24px] leading-[1.15] tracking-[-0.01em] text-ink transition-colors group-hover:text-accent sm:text-[27px]">
-            {cleanText(item.title)}
+            {title}
           </h3>
           {summary ? (
             <p className="mt-2 line-clamp-3 break-words text-[13.5px] leading-relaxed text-muted [overflow-wrap:anywhere]">
@@ -67,43 +78,51 @@ export function NewsLeadCard({ item }: { item: ExternalItem }) {
             </p>
           ) : null}
         </div>
+
         <span className="mt-4 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">
           Read at source <ArrowUpRight size={11} aria-hidden="true" />
         </span>
+      </a>
+
+      <div className="relative order-1 sm:order-2">
+        <Thumbnail
+          src={item.imageUrl}
+          className="aspect-[16/10] w-full transition-transform duration-700 ease-out group-hover:scale-[1.01] sm:h-full"
+        />
+        <ShareChip url={item.url} title={title} />
       </div>
-      <Thumbnail
-        src={item.imageUrl}
-        className="order-1 aspect-[16/10] w-full sm:order-2 sm:h-full"
-      />
-    </a>
+    </article>
   );
 }
 
 export function NewsRow({ item }: { item: ExternalItem }) {
   const summary = cleanText(item.summary);
+  const title = cleanText(item.title);
 
   return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noreferrer noopener"
-      className="focus-ring group flex min-w-0 items-start gap-4 rounded-lg px-1 py-3.5 transition-colors hover:bg-raised/40"
-    >
-      <div className="min-w-0 flex-1">
+    <article className="group flex min-w-0 items-start gap-4 rounded-lg px-1 py-3.5 transition-colors hover:bg-raised/40">
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="focus-ring min-w-0 flex-1 rounded-md"
+      >
         <Meta item={item} />
         <h3 className="mt-1 break-words text-[15px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
-          {cleanText(item.title)}
+          {title}
         </h3>
         {summary ? (
           <p className="mt-1 line-clamp-2 break-words text-[12.5px] leading-relaxed text-muted [overflow-wrap:anywhere]">
             {summary}
           </p>
         ) : null}
+      </a>
+
+      <div className="flex shrink-0 flex-col items-end gap-1.5">
+        {item.imageUrl ? <Thumbnail src={item.imageUrl} className="h-[62px] w-[92px]" /> : null}
+        <ShareButton url={item.url} title={title} iconOnly />
       </div>
-      {item.imageUrl ? (
-        <Thumbnail src={item.imageUrl} className="h-[62px] w-[92px] shrink-0" />
-      ) : null}
-    </a>
+    </article>
   );
 }
 

@@ -1,9 +1,9 @@
 {
-  "name": "buzz-and-bugs-web",
+  "name": "devhive-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Web client for Buzz and Bugs, a developer community platform.",
+  "description": "Web client for DevHive, a developer community platform.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

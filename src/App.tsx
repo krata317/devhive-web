@@ -116,6 +116,11 @@ const AccountSettings = lazy(() =>
 const AppealPage = lazy(() =>
   import('@/pages/appeal/AppealPage').then((module) => ({ default: module.AppealPage })),
 );
+const AdminForgotPasswordPage = lazy(() =>
+  import('@/pages/admin/AdminForgotPasswordPage').then((module) => ({
+    default: module.AdminForgotPasswordPage,
+  })),
+);
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
 );
@@ -220,6 +225,7 @@ export default function App() {
                 <Route path="appeals/:token" element={<AppealPage />} />
 
                 <Route path="admin/login" element={<AdminLoginPage />} />
+                <Route path="admin/forgot-password" element={<AdminForgotPasswordPage />} />
                 <Route path="admin" element={<AdminLayout />}>
                   <Route index element={<AdminOverviewPage />} />
                   <Route path="users" element={<AdminUsersPage />} />

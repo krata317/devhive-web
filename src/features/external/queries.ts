@@ -16,12 +16,12 @@ export function useSectionItems(kind: ExternalKind, section: string, pageSize = 
     queryKey: queryKeys.sectionPage(kind, section),
     queryFn: ({ pageParam, signal }) =>
       externalApi.sectionPage(kind, section, {
-        offset: pageParam,
+        cursor: pageParam,
         limit: pageSize,
         signal,
       }),
-    initialPageParam: 0,
-    getNextPageParam: (last) => (last.hasMore ? last.offset + last.items.length : undefined),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => last.nextCursor ?? undefined,
     staleTime: 2 * 60_000,
   });
 }

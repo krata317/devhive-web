@@ -11,7 +11,7 @@ export function Logo({
   return (
     <Link
       to="/"
-      aria-label="Buzz and Bugs home"
+      aria-label="DevHive home"
       className={cn('focus-ring inline-flex items-center gap-2.5 rounded-md', className)}
     >
       <img
@@ -22,9 +22,7 @@ export function Logo({
         className="h-7 w-7 shrink-0 rounded-[7px] object-cover ring-1 ring-inset ring-black/10"
       />
       {showWordmark ? (
-        <span className="text-[15px] font-semibold tracking-[-0.015em] text-ink">
-          Buzz<span className="font-normal text-subtle"> & </span>Bugs
-        </span>
+        <span className="text-[15px] font-semibold tracking-[-0.015em] text-ink">DevHive</span>
       ) : null}
     </Link>
   );

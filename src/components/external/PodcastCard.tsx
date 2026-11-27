@@ -4,6 +4,7 @@ import type { ExternalItem } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { formatDate, formatDuration } from '@/lib/format';
 import { numberMeta, stringMeta } from '@/lib/sections';
+import { ShareButton } from '@/components/share/ShareButton';
 
 /**
  * Artwork fallback for an episode that has no picture. The microphone is a static SVG asset,
@@ -33,53 +34,61 @@ export function PodcastCard({ item }: { item: ExternalItem }) {
   const showArtwork = Boolean(item.imageUrl) && !failed;
 
   return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noreferrer noopener"
+    <article
       className={cn(
-        'focus-ring group flex gap-3.5 rounded-lg border border-line bg-surface p-3.5',
+        'group relative rounded-lg border border-line bg-surface',
         'transition-[border-color,box-shadow,transform] duration-200 ease-out',
         'hover:-translate-y-0.5 hover:border-lineStrong hover:shadow-soft',
       )}
     >
-      <div className="relative h-[74px] w-[74px] shrink-0 overflow-hidden rounded-md border border-line bg-raised">
-        {showArtwork ? (
-          <img
-            src={item.imageUrl as string}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => setFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-          />
-        ) : (
-          <PodcastArtworkFallback />
-        )}
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">
-          {publisher ?? 'Podcast'}
-        </p>
-        <h3 className="mt-0.5 line-clamp-2 text-[13.5px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
-          {item.title}
-        </h3>
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10.5px] text-subtle">
-          {duration ? (
-            <span className="inline-flex items-center gap-1">
-              <Clock3 size={10} aria-hidden="true" />
-              {duration}
-            </span>
-          ) : null}
-          {item.publishedAt ? <span>{formatDate(item.publishedAt)}</span> : null}
-          <span className="inline-flex items-center gap-0.5 transition-colors group-hover:text-accent">
-            Listen <ArrowUpRight size={9} aria-hidden="true" />
-          </span>
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="focus-ring flex gap-3.5 rounded-lg p-3.5 pb-10"
+      >
+        <div className="h-[74px] w-[74px] shrink-0 overflow-hidden rounded-md border border-line bg-raised">
+          {showArtwork ? (
+            <img
+              src={item.imageUrl as string}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setFailed(true)}
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+            />
+          ) : (
+            <PodcastArtworkFallback />
+          )}
         </div>
-      </div>
-    </a>
+
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">
+            {publisher ?? 'Podcast'}
+          </p>
+          <h3 className="mt-0.5 line-clamp-2 text-[13.5px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
+            {item.title}
+          </h3>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10.5px] text-subtle">
+            {duration ? (
+              <span className="inline-flex items-center gap-1">
+                <Clock3 size={10} aria-hidden="true" />
+                {duration}
+              </span>
+            ) : null}
+            {item.publishedAt ? <span>{formatDate(item.publishedAt)}</span> : null}
+            <span className="inline-flex items-center gap-0.5 transition-colors group-hover:text-accent">
+              Listen <ArrowUpRight size={9} aria-hidden="true" />
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <span className="absolute bottom-2 right-2">
+        <ShareButton url={item.url} title={item.title} iconOnly />
+      </span>
+    </article>
   );
 }
 

@@ -21,7 +21,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { PodcastArtworkFallback } from '@/components/external/PodcastCard';
 import { cleanText, formatCount, formatDuration, hostOf } from '@/lib/format';
 import { numberMeta, stringMeta } from '@/lib/sections';
-import { eventStatus } from '@/components/external/EventCard';
+import { eventStatusLabel } from '@/components/external/EventCard';
 import { cn } from '@/lib/cn';
 
 /* ------------------------------------------------------------------ shared */
@@ -345,7 +345,7 @@ function EventsPanel({ className }: { className?: string }) {
                         {item.title}
                       </span>
                       <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.08em] text-subtle">
-                        {eventStatus(item) === 'ongoing' ? 'Happening now' : 'Upcoming'}
+                        {eventStatusLabel(item)}
                       </span>
                     </a>
                   </div>
@@ -524,7 +524,7 @@ const SOURCES = [
   'The Verge',
   'TechCrunch',
   'The Register',
-  'Hacker News',
+  'The Hacker News',
   'arXiv',
   'BleepingComputer',
   'Cloudflare',
@@ -606,7 +606,7 @@ export function LandingPage() {
 
             <p className="mt-8 max-w-xl text-[15.5px] leading-[1.7] text-muted">
               Building software is mostly conversation: a question asked, a decision explained, a
-              mistake shared so nobody else repeats it. Buzz and Bugs keeps that conversation beside
+              mistake shared so nobody else repeats it. DevHive keeps that conversation beside
               the reporting, projects, shows and events that make it worth following.
             </p>
 
