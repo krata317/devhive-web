@@ -1,36 +1,29 @@
 import { getSiteUrl } from './publicConfig';
 
 /**
- * Sharing rules for the whole product.
+ * Sharing helpers for DevHive.
  *
- * Every shared link travels with the same short invitation, so a link that arrives in a chat
- * or an email explains where it came from and what DevHive is. Buzz posts share the DevHive
- * permalink (reading one requires an account); everything else shares the original publisher's
- * URL, because DevHive is a way to find those things rather than a place that republishes them.
- *
- * The address comes from the backend at runtime (see publicConfig), so the site can move to a
- * new domain by changing one environment variable.
+ * Buzz posts share their DevHive permalink; external articles, repos, podcasts, and events
+ * share the original publisher's URL alongside a short DevHive invite on its own paragraph.
  */
 
 const INVITATION = (appUrl: string): string =>
-  `Shared from DevHive — where developers discuss, read and discover. Join the community: ${appUrl}`;
+  `Found on DevHive — join the developer community: ${appUrl}`;
 
-/** Absolute, shareable address of a Buzz post. */
+/** Absolute, shareable URL of a Buzz post. */
 export const postShareUrl = (postId: string, base: string = getSiteUrl()): string =>
   `${base}/posts/${postId}`;
 
 /**
- * The exact text written to the clipboard: the link, then a blank line, then the invitation.
- * The blank line puts the invitation in its own paragraph, so it can be deleted in one go after
- * pasting without touching the link.
+ * Formats the clipboard text with the URL first, a blank line, and the DevHive invitation.
  */
 export const shareTextFor = (url: string, appUrl: string = getSiteUrl()): string =>
   `${url}\n\n${INVITATION(appUrl)}`;
 
-/** The invitation on its own, used when a share sheet takes the link separately. */
+/** The invitation text on its own, used when the OS share sheet handles the URL separately. */
 export const invitationFor = (appUrl: string = getSiteUrl()): string => INVITATION(appUrl);
 
-/** Copies the link and, when asked, its invitation. Throws when the clipboard is unavailable. */
+/** Copies the link and, when enabled, the DevHive invitation. */
 export const copyShareText = async (url: string, includeInvitation = true): Promise<void> => {
   await navigator.clipboard.writeText(includeInvitation ? shareTextFor(url) : url);
 };

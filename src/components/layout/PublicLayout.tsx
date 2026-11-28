@@ -17,7 +17,6 @@ const NAV = [
   { to: '/events', label: 'Events' },
 ];
 
-/** A hairline under the header that fills as the page scrolls. */
 function useScrollProgress(): number {
   const [progress, setProgress] = useState(0);
 
@@ -50,20 +49,22 @@ function PublicHeader() {
   const progress = useScrollProgress();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Logo />
 
         {user ? (
-          <nav aria-label="Sections" className="hidden items-center gap-0.5 md:flex">
+          <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    'nav-underline focus-ring rounded-md px-2.5 py-1.5 text-[13.5px] font-medium transition-colors',
-                    isActive ? 'text-ink' : 'text-muted hover:text-ink',
+                    'focus-ring rounded-lg px-3 py-1.5 text-[13.5px] font-medium transition-colors',
+                    isActive
+                      ? 'bg-accent/10 text-accent'
+                      : 'text-muted hover:bg-raised hover:text-ink',
                   )
                 }
               >
@@ -72,8 +73,8 @@ function PublicHeader() {
             ))}
           </nav>
         ) : (
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-subtle md:inline">
-            Discussion · Reading · Discovery · Listening
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-subtle md:inline">
+            Discussions · News · Open Source · Podcasts · Events
           </span>
         )}
 
@@ -96,12 +97,12 @@ function PublicHeader() {
             <>
               <Link
                 to="/login"
-                className="focus-ring hidden rounded-md px-2.5 py-1.5 text-[13.5px] font-medium text-muted transition-colors hover:text-ink sm:block"
+                className="focus-ring hidden rounded-lg px-3 py-1.5 text-[13.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink sm:block"
               >
                 Sign in
               </Link>
               <Link to="/register" className={buttonStyles({ variant: 'primary', size: 'sm' })}>
-                Create account
+                Get started
               </Link>
             </>
           )}
@@ -110,7 +111,7 @@ function PublicHeader() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 -bottom-px h-[2px] origin-left bg-gradient-to-r from-accent via-accent2 to-transparent"
+        className="absolute inset-x-0 -bottom-px h-[2px] origin-left bg-accent transition-opacity duration-150"
         style={{ transform: `scaleX(${progress})`, opacity: progress > 0.01 ? 1 : 0 }}
       />
     </header>
@@ -121,31 +122,26 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-line">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-24 h-48 bg-[radial-gradient(50%_100%_at_50%_100%,rgb(var(--accent)/0.12),transparent)]"
-      />
-
+    <footer className="mt-24 border-t border-line bg-surface/50">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-muted">
-              A developer community for discussion, curated reading, listening and the events worth
-              blocking your calendar for.
+              A focused home for developers to share ideas, follow tech news, discover open-source
+              work, and track upcoming events.
             </p>
             <Link
               to="/register"
-              className="focus-ring mt-5 inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-accent transition-colors hover:text-ink"
+              className="focus-ring mt-4 inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-accent transition-colors hover:text-ink"
             >
-              Create an account
+              Join DevHive
               <ArrowUpRight size={13} aria-hidden="true" />
             </Link>
           </div>
 
           <nav aria-label="Sections">
-            <h2 className="stat-label mb-3.5">Sections</h2>
+            <h2 className="stat-label mb-3.5">Explore</h2>
             <ul className="space-y-2.5">
               {NAV.map((item) => (
                 <li key={item.to}>
@@ -213,9 +209,9 @@ function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-[11.5px] text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-[12px] text-subtle sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} DevHive</span>
-          <span>News, events, trending items and podcasts link to their original publishers.</span>
+          <span>External articles, podcasts, repos, and events link directly to their publishers.</span>
         </div>
       </div>
     </footer>
@@ -224,7 +220,7 @@ function Footer() {
 
 export function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-canvas">
       <ConnectionBanner />
       <PublicHeader />
       <main id="main" className="flex-1">

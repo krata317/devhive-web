@@ -11,13 +11,13 @@ export function AdminHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5 mb-6">
       <div>
-        <h1 className="font-serif text-[30px] leading-[1.02] tracking-[-0.025em] text-ink sm:text-[36px]">
+        <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[28px]">
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-2xl text-[12.5px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
@@ -158,7 +158,7 @@ export function StatusDot({ status }: { status: string }) {
 
 export function AdminTable({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-line bg-surface">
+    <div className="card overflow-x-auto">
       <table className="w-full min-w-[560px] border-collapse text-left">{children}</table>
     </div>
   );

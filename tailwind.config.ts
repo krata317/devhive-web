@@ -35,18 +35,18 @@ export default {
       },
       borderRadius: {
         sm: '0.375rem',
-        DEFAULT: '0.625rem',
-        md: '0.625rem',
-        lg: '0.875rem',
-        xl: '1.125rem',
-        '2xl': '1.5rem',
+        DEFAULT: '0.5rem',
+        md: '0.5rem',
+        lg: '0.75rem',
+        xl: '1rem',
+        '2xl': '1.25rem',
       },
       boxShadow: {
-        soft: '0 1px 2px rgb(var(--shadow) / 0.06), 0 8px 24px -16px rgb(var(--shadow) / 0.28)',
-        lift: '0 2px 4px rgb(var(--shadow) / 0.08), 0 18px 40px -24px rgb(var(--shadow) / 0.4)',
+        soft: '0 1px 2px rgb(var(--shadow) / 0.05), 0 4px 12px -4px rgb(var(--shadow) / 0.08)',
+        lift: '0 4px 12px rgb(var(--shadow) / 0.08), 0 16px 32px -12px rgb(var(--shadow) / 0.18)',
       },
       transitionTimingFunction: {
-        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       keyframes: {
         'fade-in': {
@@ -62,29 +62,19 @@ export default {
           to: { opacity: '1', transform: 'scale(1)' },
         },
         'slide-up': {
-          from: { opacity: '0', transform: 'translateY(12px)' },
+          from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
         shimmer: {
           '100%': { transform: 'translateX(100%)' },
         },
-        'pulse-soft': {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.55' },
-        },
-        'float-slow': {
-          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
-          '50%': { transform: 'translate3d(2%, -4%, 0) scale(1.08)' },
-        },
       },
       animation: {
-        'fade-in': 'fade-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both',
-        'rise-in': 'rise-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both',
-        'scale-in': 'scale-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both',
-        'slide-up': 'slide-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both',
+        'fade-in': 'fade-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'rise-in': 'rise-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'scale-in': 'scale-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'slide-up': 'slide-up 220ms cubic-bezier(0.16, 1, 0.3, 1) both',
         shimmer: 'shimmer 1.4s infinite',
-        'pulse-soft': 'pulse-soft 1.6s ease-in-out infinite',
-        'float-slow': 'float-slow 20s ease-in-out infinite',
       },
     },
   },

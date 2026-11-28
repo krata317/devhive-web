@@ -90,7 +90,7 @@ export function ProfileSettings() {
     <div className="space-y-4">
       <SettingsCard
         title="Public profile"
-        description="Shown on your profile page. Visibility of each part is controlled in Privacy."
+        description="Customize how you appear across DevHive. You can control what's visible under Privacy."
         footer={
           <Button variant="primary" size="sm" onClick={save} loading={updateProfile.isPending}>
             Save profile

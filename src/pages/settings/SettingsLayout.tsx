@@ -31,7 +31,7 @@ export function SettingsLayout() {
       <PageHeader
         eyebrow="Preferences"
         title="Settings"
-        description="Appearance, profile, section order, privacy and account security."
+        description="Customize your theme, profile, feed layout, privacy, and account security."
       />
 
       <div className="grid gap-6 md:grid-cols-[176px_minmax(0,1fr)]">

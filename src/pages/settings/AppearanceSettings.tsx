@@ -9,9 +9,9 @@ import { errorMessage } from '@/lib/api';
 import type { AccentColor, DisplayMode } from '@/lib/api/types';
 
 const MODES: Array<{ value: DisplayMode; label: string; icon: typeof Sun; hint: string }> = [
-  { value: 'light', label: 'Light', icon: Sun, hint: 'Warm paper surfaces' },
-  { value: 'dark', label: 'Dark', icon: Moon, hint: 'Graphite surfaces' },
-  { value: 'system', label: 'System', icon: Monitor, hint: 'Follow the OS' },
+  { value: 'light', label: 'Light', icon: Sun, hint: 'Clean light surfaces' },
+  { value: 'dark', label: 'Dark', icon: Moon, hint: 'Deep dark surfaces' },
+  { value: 'system', label: 'System', icon: Monitor, hint: 'Match your device' },
 ];
 
 export function AppearanceSettings() {
@@ -76,7 +76,7 @@ export function AppearanceSettings() {
 
       <SettingsCard
         title="Accent colour"
-        description="Used for primary actions, active navigation and links. Contrast is checked for both themes."
+        description="Applied to primary buttons, active tabs, and links across both themes."
       >
         <div className="flex flex-wrap gap-2.5">
           {ACCENT_COLORS.map((option) => {
@@ -107,25 +107,27 @@ export function AppearanceSettings() {
         </div>
       </SettingsCard>
 
-      <SettingsCard title="Preview" description="A small sample of the current theme.">
-        <div className="rounded-lg border border-line bg-surface p-3.5">
+      <SettingsCard title="Preview" description="See how your selected theme and accent look together.">
+        <div className="rounded-xl border border-line bg-surface p-4">
           <div className="flex items-center gap-2">
             <span className="h-6 w-6 rounded-full bg-raised" aria-hidden="true" />
-            <span className="text-[12.5px] font-medium text-ink">Display name</span>
-            <span className="font-mono text-[10.5px] text-subtle">@username</span>
+            <span className="text-[12.5px] font-semibold text-ink">Ada Lovelace</span>
+            <span className="font-mono text-[10.5px] text-subtle">@ada</span>
           </div>
-          <p className="mt-2 text-[13px] font-semibold text-ink">A post title in this theme</p>
+          <p className="mt-2.5 text-[13.5px] font-semibold text-ink">Sample post title</p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
-            Body copy uses the muted token, so it stays readable without competing with the title.
+            Clean, readable typography with balanced contrast across light and dark modes.
           </p>
           <div className="mt-3 flex items-center gap-2">
-            <span className="rounded-md bg-accent px-2.5 py-1 text-[11.5px] font-medium text-accentInk">
+            <span className="rounded-lg bg-accent px-2.5 py-1 text-[11.5px] font-medium text-accentInk">
               Primary
             </span>
-            <span className="rounded-md border border-line px-2.5 py-1 text-[11.5px] text-ink">
+            <span className="rounded-lg border border-line px-2.5 py-1 text-[11.5px] text-ink">
               Secondary
             </span>
-            <span className="text-[11.5px] text-accent underline underline-offset-2">A link</span>
+            <span className="text-[11.5px] font-medium text-accent underline underline-offset-2">
+              Sample link
+            </span>
           </div>
         </div>
       </SettingsCard>
@@ -136,12 +138,12 @@ export function AppearanceSettings() {
 /** Mirrors the accent values defined in the stylesheet, for the swatch preview only. */
 function accentRgb(accent: AccentColor): string {
   const map: Record<AccentColor, string> = {
-    violet: '109 74 255',
+    violet: '99 102 241',
     blue: '37 99 235',
-    green: '14 124 74',
-    amber: '176 82 9',
-    rose: '211 38 112',
-    teal: '13 116 108',
+    green: '5 150 105',
+    amber: '217 119 6',
+    rose: '225 29 72',
+    teal: '13 148 136',
     slate: '71 85 105',
   };
   return map[accent];

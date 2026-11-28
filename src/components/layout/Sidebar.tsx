@@ -41,14 +41,14 @@ function UnreadBadge({ count, collapsed }: { count: number; collapsed: boolean }
   if (collapsed) {
     return (
       <span
-        className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-accent ring-2 ring-canvas"
+        className="absolute right-1 top-1 h-2 w-2 rounded-full bg-accent ring-2 ring-surface"
         aria-hidden="true"
       />
     );
   }
 
   return (
-    <span className="ml-auto rounded-full bg-accent/12 px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none text-accent">
+    <span className="ml-auto rounded-full bg-accent/12 px-2 py-0.5 font-mono text-[10.5px] font-semibold leading-none tabular-nums text-accent">
       {count > 99 ? '99+' : count}
     </span>
   );
@@ -85,12 +85,12 @@ export function NavItem({
               isActive ? 'text-accent' : 'text-subtle',
             )}
           >
-            <Icon size={17} strokeWidth={isActive ? 2.2 : 1.9} aria-hidden="true" />
+            <Icon size={17} strokeWidth={isActive ? 2.2 : 1.85} aria-hidden="true" />
             {badge ? <UnreadBadge count={badge} collapsed={Boolean(collapsed)} /> : null}
           </span>
           {!collapsed ? (
             <>
-              <span className={cn(isActive && 'text-ink')}>{label}</span>
+              <span className={cn('truncate', isActive && 'font-semibold text-ink')}>{label}</span>
               {badge ? <UnreadBadge count={badge} collapsed={false} /> : null}
             </>
           ) : null}
@@ -110,8 +110,7 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
 
   const leave = async () => {
     setOpen(false);
-    // Leave the protected area first: clearing the session while still on an app route makes
-    // the route guard redirect to /login before this navigation can run.
+    // Leave the protected area first so clearing the session doesn't bounce to /login.
     navigate('/', { replace: true });
     await signOut();
   };
@@ -123,7 +122,7 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
           to="/login"
           aria-label="Sign in"
           data-tooltip="Sign in"
-          className="focus-ring flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink"
+          className="focus-ring flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-lineStrong hover:text-ink"
         >
           <User size={16} />
         </Link>
@@ -140,7 +139,7 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
         </Link>
         <Link
           to="/login"
-          className="focus-ring block rounded-md py-1.5 text-center text-[13px] text-muted transition-colors hover:text-ink"
+          className={buttonStyles({ variant: 'secondary', size: 'sm', fullWidth: true })}
         >
           Sign in
         </Link>
@@ -154,24 +153,24 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
         <div
           role="menu"
           className={cn(
-            'absolute z-50 mb-2 animate-scale-in overflow-hidden rounded-lg border border-line bg-surface p-1 shadow-lift',
-            collapsed ? 'bottom-0 left-full ml-2 w-44' : 'bottom-full left-0 right-0',
+            'absolute z-50 mb-2 animate-scale-in overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-lift',
+            collapsed ? 'bottom-0 left-full ml-2 w-48' : 'bottom-full left-0 right-0',
           )}
         >
           <Link
             to={`/users/${user.username}`}
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-ink transition-colors hover:bg-raised"
+            className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-raised"
           >
-            <User size={14} className="text-subtle" /> Your profile
+            <User size={14} className="text-subtle" /> View profile
           </Link>
           <div className="my-1 h-px bg-line" />
           <button
             type="button"
             role="menuitem"
             onClick={() => void leave()}
-            className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] text-muted transition-colors hover:bg-raised hover:text-ink"
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
           >
             <LogOut size={14} /> Sign out
           </button>
@@ -186,14 +185,14 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
         aria-label="Account menu"
         data-tooltip={collapsed ? user.displayName : undefined}
         className={cn(
-          'focus-ring flex w-full items-center gap-2.5 rounded-lg border border-transparent p-2 text-left transition-colors hover:border-line hover:bg-raised',
+          'focus-ring flex w-full items-center gap-2.5 rounded-xl border border-line bg-surface p-2 text-left shadow-soft transition-colors hover:border-lineStrong hover:bg-raised',
           collapsed && 'justify-center p-1.5',
         )}
       >
         <Avatar src={user.avatarUrl} name={user.displayName} size="sm" ring />
         {!collapsed ? (
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13px] font-medium leading-tight text-ink">
+            <span className="block truncate text-[13px] font-semibold leading-tight text-ink">
               {user.displayName}
             </span>
             <span className="block truncate font-mono text-[11px] leading-tight text-subtle">
@@ -220,8 +219,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        'sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r border-line py-5 transition-[width,padding] duration-200 ease-out lg:flex',
-        'bg-[linear-gradient(180deg,rgb(var(--raised)/0.65),rgb(var(--canvas))_42%)]',
+        'sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r border-line bg-surface/60 py-5 backdrop-blur-xl transition-[width,padding] duration-200 ease-out lg:flex',
         collapsed ? 'w-[76px] px-2.5' : 'w-[236px] px-3.5 xl:w-[248px]',
       )}
       data-collapsed={collapsed}
@@ -243,21 +241,20 @@ export function Sidebar({
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           data-tooltip={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           className={cn(
-            'focus-ring inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md',
+            'focus-ring inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
             'border border-line bg-surface text-muted shadow-soft',
-            'transition-[color,border-color,background-color,transform] duration-150 ease-out',
-            'hover:border-accent/40 hover:bg-accent/5 hover:text-accent active:scale-95',
+            'transition-all duration-150 ease-out hover:border-lineStrong hover:bg-raised hover:text-ink active:scale-95',
           )}
         >
           {collapsed ? (
-            <PanelLeftOpen size={16} aria-hidden="true" />
+            <PanelLeftOpen size={15} aria-hidden="true" />
           ) : (
-            <PanelLeftClose size={16} aria-hidden="true" />
+            <PanelLeftClose size={15} aria-hidden="true" />
           )}
         </button>
       </div>
 
-      <nav id="app-sidebar-nav" aria-label="Primary" className="mt-6 space-y-0.5">
+      <nav id="app-sidebar-nav" aria-label="Primary" className="mt-6 space-y-1">
         {PRIMARY_NAV.map((item) => (
           <NavItem key={item.to} {...item} collapsed={collapsed} />
         ))}
@@ -265,7 +262,7 @@ export function Sidebar({
 
       <div className={cn('my-4 h-px bg-line', collapsed && 'mx-1')} />
 
-      <nav aria-label="Your account" className="space-y-0.5">
+      <nav aria-label="Your account" className="space-y-1">
         {SECONDARY_NAV.map((item) => (
           <NavItem
             key={item.to}
@@ -276,11 +273,11 @@ export function Sidebar({
         ))}
       </nav>
 
-      <div className="mt-auto space-y-2 pt-6">
+      <div className="mt-auto space-y-3 pt-6">
         {!isAuthenticated && !collapsed ? (
-          <div className="rounded-lg border border-line bg-raised/60 px-3 py-3">
+          <div className="rounded-xl border border-line bg-raised/70 p-3">
             <p className="text-[12.5px] leading-relaxed text-muted">
-              Join the conversation. Post, reply and follow the developers you learn from.
+              Join DevHive to post, reply, and follow developers across the community.
             </p>
           </div>
         ) : null}
@@ -288,20 +285,18 @@ export function Sidebar({
         <div
           className={cn(
             'flex items-center',
-            collapsed ? 'flex-col gap-1.5' : 'justify-between px-1',
+            collapsed ? 'flex-col gap-1.5' : 'justify-between px-1.5',
           )}
         >
           <span
             className={cn(
-              'font-mono text-[10px] uppercase tracking-[0.1em] text-subtle',
+              'font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-subtle',
               collapsed && 'sr-only',
             )}
           >
-            Theme
+            Appearance
           </span>
-          <div className={cn('flex items-center gap-1', collapsed && 'flex-col')}>
-            <ThemeToggle />
-          </div>
+          <ThemeToggle />
         </div>
 
         <AccountMenu collapsed={collapsed} />

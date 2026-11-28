@@ -22,22 +22,22 @@ export function AuthShell({
   backLabel = 'Back to Buzz',
 }: AuthShellProps) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-canvas">
       <ConnectionBanner />
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-10 sm:py-16">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10 sm:py-16">
         <div className="flex items-center justify-between">
           <Logo />
           <Link
             to={backTo}
-            className="focus-ring inline-flex items-center gap-1.5 rounded-md text-[12.5px] text-muted transition-colors hover:text-ink"
+            className="focus-ring inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             {backLabel}
           </Link>
         </div>
 
-        <div className="mt-10">
-          <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+        <div className="mt-8">
+          <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-ink">
             {title}
           </h1>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{description}</p>
@@ -87,8 +87,8 @@ export function StepDots({ step, total }: { step: number; total: number }) {
           key={index}
           className={
             index + 1 <= step
-              ? 'h-1 flex-1 rounded-full bg-accent transition-colors duration-300'
-              : 'h-1 flex-1 rounded-full bg-line transition-colors duration-300'
+              ? 'h-1.5 flex-1 rounded-full bg-accent transition-colors duration-300'
+              : 'h-1.5 flex-1 rounded-full bg-line transition-colors duration-300'
           }
         />
       ))}

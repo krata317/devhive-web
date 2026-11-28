@@ -23,7 +23,7 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-30 flex h-[60px] items-center justify-between gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-xl lg:hidden">
       <Logo />
-      <div className="flex items-center gap-0.5">
+      <div className="flex items-center gap-1">
         <ThemeToggle />
         <Link
           to="/settings"
@@ -40,7 +40,7 @@ export function TopBar() {
         >
           <Bell size={17} aria-hidden="true" />
           {count > 0 ? (
-            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-accent ring-2 ring-canvas" />
+            <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent ring-2 ring-canvas" />
           ) : null}
         </Link>
         {user ? (
@@ -54,7 +54,7 @@ export function TopBar() {
         ) : (
           <Link
             to="/login"
-            className="focus-ring ml-1 rounded-md px-2 py-1.5 text-[13px] font-medium text-ink"
+            className="focus-ring ml-1 rounded-lg bg-accent px-3 py-1.5 text-[12.5px] font-medium text-accentInk"
           >
             Sign in
           </Link>
@@ -76,7 +76,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
     >
       <div className="grid grid-cols-5">
         {TABS.map((tab) => {
@@ -91,7 +91,7 @@ export function MobileTabBar() {
                 <>
                   <span
                     className={cn(
-                      'flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-200',
+                      'flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150',
                       isActive ? 'bg-accent/12 text-accent' : 'text-muted',
                     )}
                   >

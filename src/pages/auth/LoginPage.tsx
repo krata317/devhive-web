@@ -53,7 +53,7 @@ export function LoginPage() {
       if (isApiError(loginError) && loginError.status === 429) {
         setError(loginError.message);
       } else if (isApiError(loginError) && loginError.status === 401) {
-        setError('That username/email and password combination is not correct.');
+        setError('Incorrect username/email or password. Please try again.');
       } else {
         setError(errorMessage(loginError));
       }
@@ -64,13 +64,13 @@ export function LoginPage() {
 
   return (
     <AuthShell
-      title="Sign in"
-      description="Use your username or email address. Sessions last 90 days."
+      title="Welcome back"
+      description="Sign in with your username or email to continue to DevHive."
       footer={
         <>
-          New here?{' '}
+          Don&apos;t have an account?{' '}
           <Link to="/register" className="font-medium text-accent underline underline-offset-2">
-            Create an account
+            Create one
           </Link>
         </>
       }

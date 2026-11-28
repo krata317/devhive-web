@@ -68,7 +68,7 @@ export function ReplyComposer({
   if (me?.ban.banned) {
     return (
       <p className="text-[12.5px] text-muted">
-        Your account is banned, so replies are disabled. You can still read Buzz.
+        Replies are disabled while your account is restricted. You can still read Buzz.
       </p>
     );
   }

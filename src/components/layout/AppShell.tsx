@@ -33,10 +33,10 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-canvas">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:shadow-lift"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-surface focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lift"
       >
         Skip to content
       </a>
@@ -48,7 +48,7 @@ export function AppShell() {
         <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} />
         <div className="flex min-w-0 flex-1">
           <main id="main" className="min-w-0 flex-1 pb-24 lg:pb-16">
-            <div className="mx-auto w-full max-w-[780px] px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+            <div className="mx-auto w-full max-w-[780px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
               <div key={location.pathname} className="page-enter">
                 <Outlet />
               </div>

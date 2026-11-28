@@ -33,8 +33,8 @@ import { EditPostDialog } from '@/components/posts/EditPostDialog';
 import type { PostSummary } from '@/lib/api/types';
 
 const MODERATION_COPY: Record<string, string> = {
-  AWAITING_APPEAL: 'This post was flagged and is hidden from everyone else while you appeal.',
-  APPEALED: 'Your appeal is queued for a moderator to review.',
+  AWAITING_APPEAL: 'This post was flagged and is hidden from others while awaiting your appeal.',
+  APPEALED: 'Your appeal is in the queue and will be reviewed by a moderator.',
 };
 
 export function PostPage() {
@@ -62,13 +62,13 @@ export function PostPage() {
       <div className="space-y-4">
         <BackLink />
         <ErrorState
-          title={notFound ? 'Post not found' : offline ? 'The post could not load' : 'Something went wrong'}
+          title={notFound ? 'Post not found' : offline ? 'Unable to load post' : 'Something went wrong'}
           description={
             notFound
-              ? 'It may have been deleted, removed by moderation, or hidden from you.'
+              ? 'This post may have been deleted, removed by moderation, or is no longer available.'
               : offline
-                ? 'Check your connection and try again.'
-                : 'The request failed. Retrying usually fixes it.'
+                ? 'Check your internet connection and try again.'
+                : 'We could not load this post. Please try again.'
           }
           onRetry={notFound ? undefined : () => void post.refetch()}
           offline={offline}
@@ -114,7 +114,7 @@ export function PostPage() {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <Link
                 to={authorHref}
-                className="focus-ring truncate text-[13.5px] font-medium text-ink hover:text-accent"
+                className="focus-ring truncate text-[13.5px] font-semibold text-ink hover:text-accent"
               >
                 {data.author.displayName}
               </Link>
@@ -164,28 +164,28 @@ export function PostPage() {
         </header>
 
         {moderationCopy ? (
-          <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3.5 py-3 text-[12.5px] leading-relaxed text-amber-800 dark:text-amber-200">
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-[12.5px] leading-relaxed text-amber-800 dark:text-amber-200">
             <ShieldAlert size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
             <div>
-              <p>{moderationCopy}</p>
+              <p className="font-medium">{moderationCopy}</p>
               {data.moderation?.appealDeadline ? (
-                <p className="mt-1 text-[11.5px] opacity-80">
-                  Appeal window closes {formatDateTime(data.moderation.appealDeadline)}. The link is
-                  in the email and notification you received.
+                <p className="mt-1 text-[11.5px] opacity-85">
+                  Appeal deadline: {formatDateTime(data.moderation.appealDeadline)}. Check your
+                  email or notifications for the appeal link.
                 </p>
               ) : null}
             </div>
           </div>
         ) : null}
 
-        <h1 className="mt-4 break-words text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[27px]">
+        <h1 className="mt-4 break-words text-[22px] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
           {data.title}
         </h1>
 
         {data.content ? (
           <RichText doc={data.content} className="post-body mt-3" />
         ) : (
-          <p className="mt-3 text-[13px] italic text-subtle">This repost has no body of its own.</p>
+          <p className="mt-3 text-[13px] italic text-subtle">Reposted without additional commentary.</p>
         )}
 
         {data.repostOf ? <RepostQuote target={data.repostOf} showContent /> : null}
@@ -195,10 +195,10 @@ export function PostPage() {
 
           <a
             href="#replies"
-            className="focus-ring inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] text-muted transition-colors hover:bg-raised hover:text-ink"
+            className="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
           >
             <MessageSquare size={14} aria-hidden="true" />
-            {data.replyCount} replies
+            {data.replyCount} {data.replyCount === 1 ? 'reply' : 'replies'}
           </a>
 
           <button
@@ -210,7 +210,7 @@ export function PostPage() {
               }
               setRepostOpen(true);
             }}
-            className="focus-ring inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] text-muted transition-colors hover:bg-raised hover:text-ink"
+            className="focus-ring inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
           >
             <Repeat2 size={14} aria-hidden="true" />
             Repost
@@ -221,15 +221,15 @@ export function PostPage() {
       </article>
 
       <section id="replies" className="scroll-mt-20">
-        <div className="mb-3 flex items-baseline justify-between">
+        <div className="mb-3.5 flex items-baseline justify-between">
           <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
             Replies
-            <span className="ml-2 font-mono text-[11px] font-normal text-subtle">
+            <span className="ml-2 font-mono text-[11.5px] font-normal tabular-nums text-subtle">
               {data.replyCount}
             </span>
           </h2>
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-subtle">
-            Max 10 per person
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-subtle">
+            Up to 10 replies per person
           </p>
         </div>
 
@@ -241,7 +241,7 @@ export function PostPage() {
 
         {replies.isError ? (
           <ErrorState
-            title="Replies could not load"
+            title="Unable to load replies"
             description={errorMessage(replies.error)}
             onRetry={() => void replies.refetch()}
           />
@@ -250,9 +250,9 @@ export function PostPage() {
         {replies.data && replyList.length === 0 ? (
           <EmptyState
             compact
-            icon={<MessageSquare size={20} />}
+            icon={<MessageSquare size={18} />}
             title="No replies yet"
-            description="Be the first to respond. Replies stay threaded so conversations remain readable."
+            description="Start the discussion by adding the first reply."
           />
         ) : null}
 
@@ -274,13 +274,13 @@ export function PostPage() {
       <Modal
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
-        title="Delete this post?"
-        description="The post and its content are removed. This cannot be undone."
+        title="Delete post?"
+        description="This will permanently remove your post. This action cannot be undone."
         size="sm"
         footer={
           <>
             <Button variant="ghost" onClick={() => setDeleteOpen(false)}>
-              Keep post
+              Cancel
             </Button>
             <Button
               variant="danger"
@@ -293,19 +293,19 @@ export function PostPage() {
                   },
                   onError: (error) =>
                     toast.push({
-                      title: 'Could not delete the post',
+                      title: 'Could not delete post',
                       description: errorMessage(error),
                       tone: 'error',
                     }),
                 })
               }
             >
-              Delete
+              Delete post
             </Button>
           </>
         }
       >
-        <p className="text-[13px] leading-relaxed text-muted">{data.title}</p>
+        <p className="text-[13px] font-medium text-ink">{data.title}</p>
       </Modal>
     </div>
   );
@@ -315,7 +315,7 @@ function BackLink() {
   return (
     <Link
       to="/buzz"
-      className="focus-ring inline-flex items-center gap-1.5 rounded-md text-[12.5px] text-muted transition-colors hover:text-ink"
+      className="focus-ring inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[12.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
     >
       <ArrowLeft size={13} aria-hidden="true" />
       Back to Buzz

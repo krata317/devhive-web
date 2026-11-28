@@ -64,8 +64,8 @@ export function PrivacySettings() {
 
   return (
     <SettingsCard
-      title="Public profile visibility"
-      description="Hidden details are removed from the API response, not just the interface."
+      title="Profile visibility"
+      description="Control what others can see on your public profile. Hidden details are never shared."
       footer={
         <SaveIndicator
           saving={update.isPending}

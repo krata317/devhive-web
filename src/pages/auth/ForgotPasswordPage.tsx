@@ -47,8 +47,8 @@ export function ForgotPasswordPage() {
       setStep('code');
       setCooldown(30);
       toast.push({
-        title: 'If that address exists, a code is on its way',
-        description: 'The code expires in 10 minutes.',
+        title: 'Reset code sent',
+        description: 'If an account matches that email, a 6-digit code is on its way.',
         tone: 'success',
       });
     } catch (requestError) {
@@ -92,7 +92,7 @@ export function ForgotPasswordPage() {
       await authApi.completePasswordReset(resetToken, password);
       toast.push({
         title: 'Password updated',
-        description: 'Every existing session was signed out. Sign in with the new password.',
+        description: 'All existing sessions have been signed out. Please sign in with your new password.',
         tone: 'success',
       });
       navigate('/login', { replace: true });
@@ -106,12 +106,12 @@ export function ForgotPasswordPage() {
   return (
     <AuthShell
       title="Reset your password"
-      description="We verify by email code, then you choose a new password."
+      description="Enter your email to receive a 6-digit verification code."
       backTo="/login"
       backLabel="Back to sign in"
       footer={
         <>
-          Remembered it?{' '}
+          Remember your password?{' '}
           <Link to="/login" className="font-medium text-accent underline underline-offset-2">
             Sign in
           </Link>

@@ -30,7 +30,7 @@ function RailCard({
   children: ReactNode;
 }) {
   return (
-    <section className="panel p-4">
+    <section className="card p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2 className="stat-label">{title}</h2>
         {action}
@@ -44,10 +44,10 @@ function ViewMore({ to, label }: { to: string; label: string }) {
   return (
     <Link
       to={to}
-      className="focus-ring inline-flex items-center gap-1 text-2xs uppercase tracking-[0.1em] text-subtle transition-colors hover:text-accent"
+      className="focus-ring inline-flex items-center gap-1 rounded text-[11px] font-medium text-muted transition-colors hover:text-accent"
     >
       {label}
-      <ArrowRight size={10} aria-hidden="true" />
+      <ArrowRight size={11} aria-hidden="true" />
     </Link>
   );
 }
@@ -62,7 +62,7 @@ function SectionRail({
   sections: readonly string[];
 }) {
   return (
-    <RailCard title="Sections">
+    <RailCard title="Jump to section">
       <SectionJumpNav kind={kind} basePath={basePath} sections={sections} />
     </RailCard>
   );
@@ -88,14 +88,14 @@ function LatestNewsRail() {
     return (
       <RailCard title="Latest news">
         <p className="text-[12.5px] leading-relaxed text-muted">
-          Today&apos;s technology reporting will appear here as it is published.
+          Fresh tech stories will show up here as soon as feeds update.
         </p>
       </RailCard>
     );
   }
 
   return (
-    <RailCard title="Latest news" action={<ViewMore to="/news" label="View more" />}>
+    <RailCard title="Latest news" action={<ViewMore to="/news" label="See all" />}>
       <div className="divide-y divide-line">
         {items.map((item) => (
           <NewsCompactRow key={item.id} item={item} />
@@ -124,7 +124,7 @@ function UpcomingEventsRail() {
 
   if (events.isLoading) {
     return (
-      <RailCard title="Coming up">
+      <RailCard title="Upcoming events">
         <div className="space-y-2.5">
           {[0, 1, 2].map((index) => (
             <Skeleton key={index} className="h-8 w-full" />
@@ -136,27 +136,27 @@ function UpcomingEventsRail() {
 
   if (upcoming.length === 0) {
     return (
-      <RailCard title="Coming up">
+      <RailCard title="Upcoming events">
         <p className="text-[12.5px] leading-relaxed text-muted">
-          Hackathons, contests and CTF competitions will be listed here as they are announced.
+          Upcoming hackathons, contests, and CTFs will appear here as they are announced.
         </p>
       </RailCard>
     );
   }
 
   return (
-    <RailCard title="Coming up" action={<ViewMore to="/events" label="View more" />}>
-      <ul className="space-y-2">
+    <RailCard title="Upcoming events" action={<ViewMore to="/events" label="See all" />}>
+      <ul className="space-y-2.5">
         {upcoming.map((item) => (
           <li key={item.id}>
             <a
               href={item.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="focus-ring group flex items-start gap-2.5 rounded-md py-1"
+              className="focus-ring group flex items-start gap-2.5 rounded-lg p-1 transition-colors hover:bg-raised"
             >
-              <span className="flex w-8 shrink-0 flex-col items-center rounded border border-line bg-raised/60 py-1">
-                <span className="font-mono text-[12px] font-medium leading-none text-ink">
+              <span className="flex w-9 shrink-0 flex-col items-center rounded-lg border border-line bg-raised py-1">
+                <span className="font-mono text-[12px] font-semibold leading-none tabular-nums text-ink">
                   {item.startsAt ? formatDayNumber(item.startsAt) : '–'}
                 </span>
                 <span className="mt-0.5 font-mono text-[8.5px] uppercase leading-none text-subtle">
@@ -164,10 +164,10 @@ function UpcomingEventsRail() {
                 </span>
               </span>
               <span className="min-w-0">
-                <span className="line-clamp-2 text-[12.5px] leading-snug text-ink group-hover:text-accent">
+                <span className="line-clamp-2 text-[12.5px] font-medium leading-snug text-ink group-hover:text-accent">
                   {item.title}
                 </span>
-                <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.08em] text-subtle">
+                <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.06em] text-subtle">
                   {platformLabel(item.metadata?.platform) ?? 'Event'}
                   {item.startsAt ? ` · ${formatTime(item.startsAt)}` : ''}
                 </span>
@@ -194,7 +194,7 @@ function AuthorRail({ postId }: { postId: string }) {
         <div className="min-w-0">
           <Link
             to={`/users/${author.username}`}
-            className="focus-ring block truncate text-[14px] font-medium text-ink hover:text-accent"
+            className="focus-ring block truncate text-[14px] font-semibold text-ink hover:text-accent"
           >
             {author.displayName}
           </Link>
@@ -206,8 +206,8 @@ function AuthorRail({ postId }: { postId: string }) {
           {profile.data.about}
         </p>
       ) : null}
-      <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3">
-        <div className="flex gap-4 font-mono text-[10.5px] uppercase tracking-[0.08em] text-subtle">
+      <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-line pt-3">
+        <div className="flex gap-4 font-mono text-[10.5px] uppercase tracking-[0.06em] tabular-nums text-subtle">
           <span>{formatCount(profile.data?.stats.followers ?? null)} followers</span>
           <span>{formatCount(profile.data?.stats.posts ?? 0)} posts</span>
         </div>

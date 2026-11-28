@@ -54,14 +54,14 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
 
   if (!isAuthenticated) {
     return (
-      <div className="card flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
+      <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/10 text-accent">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/10 text-accent">
             <PenLine size={16} aria-hidden="true" />
           </span>
           <div>
-            <p className="text-[13.5px] font-medium text-ink">Have something to share?</p>
-            <p className="text-[12.5px] text-muted">Sign in to post, reply and vote.</p>
+            <p className="text-[13.5px] font-semibold text-ink">Want to join the discussion?</p>
+            <p className="text-[12.5px] text-muted">Sign in to publish posts, reply, and vote.</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
             Sign in
           </Link>
           <Link to="/register" className={buttonStyles({ variant: 'primary', size: 'sm' })}>
-            Join
+            Create account
           </Link>
         </div>
       </div>
@@ -78,16 +78,16 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
 
   if (me?.ban.banned) {
     return (
-      <div className="card flex items-start gap-3 border-danger/25 bg-danger/5 p-4">
+      <div className="card flex items-start gap-3 border-danger/25 bg-danger/10 p-4">
         <ShieldAlert size={17} className="mt-0.5 shrink-0 text-danger" aria-hidden="true" />
         <div>
-          <p className="text-[13.5px] font-medium text-ink">
-            {me.ban.permanent ? 'Your account is permanently banned' : 'Your account is banned'}
+          <p className="text-[13.5px] font-semibold text-ink">
+            {me.ban.permanent ? 'Your account is permanently suspended' : 'Your account is temporarily restricted'}
           </p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
             {me.ban.permanent
               ? 'You can still read Buzz and delete your own posts.'
-              : `You can post again after ${me.ban.until ? formatDateTime(me.ban.until) : 'the ban ends'}. You can still read and delete your posts.`}
+              : `Posting will reopen after ${me.ban.until ? formatDateTime(me.ban.until) : 'your restriction ends'}. You can still read and delete your posts.`}
           </p>
         </div>
       </div>
@@ -105,7 +105,7 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
 
     const prepared = prepareDoc(doc);
     if (!prepared.ok || !prepared.doc) {
-      setError(prepared.error ?? 'The post body is not valid.');
+      setError(prepared.error ?? 'Please check your post content and try again.');
       return;
     }
 
@@ -128,14 +128,14 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
   };
 
   return (
-    <section className="card p-4 sm:p-5" aria-label="Write a post">
+    <section className="card p-5" aria-label="Write a post">
       <div className="flex items-center gap-2.5">
         <Avatar src={user?.avatarUrl} name={user?.displayName ?? 'You'} size="sm" ring />
         <p className="text-[13px] text-muted">
-          Posting as <span className="font-medium text-ink">{user?.displayName}</span>
+          Posting as <span className="font-semibold text-ink">{user?.displayName}</span>
         </p>
         {restoredAt ? (
-          <span className="ml-auto flex items-center gap-1.5 rounded-full bg-accent/10 px-2 py-1 text-[10.5px] font-medium text-accent">
+          <span className="ml-auto flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent">
             <Sparkles size={11} aria-hidden="true" />
             Draft restored
             <button
@@ -155,7 +155,7 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
         ) : null}
       </div>
 
-      <div className="mt-3">
+      <div className="mt-3.5">
         <label htmlFor="composer-title" className="sr-only">
           Post title
         </label>
@@ -167,8 +167,8 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
             setTitle(event.target.value);
             setError(null);
           }}
-          placeholder="A clear title helps people find this"
-          className="w-full border-0 bg-transparent px-0 py-1 text-[17px] font-semibold tracking-[-0.01em] text-ink outline-none placeholder:font-normal placeholder:text-subtle"
+          placeholder="Give your post a clear, specific title…"
+          className="w-full border-0 bg-transparent px-0 py-1 text-[17px] font-semibold tracking-[-0.015em] text-ink outline-none placeholder:font-normal placeholder:text-subtle"
         />
         <div className="mt-2">
           <RichTextEditor
@@ -186,9 +186,9 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
         </div>
       ) : null}
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-subtle">
-          {length.toLocaleString()} / {MAX_CONTENT_LENGTH.toLocaleString()} characters
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+        <p className="font-mono text-[11px] tabular-nums text-subtle">
+          {length.toLocaleString()} / {MAX_CONTENT_LENGTH.toLocaleString()} chars
         </p>
         <div className="flex items-center gap-2">
           <Button
@@ -198,7 +198,7 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
             loading={createPost.isPending}
             disabled={length === 0}
           >
-            Publish
+            Publish post
           </Button>
         </div>
       </div>

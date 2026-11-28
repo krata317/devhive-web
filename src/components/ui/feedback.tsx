@@ -15,7 +15,7 @@ export function Spinner({ size = 16, className }: { size?: number; className?: s
 
 export function LoadingBlock({ label = 'Loading' }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-2.5 py-14 text-sm text-muted" role="status">
+    <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-muted" role="status">
       <Spinner />
       <span>{label}…</span>
     </div>
@@ -28,7 +28,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function PostSkeleton() {
   return (
-    <div className="card p-4 sm:p-5">
+    <div className="card p-5">
       <div className="flex items-center gap-3">
         <Skeleton className="h-9 w-9 rounded-full" />
         <div className="flex-1 space-y-2">
@@ -78,7 +78,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-2xs font-medium uppercase tracking-[0.08em]',
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-[0.02em]',
         BADGE_TONES[tone],
         className,
       )}
@@ -100,12 +100,16 @@ export function EmptyState({ icon, title, description, action, compact }: EmptyS
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-xl border border-dashed border-line text-center',
+        'flex flex-col items-center justify-center rounded-xl border border-dashed border-line bg-surface/50 text-center',
         compact ? 'px-5 py-10' : 'px-6 py-16',
       )}
     >
-      {icon ? <div className="mb-3 text-subtle">{icon}</div> : null}
-      <p className="text-[14.5px] font-medium text-ink">{title}</p>
+      {icon ? (
+        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-raised text-subtle">
+          {icon}
+        </div>
+      ) : null}
+      <p className="text-[14.5px] font-semibold text-ink">{title}</p>
       {description ? (
         <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-muted">{description}</p>
       ) : null}
@@ -128,11 +132,11 @@ export function ErrorState({
   offline,
 }: ErrorStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-line bg-surface px-6 py-14 text-center">
-      <div className="mb-3 text-subtle">
-        {offline ? <WifiOff size={22} /> : <AlertTriangle size={22} />}
+    <div className="card flex flex-col items-center justify-center px-6 py-14 text-center">
+      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-raised text-muted">
+        {offline ? <WifiOff size={20} /> : <AlertTriangle size={20} />}
       </div>
-      <p className="text-[14.5px] font-medium text-ink">{title}</p>
+      <p className="text-[14.5px] font-semibold text-ink">{title}</p>
       {description ? (
         <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted">{description}</p>
       ) : null}
@@ -155,7 +159,7 @@ export function InlineError({ children }: { children: ReactNode }) {
   return (
     <p
       role="alert"
-      className="flex items-start gap-2 rounded-md border border-danger/25 bg-danger/5 px-3 py-2 text-[12.5px] leading-relaxed text-danger"
+      className="flex items-start gap-2 rounded-lg border border-danger/25 bg-danger/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-danger"
     >
       <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
       <span>{children}</span>

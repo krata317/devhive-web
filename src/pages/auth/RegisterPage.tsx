@@ -64,8 +64,8 @@ export function RegisterPage() {
       setStep('code');
       setCooldown(30);
       toast.push({
-        title: 'Code sent',
-        description: 'Check the inbox for that address. The code expires in 10 minutes.',
+        title: 'Verification code sent',
+        description: 'Check your inbox for a 6-digit code. It expires in 10 minutes.',
         tone: 'success',
       });
     } catch (requestError) {
@@ -136,8 +136,8 @@ export function RegisterPage() {
 
   return (
     <AuthShell
-      title="Create an account"
-      description="Email verification first, then pick a username. Usernames are permanent."
+      title="Create your account"
+      description="Verify your email, choose a permanent username, and you're in."
       footer={
         <>
           Already have an account?{' '}
@@ -161,7 +161,7 @@ export function RegisterPage() {
           <Field
             label="Email address"
             htmlFor="register-email"
-            hint="We send a six-digit code. Nothing is delivered if the address already has an account."
+            hint="We'll send a 6-digit verification code to this address."
           >
             <Input
               id="register-email"

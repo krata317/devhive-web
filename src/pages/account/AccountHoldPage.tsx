@@ -45,22 +45,13 @@ export function AccountHoldPage({ scheduledFor }: { scheduledFor: string }) {
   };
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <span className="dot-grid absolute inset-0 opacity-60" />
-        <span className="aura -left-24 -top-32 h-[380px] w-[380px] bg-danger/15" />
-        <span
-          className="aura right-[-10%] top-1/3 h-[320px] w-[320px] bg-accent/20"
-          style={{ animationDelay: '-6s' }}
-        />
-      </div>
-
+    <div className="flex min-h-screen flex-col bg-canvas">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-6 sm:px-6">
         <Logo />
         <button
           type="button"
           onClick={() => void leave()}
-          className="focus-ring inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
+          className="focus-ring inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
         >
           <LogOut size={14} aria-hidden="true" />
           Sign out
@@ -69,26 +60,26 @@ export function AccountHoldPage({ scheduledFor }: { scheduledFor: string }) {
 
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pb-20 sm:px-6">
         <div className="panel panel-accent p-6 sm:p-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-danger/30 bg-danger/[0.08] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-danger">
+          <span className="inline-flex items-center gap-2 rounded-full border border-danger/30 bg-danger/10 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-danger">
             <CalendarClock size={12} aria-hidden="true" />
             Deletion scheduled
           </span>
 
-          <h1 className="mt-5 font-serif text-[34px] leading-[1.05] tracking-[-0.025em] text-ink sm:text-[40px]">
-            Your account is closing.
+          <h1 className="mt-5 font-serif text-[32px] leading-[1.08] tracking-[-0.025em] text-ink sm:text-[38px]">
+            Your account is scheduled for deletion.
           </h1>
 
-          <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
-            You are signed in, but the platform is closed to this account because you asked us to
-            delete it. It is scheduled to be deleted on{' '}
-            <strong className="font-medium text-ink">{formatDateTime(scheduledFor)}</strong>.
+          <p className="mt-3.5 text-[14.5px] leading-relaxed text-muted">
+            Access to DevHive is paused while your deletion request is pending. Your account and
+            personal data will be permanently removed on{' '}
+            <strong className="font-semibold text-ink">{formatDateTime(scheduledFor)}</strong>.
           </p>
 
-          <div className="mt-6 rounded-xl border border-line bg-raised/50 p-4">
+          <div className="mt-6 rounded-xl border border-line bg-raised/60 p-4">
             <p className="flex items-start gap-2.5 text-[13px] leading-relaxed text-muted">
               <ShieldCheck size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-              Cancelling removes the request completely and restores access immediately. Your
-              posts, replies and profile are untouched.
+              Changed your mind? Cancel the request to restore full access immediately — your posts,
+              replies, and profile are still intact.
             </p>
           </div>
 
@@ -100,7 +91,7 @@ export function AccountHoldPage({ scheduledFor }: { scheduledFor: string }) {
 
           <div className="mt-6 flex flex-wrap gap-2.5">
             <Button variant="primary" size="lg" loading={busy} onClick={() => void cancel()}>
-              Cancel deletion and continue
+              Cancel deletion &amp; restore access
             </Button>
             <Button variant="secondary" size="lg" onClick={() => void leave()}>
               Sign out

@@ -135,12 +135,12 @@ function ReplyItem({
       <Modal
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        title="Delete this reply?"
+        title="Delete reply?"
         size="sm"
         footer={
           <>
             <Button variant="ghost" onClick={() => setConfirmOpen(false)}>
-              Keep reply
+              Cancel
             </Button>
             <Button
               variant="danger"
@@ -153,20 +153,20 @@ function ReplyItem({
                   },
                   onError: (error) =>
                     toast.push({
-                      title: 'Could not delete the reply',
+                      title: 'Could not delete reply',
                       description: errorMessage(error),
                       tone: 'error',
                     }),
                 })
               }
             >
-              Delete
+              Delete reply
             </Button>
           </>
         }
       >
         <p className="text-[13px] text-muted">
-          Deleting a reply frees one of your ten reply slots on this post.
+          Removing this reply frees up one of your 10 reply slots on this thread.
         </p>
       </Modal>
     </li>

@@ -11,12 +11,12 @@ export function NotFoundPage() {
       <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface text-subtle">
         <Compass size={22} aria-hidden="true" />
       </span>
-      <p className="mt-6 font-mono text-[10.5px] uppercase tracking-[0.14em] text-subtle">404</p>
+      <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">404</p>
       <h1 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-ink">
-        This page does not exist
+        Page not found
       </h1>
       <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
-        The link may be outdated, or the content was removed.
+        The page you&apos;re looking for doesn&apos;t exist or may have been moved.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Link to="/buzz" className={buttonStyles({ variant: 'primary', size: 'md' })}>

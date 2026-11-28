@@ -368,13 +368,13 @@ export function AccountSettings() {
       </SettingsCard>
 
       <SettingsCard
-        title="Your data"
-        description="Download a copy of everything this account stores, as a JSON file."
+        title="Export your data"
+        description="Download a JSON archive of your DevHive account data."
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-md text-[12.5px] leading-relaxed text-muted">
-            Posts, replies, votes, follows, blocks, settings and moderation history. Nothing about
-            other people beyond their usernames.
+            Includes your posts, replies, votes, follows, blocks, preferences, and moderation
+            history.
           </p>
           <Button
             variant="secondary"
@@ -382,12 +382,12 @@ export function AccountSettings() {
             loading={exporting}
             onClick={() => void exportData()}
           >
-            Download my data
+            Download archive
           </Button>
         </div>
       </SettingsCard>
 
-      <SettingsCard title="Session" description="Sign out of this browser.">
+      <SettingsCard title="Sign out" description="End your session on this browser.">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-[12.5px] text-muted">
             Signed in as <span className="font-medium text-ink">{me?.user.email}</span>
@@ -409,7 +409,7 @@ export function AccountSettings() {
       <SettingsCard
         tone="danger"
         title="Delete account"
-        description="Deletion starts a seven-day recovery window. After that, posts are anonymised as Developer 404 and personal data is removed."
+        description="Starts a 7-day grace period. Afterward, your personal data is erased and existing posts are anonymized as Developer 404."
       >
         {deleteStep === 'idle' ? (
           <div className="space-y-3">

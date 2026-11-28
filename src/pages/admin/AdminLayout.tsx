@@ -54,19 +54,19 @@ export function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(120%_80%_at_50%_-20%,rgb(var(--accent)/0.06),transparent_60%)]">
+    <div className="min-h-screen bg-canvas">
       <ConnectionBanner />
 
-      <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-[1360px] items-center gap-3 px-4 sm:px-6">
           <Logo />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/[0.08] px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-accent">
-            <ShieldCheck size={10} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
+            <ShieldCheck size={11} aria-hidden="true" />
             Admin
           </span>
 
           <div className="ml-auto flex items-center gap-2.5">
-            <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.08em] text-subtle sm:inline">
+            <span className="hidden font-mono text-[11px] text-subtle sm:inline">
               {me.data.username}
             </span>
             <ThemeToggle />
@@ -80,10 +80,6 @@ export function AdminLayout() {
             </Button>
           </div>
         </div>
-        <div
-          aria-hidden="true"
-          className="h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"
-        />
       </header>
 
       <div className="mx-auto flex w-full max-w-[1360px] gap-8 px-4 py-7 sm:px-6">

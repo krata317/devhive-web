@@ -65,7 +65,7 @@ export function EditPostDialog({ post, open, onClose }: EditPostDialogProps) {
       open={open}
       onClose={onClose}
       title="Edit post"
-      description="Edits are checked before they become visible, so a check must be available."
+      description="Updated posts are checked against community guidelines before going live."
       size="lg"
       footer={
         <>

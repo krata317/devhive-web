@@ -64,8 +64,8 @@ export function RepostDialog({ post, open, onClose }: RepostDialogProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Repost to your followers"
-      description="The original author is credited and linked."
+      title="Repost to your feed"
+      description="The original post and author will be credited."
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
@@ -105,10 +105,10 @@ export function RepostDialog({ post, open, onClose }: RepostDialogProps) {
         </Field>
 
         <Field
-          label="Add a note"
+          label="Add a comment"
           htmlFor="repost-note"
           optional
-          hint="Plain text."
+          hint="Optional commentary"
         >
           <Textarea
             id="repost-note"

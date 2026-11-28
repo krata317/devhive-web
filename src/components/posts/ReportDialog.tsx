@@ -52,9 +52,8 @@ export function ReportDialog({ postId, open, onClose }: ReportDialogProps) {
       {
         onSuccess: () => {
           toast.push({
-            title: 'Report received',
-            description:
-              'If the post breaks the rules it will be hidden while the author can appeal.',
+            title: 'Report submitted',
+            description: 'Thanks for letting us know. We will review this post against our guidelines.',
             tone: 'success',
           });
           onClose();
@@ -68,8 +67,8 @@ export function ReportDialog({ postId, open, onClose }: ReportDialogProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Report this post"
-      description="Reports are checked against the community rules. If the post breaks them, it is hidden while the author can appeal."
+      title="Report post"
+      description="Help us keep DevHive constructive. Reports are reviewed against our community guidelines."
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>

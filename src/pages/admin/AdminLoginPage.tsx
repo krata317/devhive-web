@@ -60,12 +60,12 @@ export function AdminLoginPage() {
             Operator access
           </span>
         </div>
-        <h1 className="mt-3 text-[24px] font-semibold tracking-[-0.02em] text-ink">Admin sign in</h1>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-          A separate identity from user accounts. Sessions last twelve hours.
+        <h1 className="mt-3 text-[24px] font-semibold tracking-[-0.02em] text-ink">Admin console</h1>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+          Sign in with your operator credentials. Sessions remain active for 12 hours.
         </p>
 
-        <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+        <form onSubmit={submit} className="card mt-6 space-y-4 p-5" noValidate>
           <Field label="Username" htmlFor="admin-username">
             <Input
               id="admin-username"
@@ -101,15 +101,15 @@ export function AdminLoginPage() {
           </Button>
         </form>
 
-        <p className="mt-5 text-[11.5px] leading-relaxed text-subtle">
-          Forgot the password?{' '}
+        <p className="mt-5 text-[12px] leading-relaxed text-subtle">
+          Forgot your password?{' '}
           <Link
             to="/admin/forgot-password"
-            className="text-accent underline underline-offset-2"
+            className="font-medium text-accent underline underline-offset-2"
           >
-            Reset it by email
+            Reset via email
           </Link>
-          . Resetting signs out every operator session.
+          . Resetting signs out all active operator sessions.
         </p>
       </div>
     </div>

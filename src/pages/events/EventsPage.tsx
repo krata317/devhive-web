@@ -23,14 +23,14 @@ export function EventsPage() {
     <div className="space-y-6">
       <PageHeader
         serif
-        eyebrow="Calendar"
+        eyebrow="Schedule"
         title="Events"
-        description="Hackathons, rated contests and security competitions. Times are shown in your local timezone."
+        description="Upcoming hackathons, coding contests, and CTF competitions — shown in your local time."
         actions={
           ongoingCount > 0 ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[11.5px] font-medium text-accent">
-              <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-accent" />
-              {ongoingCount} happening now
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[12px] font-medium text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              {ongoingCount} live now
             </span>
           ) : null
         }
@@ -52,11 +52,11 @@ export function EventsPage() {
 
       {events.isError ? (
         <ErrorState
-          title={offline ? 'Events could not load' : 'Events could not be fetched'}
+          title={offline ? 'Unable to load events' : 'Something went wrong'}
           description={
             offline
-              ? 'The connection was interrupted. Check your network and try again.'
-              : 'The request failed. Try again in a moment.'
+              ? 'Check your internet connection and try again.'
+              : 'We could not load upcoming events. Please try again.'
           }
           onRetry={() => void events.refetch()}
           offline={offline}
@@ -65,9 +65,9 @@ export function EventsPage() {
 
       {events.data && sections.length === 0 ? (
         <EmptyState
-          icon={<CalendarDays size={22} />}
-          title="No events on the calendar yet"
-          description="Upcoming hackathons, coding contests and Capture the Flag competitions will be listed here."
+          icon={<CalendarDays size={20} />}
+          title="No upcoming events"
+          description="Hackathons, coding contests, and Capture the Flag competitions will appear here once scheduled."
         />
       ) : null}
 

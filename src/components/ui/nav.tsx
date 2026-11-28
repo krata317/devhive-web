@@ -28,7 +28,10 @@ export function SegmentedControl<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className={cn('inline-flex items-center gap-0.5 rounded-lg bg-raised p-0.5', className)}
+      className={cn(
+        'inline-flex items-center gap-1 rounded-xl border border-line bg-raised p-1',
+        className,
+      )}
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -40,7 +43,7 @@ export function SegmentedControl<T extends string>({
             aria-selected={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'focus-ring inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-all duration-150',
+              'focus-ring inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all duration-150',
               active ? 'bg-surface text-ink shadow-soft' : 'text-muted hover:text-ink',
             )}
           >
@@ -48,8 +51,8 @@ export function SegmentedControl<T extends string>({
             {typeof option.count === 'number' && option.count > 0 ? (
               <span
                 className={cn(
-                  'rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none',
-                  active ? 'bg-accent/10 text-accent' : 'bg-line text-subtle',
+                  'rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none tabular-nums',
+                  active ? 'bg-accent/12 text-accent' : 'bg-line text-subtle',
                 )}
               >
                 {option.count}
@@ -82,24 +85,24 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        'flex flex-wrap items-end justify-between gap-4 pb-6 animate-rise-in',
+        'flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5',
         className,
       )}
     >
       <div className="min-w-0">
-        {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
+        {eyebrow ? <p className="eyebrow mb-2">{eyebrow}</p> : null}
         <h1
           className={cn(
-            'tracking-[-0.03em] text-ink',
+            'tracking-[-0.025em] text-ink',
             serif
-              ? 'font-serif text-[38px] leading-[0.98] sm:text-[48px]'
-              : 'text-[27px] font-semibold leading-[1.05] sm:text-[32px]',
+              ? 'font-serif text-[34px] leading-[1.02] sm:text-[42px]'
+              : 'text-[24px] font-semibold leading-[1.15] sm:text-[28px]',
           )}
         >
           {title}
         </h1>
         {description ? (
-          <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
@@ -115,11 +118,11 @@ interface LoadMoreProps {
 
 export function LoadMore({ onClick, loading, label = 'Load more' }: LoadMoreProps) {
   return (
-    <div className="flex justify-center pt-2">
+    <div className="flex justify-center pt-3">
       <Button variant="secondary" size="sm" onClick={onClick} disabled={loading}>
         {loading ? (
           <>
-            <Spinner size={13} /> Loading
+            <Spinner size={13} /> Loading…
           </>
         ) : (
           label

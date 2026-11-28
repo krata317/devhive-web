@@ -110,7 +110,7 @@ export function SessionSettings() {
   return (
     <SettingsCard
       title="Active sessions"
-      description="Sessions last 90 days and cannot be extended. Changing your password revokes every session."
+      description="Manage devices currently signed in to your account. Changing your password signs out all sessions."
       footer={
         <div className="flex flex-wrap items-center gap-2">
           <Button

@@ -66,7 +66,7 @@ export function NotificationsPage() {
       <PageHeader
         eyebrow="Inbox"
         title="Notifications"
-        description="Mentions, replies, follows and moderation updates. Notifications expire after 14 days."
+        description="Stay up to date with replies, mentions, new followers, and moderation updates. Notifications are kept for 14 days."
         actions={
           <Button
             variant="secondary"
@@ -119,12 +119,12 @@ export function NotificationsPage() {
 
       {notifications.data && items.length === 0 ? (
         <EmptyState
-          icon={filter === 'unread' ? <BellOff size={22} /> : <Bell size={22} />}
-          title={filter === 'unread' ? 'Nothing unread' : 'No notifications yet'}
+          icon={filter === 'unread' ? <BellOff size={20} /> : <Bell size={20} />}
+          title={filter === 'unread' ? 'All caught up' : 'No notifications yet'}
           description={
             filter === 'unread'
-              ? 'You are all caught up.'
-              : 'When someone replies, mentions you or your post is reviewed, it appears here.'
+              ? 'You have no unread notifications.'
+              : 'Replies, mentions, and account updates will show up here.'
           }
         />
       ) : null}

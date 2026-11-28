@@ -35,8 +35,8 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
       await copyShareText(url, includeInvitation);
       setCopied(true);
       toast.push({
-        title: 'Link copied',
-        description: includeInvitation ? 'The invitation is copied with it.' : undefined,
+        title: 'Copied to clipboard',
+        description: includeInvitation ? 'Link and DevHive invite are ready to paste.' : undefined,
         tone: 'success',
       });
       window.setTimeout(() => setCopied(false), 2000);
@@ -44,8 +44,8 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
       inputRef.current?.focus();
       inputRef.current?.select();
       toast.push({
-        title: 'Could not copy automatically',
-        description: 'The link is selected — copy it with Ctrl+C or ⌘C.',
+        title: 'Unable to copy automatically',
+        description: 'The link is highlighted — press Ctrl+C or ⌘C to copy.',
         tone: 'error',
       });
     }
@@ -59,7 +59,7 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
         ...(includeInvitation ? { text: invitationFor() } : {}),
       });
     } catch {
-      // The share sheet was dismissed; nothing to do.
+      // Share sheet was dismissed.
     }
   };
 
@@ -67,13 +67,13 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Share"
+      title="Share link"
       description={title}
       size="sm"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Close
+            Done
           </Button>
           <Button
             variant="primary"
@@ -85,7 +85,7 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
         </>
       }
     >
-      <div className="space-y-3">
+      <div className="space-y-3.5">
         <div>
           <label className="label" htmlFor="share-url">
             Link
@@ -103,15 +103,9 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
         <Switch
           checked={includeInvitation}
           onChange={setIncludeInvitation}
-          label="Include an invitation"
-          description="Adds a sentence inviting the reader to join DevHive."
+          label="Include DevHive invite"
+          description="Adds a short note inviting others to join the community."
         />
-
-        <p className="hint">
-          {includeInvitation
-            ? 'The invitation is copied on its own line, so it can be removed after pasting.'
-            : 'Only the link is copied.'}
-        </p>
 
         {canUseNativeShare() ? (
           <Button
@@ -121,7 +115,7 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
             iconLeft={<Share2 size={13} />}
             onClick={() => void nativeShare()}
           >
-            Share via device
+            Share using device…
           </Button>
         ) : null}
       </div>

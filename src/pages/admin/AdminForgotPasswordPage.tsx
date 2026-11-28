@@ -92,21 +92,21 @@ export function AdminForgotPasswordPage() {
           </span>
         </div>
         <h1 className="mt-3 text-[24px] font-semibold tracking-[-0.02em] text-ink">
-          Reset the operator password
+          Reset operator password
         </h1>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-          A six-digit code is sent to the operator mailbox configured on the server.
+        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+          We&apos;ll send a 6-digit verification code to the configured operator email address.
         </p>
 
         {step === 'request' ? (
-          <div className="mt-6 space-y-4">
+          <div className="card mt-6 space-y-4 p-5">
             {error ? <InlineError>{error}</InlineError> : null}
             <Button variant="primary" size="lg" fullWidth loading={busy} onClick={requestCode}>
-              Email me a code
+              Send verification code
             </Button>
           </div>
         ) : (
-          <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+          <form onSubmit={submit} className="card mt-6 space-y-4 p-5" noValidate>
             <Field label="Code" htmlFor="admin-reset-code">
               <Input
                 id="admin-reset-code"

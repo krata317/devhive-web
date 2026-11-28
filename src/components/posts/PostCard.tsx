@@ -27,7 +27,6 @@ import { RepostDialog } from './RepostDialog';
 
 interface PostCardProps {
   post: PostSummary;
-  /** Renders the card without the outer border, for use inside a detail page. */
   flush?: boolean;
   onDeleted?: () => void;
 }
@@ -70,10 +69,10 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
     <article
       className={cn(
         'group relative transition-[border-color,box-shadow] duration-200',
-        flush ? 'py-5' : 'card-interactive p-4 sm:p-5',
+        flush ? 'py-5' : 'card-interactive p-5',
       )}
     >
-      <header className="flex items-start gap-2.5">
+      <header className="flex items-start gap-3">
         <Link to={authorHref} className="focus-ring shrink-0 rounded-full" tabIndex={-1}>
           <Avatar src={post.author.avatarUrl} name={post.author.displayName} size="md" ring />
         </Link>
@@ -82,7 +81,7 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
             <Link
               to={authorHref}
-              className="focus-ring truncate text-[13.5px] font-medium text-ink transition-colors hover:text-accent"
+              className="focus-ring truncate text-[13.5px] font-semibold text-ink transition-colors hover:text-accent"
             >
               {post.author.displayName}
             </Link>
@@ -114,7 +113,7 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
 
       <div className="mt-3">
         <Link to={`/posts/${post.id}`} className="focus-ring group/title block rounded-sm">
-          <h2 className="break-words text-[16.5px] font-semibold leading-snug tracking-[-0.012em] text-ink transition-colors group-hover/title:text-accent">
+          <h2 className="break-words text-[16.5px] font-semibold leading-snug tracking-[-0.015em] text-ink transition-colors group-hover/title:text-accent">
             {post.title}
           </h2>
           {post.excerpt ? (
@@ -127,12 +126,12 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
         {post.repostOf ? <RepostQuote target={post.repostOf} /> : null}
       </div>
 
-      <footer className="mt-3.5 flex flex-wrap items-center gap-1.5">
+      <footer className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-line/70 pt-3">
         <VoteControl postId={post.id} score={post.score} viewerVote={post.viewerVote} />
 
         <Link
           to={`/posts/${post.id}#replies`}
-          className="focus-ring inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-[12.5px] text-muted transition-colors hover:bg-raised hover:text-ink"
+          className="focus-ring inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium tabular-nums text-muted transition-colors hover:bg-raised hover:text-ink"
           aria-label={`${post.replyCount} replies`}
         >
           <MessageSquare size={14} aria-hidden="true" />
@@ -148,7 +147,7 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
             }
             setRepostOpen(true);
           }}
-          className="focus-ring inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-[12.5px] text-muted transition-colors hover:bg-raised hover:text-ink"
+          className="focus-ring inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
           aria-label="Repost"
         >
           <Repeat2 size={14} aria-hidden="true" />
@@ -169,13 +168,13 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
       <Modal
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
-        title="Delete this post?"
-        description="The post and its content are removed. Replies stay but the post is no longer readable."
+        title="Delete post?"
+        description="This removes your post permanently. Existing replies remain, but the original post won't be readable."
         size="sm"
         footer={
           <>
             <Button variant="ghost" onClick={() => setDeleteOpen(false)}>
-              Keep post
+              Cancel
             </Button>
             <Button
               variant="danger"
@@ -189,21 +188,19 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
                   },
                   onError: (error) =>
                     toast.push({
-                      title: 'Could not delete the post',
+                      title: 'Could not delete post',
                       description: errorMessage(error),
                       tone: 'error',
                     }),
                 })
               }
             >
-              Delete
+              Delete post
             </Button>
           </>
         }
       >
-        <p className="text-[13px] leading-relaxed text-muted">
-          <span className="font-medium text-ink">{post.title}</span>
-        </p>
+        <p className="text-[13px] font-medium text-ink">{post.title}</p>
       </Modal>
     </article>
   );

@@ -57,33 +57,29 @@ export function AppealPage() {
   const viewer = appeal.data?.viewer;
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <span className="dot-grid absolute inset-0 opacity-60" />
-        <span className="aura -left-32 -top-40 h-[420px] w-[420px] bg-accent/20" />
-      </div>
-
+    <div className="min-h-screen bg-canvas">
       <div className="mx-auto w-full max-w-xl px-4 py-8 sm:py-14">
         <div className="flex items-center justify-between">
           <Logo />
           <Link
             to={isAuthenticated ? '/buzz' : '/'}
-            className="focus-ring inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12.5px] text-muted transition-colors hover:text-ink"
+            className="focus-ring inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
           >
             <ArrowLeft size={13} aria-hidden="true" />
-            {isAuthenticated ? 'Buzz' : 'Home'}
+            {isAuthenticated ? 'Back to Buzz' : 'Home'}
           </Link>
         </div>
 
-        <p className="meta mt-12">Moderation</p>
-        <h1 className="mt-2 font-serif text-[34px] leading-[1.05] tracking-[-0.025em] text-ink sm:text-[40px]">
-          Appeal a decision
+        <p className="eyebrow mt-10">Moderation</p>
+        <h1 className="mt-2 font-serif text-[32px] leading-[1.08] tracking-[-0.025em] text-ink sm:text-[38px]">
+          Appeal a moderation decision
         </h1>
-        <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
-          Appeals are read by a person. Submitting one does not restore the post automatically.
+        <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">
+          Every appeal is reviewed by a human moderator. Submitting an appeal keeps the post hidden
+          until a final decision is reached.
         </p>
 
-        <div className="panel mt-7 p-5 sm:p-6">
+        <div className="card mt-7 p-5 sm:p-6">
           {appeal.isLoading ? (
             <div className="space-y-3">
               <Skeleton className="h-4 w-2/3" />

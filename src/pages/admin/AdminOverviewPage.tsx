@@ -41,7 +41,7 @@ export function AdminOverviewPage() {
     <div>
       <AdminHeader
         title="Overview"
-        description="Counts refresh every minute. Nothing here is estimated."
+        description="Live platform metrics and moderation queues."
         actions={
           <Button
             variant="secondary"
@@ -89,9 +89,8 @@ export function AdminOverviewPage() {
             <span className="block text-[13px] font-medium text-ink group-hover:text-accent">
               Moderation queue
             </span>
-            <span className="mt-0.5 block text-[12px] leading-relaxed text-muted">
-              {data.openAppeals} appeal{data.openAppeals === 1 ? '' : 's'} waiting for a decision.
-              Automated checks that were accepted never reach this queue.
+            <span className="mt-0.5 block text-[12.5px] leading-relaxed text-muted">
+              {data.openAppeals} appeal{data.openAppeals === 1 ? '' : 's'} waiting for review.
             </span>
           </span>
         </Link>

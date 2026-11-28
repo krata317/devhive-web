@@ -7,20 +7,20 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-accentInk shadow-soft hover:opacity-90 active:opacity-95 disabled:opacity-50',
+    'bg-accent text-accentInk shadow-soft hover:brightness-110 active:scale-[0.98] disabled:opacity-50',
   secondary:
-    'border border-line bg-surface text-ink hover:border-lineStrong hover:bg-raised disabled:opacity-50',
+    'border border-line bg-surface text-ink shadow-soft hover:border-lineStrong hover:bg-raised active:scale-[0.98] disabled:opacity-50',
   outline:
-    'border border-accent/35 bg-transparent text-accent hover:bg-accent/10 disabled:opacity-50',
-  ghost: 'text-muted hover:bg-raised hover:text-ink disabled:opacity-40',
+    'border border-accent/35 bg-transparent text-accent hover:bg-accent/10 active:scale-[0.98] disabled:opacity-50',
+  ghost: 'text-muted hover:bg-raised hover:text-ink active:scale-[0.98] disabled:opacity-40',
   danger:
-    'bg-danger text-dangerInk hover:opacity-90 active:opacity-95 disabled:opacity-50',
+    'bg-danger text-dangerInk shadow-soft hover:brightness-110 active:scale-[0.98] disabled:opacity-50',
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 rounded-md px-3 text-[13px]',
-  md: 'h-9 gap-2 rounded-md px-3.5 text-[13.5px]',
-  lg: 'h-11 gap-2 rounded-lg px-5 text-sm',
+  sm: 'h-8 gap-1.5 rounded-lg px-3 text-[13px]',
+  md: 'h-9 gap-2 rounded-lg px-3.5 text-[13.5px]',
+  lg: 'h-11 gap-2 rounded-xl px-5 text-sm',
 };
 
 export function buttonStyles(options: {
@@ -32,7 +32,7 @@ export function buttonStyles(options: {
   const { variant = 'secondary', size = 'md', fullWidth, className } = options;
   return cn(
     'focus-ring inline-flex select-none items-center justify-center whitespace-nowrap font-medium',
-    'transition-[background-color,border-color,color,opacity,box-shadow] duration-150 ease-out',
+    'transition-[background-color,border-color,color,opacity,box-shadow,transform,filter] duration-150 ease-out',
     'disabled:pointer-events-none',
     VARIANTS[variant],
     SIZES[size],
@@ -95,8 +95,8 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
 
 const ICON_VARIANTS = {
   ghost: 'text-muted hover:bg-raised hover:text-ink',
-  secondary: 'border border-line bg-surface text-muted hover:border-lineStrong hover:text-ink',
-  primary: 'bg-accent text-accentInk hover:opacity-90',
+  secondary: 'border border-line bg-surface text-muted shadow-soft hover:border-lineStrong hover:text-ink',
+  primary: 'bg-accent text-accentInk shadow-soft hover:brightness-110',
 } as const;
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
@@ -111,7 +111,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       title={label}
       data-active={active || undefined}
       className={cn(
-        'focus-ring inline-flex items-center justify-center rounded-md transition-colors duration-150',
+        'focus-ring inline-flex items-center justify-center rounded-lg transition-all duration-150 active:scale-95',
         'disabled:pointer-events-none disabled:opacity-40',
         size === 'sm' ? 'h-7 w-7' : 'h-9 w-9',
         active ? 'bg-accent/10 text-accent' : ICON_VARIANTS[variant],

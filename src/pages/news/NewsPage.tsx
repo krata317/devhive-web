@@ -21,7 +21,7 @@ export function NewsPage() {
         serif
         eyebrow="Reading"
         title="News"
-        description="Reporting from the publications that cover this industry best. Every headline opens at the original source."
+        description="Curated tech reporting from trusted publications. Every story opens directly at the source."
       />
 
       <SectionNav kind="news" basePath="/news" sections={NEWS_SECTIONS} />
@@ -41,11 +41,11 @@ export function NewsPage() {
 
       {news.isError ? (
         <ErrorState
-          title={offline ? 'News could not load' : 'News could not be fetched'}
+          title={offline ? 'Unable to load news' : 'Something went wrong'}
           description={
             offline
-              ? 'The connection was interrupted. Check your network and try again.'
-              : 'The request failed. Try again in a moment.'
+              ? 'Check your internet connection and try again.'
+              : 'We could not load the latest stories. Please try again.'
           }
           onRetry={() => void news.refetch()}
           offline={offline}
@@ -54,9 +54,9 @@ export function NewsPage() {
 
       {news.data && sections.length === 0 ? (
         <EmptyState
-          icon={<Newspaper size={22} />}
-          title="Today's stories are on their way"
-          description="Fresh reporting from across the technology press will appear here shortly."
+          icon={<Newspaper size={20} />}
+          title="No stories yet"
+          description="Fresh tech news will appear here as feeds sync."
         />
       ) : null}
 

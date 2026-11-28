@@ -30,7 +30,6 @@ const MODAL_SIZES = {
 
 export function Modal({ open, onClose, title, description, children, footer, size = 'md' }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
-  // Several dialogs can be mounted at once (one per card), so the heading id must be unique.
   const titleId = useId();
 
   useEffect(() => {
@@ -57,18 +56,18 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       onClose={onClose}
       aria-labelledby={titleId}
       className={cn(
-        'w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface p-0 text-ink shadow-lift',
+        'w-[calc(100vw-2rem)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-lift',
         'open:animate-scale-in',
         MODAL_SIZES[size],
       )}
     >
       <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
         <div className="min-w-0">
-          <h2 id={titleId} className="text-[15px] font-semibold tracking-tight">
+          <h2 id={titleId} className="text-[15.5px] font-semibold tracking-tight text-ink">
             {title}
           </h2>
           {description ? (
-            <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{description}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-muted">{description}</p>
           ) : null}
         </div>
         <IconButton label="Close dialog" size="sm" onClick={onClose}>
@@ -77,7 +76,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       </div>
       {children ? <div className="px-5 py-4">{children}</div> : null}
       {footer ? (
-        <div className="flex items-center justify-end gap-2 border-t border-line bg-raised/50 px-5 py-3">
+        <div className="flex items-center justify-end gap-2 border-t border-line bg-raised/60 px-5 py-3.5">
           {footer}
         </div>
       ) : null}
@@ -168,7 +167,7 @@ export function Menu({ trigger, triggerLabel, items, align = 'end' }: MenuProps)
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className="focus-ring inline-flex h-7 w-7 items-center justify-center rounded-md text-subtle transition-colors hover:bg-raised hover:text-ink"
+        className="focus-ring inline-flex h-8 w-8 items-center justify-center rounded-lg text-subtle transition-colors hover:bg-raised hover:text-ink"
       >
         {trigger}
       </button>
@@ -179,7 +178,7 @@ export function Menu({ trigger, triggerLabel, items, align = 'end' }: MenuProps)
           aria-label={triggerLabel}
           onKeyDown={onPanelKeyDown}
           className={cn(
-            'absolute z-50 mt-1 min-w-[168px] animate-scale-in overflow-hidden rounded-lg border border-line bg-surface p-1 shadow-lift',
+            'absolute z-50 mt-1.5 min-w-[176px] animate-scale-in overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-lift',
             align === 'end' ? 'right-0' : 'left-0',
           )}
         >
@@ -194,7 +193,7 @@ export function Menu({ trigger, triggerLabel, items, align = 'end' }: MenuProps)
                 item.onSelect();
               }}
               className={cn(
-                'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] transition-colors',
+                'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition-colors',
                 'disabled:pointer-events-none disabled:opacity-40',
                 item.tone === 'danger'
                   ? 'text-danger hover:bg-danger/10'

@@ -21,7 +21,7 @@ export function PodcastsPage() {
         serif
         eyebrow="Listen"
         title="Podcasts"
-        description="Episodes from five shows that explain how software actually gets built, shipped and maintained."
+        description="Recent episodes from five standout engineering shows on building, shipping, and scaling software."
       />
 
       <SectionNav kind="podcasts" basePath="/podcasts" sections={PODCAST_SECTIONS} />
@@ -42,11 +42,11 @@ export function PodcastsPage() {
 
       {podcasts.isError ? (
         <ErrorState
-          title={offline ? 'Podcasts could not load' : 'Podcasts could not be fetched'}
+          title={offline ? 'Unable to load podcasts' : 'Something went wrong'}
           description={
             offline
-              ? 'The connection was interrupted. Check your network and try again.'
-              : 'The request failed. Try again in a moment.'
+              ? 'Check your internet connection and try again.'
+              : 'We could not load podcast episodes. Please try again.'
           }
           onRetry={() => void podcasts.refetch()}
           offline={offline}
@@ -55,9 +55,9 @@ export function PodcastsPage() {
 
       {podcasts.data && sections.length === 0 ? (
         <EmptyState
-          icon={<Mic size={22} />}
-          title="New episodes are on the way"
-          description="Fresh episodes from The Changelog, freeCodeCamp, Software Engineering Daily, InfoQ and Syntax will appear here."
+          icon={<Mic size={20} />}
+          title="No episodes yet"
+          description="Fresh episodes from The Changelog, freeCodeCamp, Software Engineering Daily, InfoQ, and Syntax will appear here."
         />
       ) : null}
 

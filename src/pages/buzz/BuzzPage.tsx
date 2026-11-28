@@ -18,12 +18,12 @@ export function BuzzPage() {
   const isOffline = feed.isError && isNetworkError(feed.error);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         serif
         eyebrow="Community"
         title="Buzz"
-        description="Discussions, questions and things worth sharing — newest first, in the order they were published."
+        description="Share ideas, ask technical questions, and discuss what you're building — newest first."
         actions={
           <IconButton
             label="Refresh feed"
@@ -42,11 +42,11 @@ export function BuzzPage() {
 
       {feed.isError && !feed.data ? (
         <ErrorState
-          title={isOffline ? 'Buzz could not load' : 'Something went wrong'}
+          title={isOffline ? 'Unable to load Buzz' : 'Something went wrong'}
           description={
             isOffline
-              ? 'Check your connection and try again. Your draft is kept on this device.'
-              : 'The feed request failed. Retrying usually fixes it.'
+              ? 'Check your internet connection and try again. Any draft you started is saved locally.'
+              : 'We could not load the feed. Please try again.'
           }
           onRetry={() => void feed.refetch()}
           offline={isOffline}
@@ -55,9 +55,9 @@ export function BuzzPage() {
 
       {feed.data && posts.length === 0 ? (
         <EmptyState
-          icon={<Inbox size={22} />}
+          icon={<Inbox size={20} />}
           title="No posts yet"
-          description="Buzz is quiet. Publish the first post — it will appear here immediately."
+          description="It's quiet in here — publish the first post to kick off the conversation."
         />
       ) : null}
 
@@ -76,15 +76,15 @@ export function BuzzPage() {
               label="Load older posts"
             />
           ) : (
-            <p className="pt-1 text-center font-mono text-[10.5px] uppercase tracking-[0.1em] text-subtle">
-              End of the feed
+            <p className="pt-2 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">
+              You&apos;ve reached the end
             </p>
           )}
         </>
       ) : null}
 
       {feed.isFetchNextPageError ? (
-        <InlineError>Older posts could not be loaded. Try again.</InlineError>
+        <InlineError>Unable to load older posts. Please try again.</InlineError>
       ) : null}
     </div>
   );

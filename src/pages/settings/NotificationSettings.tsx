@@ -59,8 +59,8 @@ export function NotificationSettings() {
   return (
     <div className="space-y-4">
       <SettingsCard
-        title="Delivery channels"
-        description="Choose where each kind of update reaches you. Email is only used for the categories you enable here."
+        title="Notification channels"
+        description="Choose how you want to be notified for each category."
         footer={
           <SaveIndicator
             saving={update.isPending}

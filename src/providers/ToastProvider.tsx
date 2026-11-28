@@ -34,9 +34,9 @@ const TONE_ICON = {
 } as const;
 
 const TONE_STYLE: Record<ToastTone, string> = {
-  success: 'text-up',
-  error: 'text-down',
-  info: 'text-accent',
+  success: 'bg-up/12 text-up',
+  error: 'bg-danger/12 text-danger',
+  info: 'bg-accent/12 text-accent',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -78,28 +78,33 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="false"
-        className="pointer-events-none fixed inset-x-0 bottom-4 z-[80] flex flex-col items-center gap-2 px-4 sm:bottom-6 sm:left-auto sm:right-6 sm:items-end sm:px-0"
+        className="pointer-events-none fixed inset-x-0 bottom-20 z-[80] flex flex-col items-center gap-2 px-4 sm:bottom-6 sm:left-auto sm:right-6 sm:items-end sm:px-0 lg:bottom-6"
       >
         {toasts.map((toast) => {
           const Icon = TONE_ICON[toast.tone];
           return (
             <div
               key={toast.id}
-              className="pointer-events-auto flex w-full max-w-sm animate-slide-up items-start gap-3 rounded-lg border border-line bg-surface p-3.5 shadow-lift"
+              className="pointer-events-auto flex w-full max-w-sm animate-slide-up items-start gap-3 rounded-xl border border-line bg-surface p-3.5 shadow-lift"
             >
-              <span className={cn('mt-0.5 shrink-0', TONE_STYLE[toast.tone])}>
-                <Icon size={16} strokeWidth={2.2} aria-hidden="true" />
+              <span
+                className={cn(
+                  'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg',
+                  TONE_STYLE[toast.tone],
+                )}
+              >
+                <Icon size={14} strokeWidth={2.2} aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[13.5px] font-medium leading-snug text-ink">{toast.title}</p>
+                <p className="text-[13.5px] font-semibold leading-snug text-ink">{toast.title}</p>
                 {toast.description ? (
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{toast.description}</p>
+                  <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted">{toast.description}</p>
                 ) : null}
               </div>
               <button
                 type="button"
                 onClick={() => dismiss(toast.id)}
-                className="focus-ring -m-1 shrink-0 rounded p-1 text-subtle transition-colors hover:text-ink"
+                className="focus-ring -m-1 shrink-0 rounded-lg p-1 text-subtle transition-colors hover:bg-raised hover:text-ink"
                 aria-label="Dismiss notification"
               >
                 <X size={14} aria-hidden="true" />

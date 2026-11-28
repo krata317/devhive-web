@@ -79,8 +79,8 @@ export function NewsLeadCard({ item }: { item: ExternalItem }) {
           ) : null}
         </div>
 
-        <span className="mt-4 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">
-          Read at source <ArrowUpRight size={11} aria-hidden="true" />
+        <span className="mt-4 inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-subtle transition-colors group-hover:text-accent">
+          Read article <ArrowUpRight size={11} aria-hidden="true" />
         </span>
       </a>
 

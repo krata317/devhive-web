@@ -21,7 +21,7 @@ export function TrendingPage() {
         serif
         eyebrow="Discover"
         title="Trending"
-        description="Repositories, models, datasets, papers and videos that developers are paying attention to right now."
+        description="Open-source repositories, AI models, datasets, research papers, and videos gaining momentum right now."
       />
 
       <SectionNav kind="trending" basePath="/trending" sections={TRENDING_SECTIONS} />
@@ -42,11 +42,11 @@ export function TrendingPage() {
 
       {trending.isError ? (
         <ErrorState
-          title={offline ? 'Trending could not load' : 'Trending could not be fetched'}
+          title={offline ? 'Unable to load trending' : 'Something went wrong'}
           description={
             offline
-              ? 'The connection was interrupted. Check your network and try again.'
-              : 'The request failed. Try again in a moment.'
+              ? 'Check your internet connection and try again.'
+              : 'We could not load trending items. Please try again.'
           }
           onRetry={() => void trending.refetch()}
           offline={offline}
@@ -55,9 +55,9 @@ export function TrendingPage() {
 
       {trending.data && sections.length === 0 ? (
         <EmptyState
-          icon={<TrendingUp size={22} />}
+          icon={<TrendingUp size={20} />}
           title="Nothing trending yet"
-          description="Popular repositories, models, datasets, papers and videos will appear here as they gain attention."
+          description="Popular repositories, models, datasets, papers, and videos will appear here once synced."
         />
       ) : null}
 
