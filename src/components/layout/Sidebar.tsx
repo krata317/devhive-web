@@ -1,16 +1,17 @@
 import { useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
+  ArrowRight,
   Bell,
-  CalendarDays,
+  Code2,
+  Compass,
   LogOut,
   MessageSquare,
-  Mic,
   Newspaper,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
-  TrendingUp,
+  Shield,
   User,
 } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -24,10 +25,10 @@ import { ThemeToggle } from './ThemeToggle';
 
 const PRIMARY_NAV = [
   { to: '/buzz', label: 'Buzz', icon: MessageSquare },
-  { to: '/news', label: 'News', icon: Newspaper },
-  { to: '/trending', label: 'Trending', icon: TrendingUp },
-  { to: '/podcasts', label: 'Podcasts', icon: Mic },
-  { to: '/events', label: 'Events', icon: CalendarDays },
+  { to: '/discover', label: 'Discover', icon: Compass },
+  { to: '/technology', label: 'Technology', icon: Newspaper },
+  { to: '/development', label: 'Development', icon: Code2 },
+  { to: '/cybersecurity', label: 'Cybersecurity', icon: Shield },
 ] as const;
 
 const SECONDARY_NAV = [
@@ -219,7 +220,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        'sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r border-line bg-surface/60 py-5 backdrop-blur-xl transition-[width,padding] duration-200 ease-out lg:flex',
+        'sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r border-line bg-surface/80 py-5 backdrop-blur-xl transition-[width,padding] duration-200 ease-out lg:flex',
         collapsed ? 'w-[76px] px-2.5' : 'w-[236px] px-3.5 xl:w-[248px]',
       )}
       data-collapsed={collapsed}
@@ -254,7 +255,8 @@ export function Sidebar({
         </button>
       </div>
 
-      <nav id="app-sidebar-nav" aria-label="Primary" className="mt-6 space-y-1">
+      <nav id="app-sidebar-nav" aria-label="Primary" className="mt-7 space-y-1">
+        {!collapsed ? <p className="px-3 pb-1.5 stat-label">Read</p> : null}
         {PRIMARY_NAV.map((item) => (
           <NavItem key={item.to} {...item} collapsed={collapsed} />
         ))}
@@ -263,6 +265,7 @@ export function Sidebar({
       <div className={cn('my-4 h-px bg-line', collapsed && 'mx-1')} />
 
       <nav aria-label="Your account" className="space-y-1">
+        {!collapsed ? <p className="px-3 pb-1.5 stat-label">You</p> : null}
         {SECONDARY_NAV.map((item) => (
           <NavItem
             key={item.to}
@@ -275,10 +278,18 @@ export function Sidebar({
 
       <div className="mt-auto space-y-3 pt-6">
         {!isAuthenticated && !collapsed ? (
-          <div className="rounded-xl border border-line bg-raised/70 p-3">
-            <p className="text-[12.5px] leading-relaxed text-muted">
-              Join DevHive to post, reply, and follow developers across the community.
+          <div className="rounded-2xl border border-line bg-raised/50 p-3.5">
+            <p className="font-serif text-[15px] leading-tight text-ink">Pull up a chair.</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-muted">
+              Join to post, reply and follow the people building alongside you.
             </p>
+            <Link
+              to="/register"
+              className="focus-ring mt-2.5 inline-flex items-center gap-1 text-[12px] font-medium text-accent hover:text-ink"
+            >
+              Create an account
+              <ArrowRight size={12} aria-hidden="true" />
+            </Link>
           </div>
         ) : null}
 

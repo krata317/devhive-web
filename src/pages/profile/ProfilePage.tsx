@@ -353,8 +353,8 @@ function ProfilePosts({ username }: { username: string }) {
   if (items.length === 0) {
     return (
       <EmptyState
-        title="No posts yet"
-        description="Posts this account publishes will appear here."
+        title="Nothing published yet"
+        description="When this account posts, it will show up here."
       />
     );
   }

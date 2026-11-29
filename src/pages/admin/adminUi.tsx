@@ -11,13 +11,13 @@ export function AdminHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5 mb-6">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
       <div>
-        <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[28px]">
+        <h1 className="font-serif text-[clamp(1.75rem,3vw,2.25rem)] leading-none tracking-[-0.03em] text-ink">
           {title}
         </h1>
         {description ? (
-          <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex items-center gap-2">{actions}</div> : null}

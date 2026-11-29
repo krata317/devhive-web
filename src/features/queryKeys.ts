@@ -17,8 +17,8 @@ export const queryKeys = {
   notifications: (unreadOnly: boolean) => ['notifications', unreadOnly] as const,
   unreadCount: ['notifications', 'unread-count'] as const,
 
-  sections: (kind: string) => ['external', kind, 'sections'] as const,
-  sectionPage: (kind: string, section: string) => ['external', kind, 'section', section] as const,
+  contentTab: (tab: string, query: string) => ['content', tab, query] as const,
+  contentSection: (tab: string, section: string) => ['content', tab, 'section', section] as const,
 
   adminMe: ['admin', 'me'] as const,
   adminOverview: ['admin', 'overview'] as const,

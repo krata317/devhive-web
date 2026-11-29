@@ -311,7 +311,7 @@ export function AccountSettings() {
 
       <SettingsCard
         title="Blocked accounts"
-        description="Blocked accounts cannot see your profile or posts, and you cannot see theirs."
+        description="Neither of you can see the other's profile or posts."
       >
         {blocked.isLoading ? <Skeleton className="h-12 w-full" /> : null}
 
@@ -369,7 +369,7 @@ export function AccountSettings() {
 
       <SettingsCard
         title="Export your data"
-        description="Download a JSON archive of your DevHive account data."
+        description="A copy of everything on your account, in one file."
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-md text-[12.5px] leading-relaxed text-muted">
@@ -409,7 +409,7 @@ export function AccountSettings() {
       <SettingsCard
         tone="danger"
         title="Delete account"
-        description="Starts a 7-day grace period. Afterward, your personal data is erased and existing posts are anonymized as Developer 404."
+        description="You'll have seven days to change your mind. After that your posts remain as Developer 404 and everything else is removed."
       >
         {deleteStep === 'idle' ? (
           <div className="space-y-3">

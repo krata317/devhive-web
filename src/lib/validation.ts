@@ -61,6 +61,14 @@ export function validateDisplayName(value: string): string | null {
   return null;
 }
 
+/** The operator password has a longer minimum than a member password. */
+export function validateAdminPassword(value: string): string | null {
+  if (!value) return 'Enter a new password.';
+  if (value.length < 12) return 'Use at least 12 characters.';
+  if (value.length > 128) return 'Passwords must be at most 128 characters.';
+  return null;
+}
+
 export function validatePassword(value: string): string | null {
   if (!value) return 'Enter a password.';
   if (value.length < 8) return 'Passwords must be at least 8 characters.';

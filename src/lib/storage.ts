@@ -8,9 +8,10 @@ export interface ThemePreference {
   accent: AccentColor;
 }
 
-export const DEFAULT_THEME: ThemePreference = { mode: 'system', accent: 'violet' };
+export const DEFAULT_THEME: ThemePreference = { mode: 'system', accent: 'ember' };
 
 export const ACCENT_COLORS: Array<{ value: AccentColor; label: string }> = [
+  { value: 'ember', label: 'Ember' },
   { value: 'violet', label: 'Violet' },
   { value: 'blue', label: 'Blue' },
   { value: 'green', label: 'Green' },

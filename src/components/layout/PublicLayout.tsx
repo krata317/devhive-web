@@ -11,10 +11,10 @@ import { cn } from '@/lib/cn';
 
 const NAV = [
   { to: '/buzz', label: 'Buzz' },
-  { to: '/news', label: 'News' },
-  { to: '/trending', label: 'Trending' },
-  { to: '/podcasts', label: 'Podcasts' },
-  { to: '/events', label: 'Events' },
+  { to: '/discover', label: 'Discover' },
+  { to: '/technology', label: 'Technology' },
+  { to: '/development', label: 'Development' },
+  { to: '/cybersecurity', label: 'Cybersecurity' },
 ];
 
 function useScrollProgress(): number {
@@ -53,30 +53,22 @@ function PublicHeader() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Logo />
 
-        {user ? (
-          <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    'focus-ring rounded-lg px-3 py-1.5 text-[13.5px] font-medium transition-colors',
-                    isActive
-                      ? 'bg-accent/10 text-accent'
-                      : 'text-muted hover:bg-raised hover:text-ink',
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-        ) : (
-          <span className="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-subtle md:inline">
-            Discussions · News · Open Source · Podcasts · Events
-          </span>
-        )}
+        <nav aria-label="Sections" className="hidden items-center gap-0.5 md:flex">
+          {NAV.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                cn(
+                  'focus-ring rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors',
+                  isActive ? 'bg-accent/10 text-accent' : 'text-muted hover:bg-raised/70 hover:text-ink',
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
 
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
@@ -127,9 +119,8 @@ function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo />
-            <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-muted">
-              A focused home for developers to share ideas, follow tech news, discover open-source
-              work, and track upcoming events.
+            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-muted">
+              A quieter place to keep up with the work of building software.
             </p>
             <Link
               to="/register"
@@ -209,9 +200,9 @@ function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-[12px] text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-[11.5px] text-subtle sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} DevHive</span>
-          <span>External articles, podcasts, repos, and events link directly to their publishers.</span>
+          <span>Stories, shows, projects and events belong to the people who made them.</span>
         </div>
       </div>
     </footer>

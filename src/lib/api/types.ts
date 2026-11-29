@@ -176,11 +176,31 @@ export interface ExternalItem {
   metadata: Record<string, unknown> | null;
 }
 
-export interface ExternalSection {
-  section: string;
+export type ContentTabSlug = 'discover' | 'technology' | 'development' | 'cybersecurity';
+
+export type SectionPresentation =
+  | 'article'
+  | 'event'
+  | 'repository'
+  | 'model'
+  | 'paper'
+  | 'podcast'
+  | 'video';
+
+/** A section of a tab, as served by `GET /content/:tab`. */
+export interface ContentSection {
+  key: string;
+  label: string;
+  description: string;
+  presentation: SectionPresentation;
   total: number;
   hasMore: boolean;
   items: ExternalItem[];
+}
+
+export interface ContentTabResponse {
+  tab: { slug: ContentTabSlug; label: string; description: string };
+  sections: ContentSection[];
 }
 
 /* ------------------------------------------------------------------ auth */
@@ -198,11 +218,9 @@ export interface CurrentUser {
 }
 
 export type DisplayMode = 'light' | 'dark' | 'system';
-export type AccentColor = 'violet' | 'blue' | 'green' | 'amber' | 'rose' | 'teal' | 'slate';
-export type NewsSection = 'trending' | 'ai' | 'security' | 'leaders' | 'india';
-export type EventSection = 'hackathons' | 'contests' | 'ctf';
-export type TrendingSection = 'youtube' | 'repositories' | 'models' | 'datasets' | 'papers';
-export type PodcastSection = 'changelog' | 'freecodecamp' | 'sedaily' | 'infoq' | 'syntax';
+export type AccentColor = 'ember' | 'violet' | 'blue' | 'green' | 'amber' | 'rose' | 'teal' | 'slate';
+/** Ordered section keys per tab slug, e.g. `{ technology: ['news', ...] }`. */
+export type SectionOrder = Record<string, string[]>;
 
 export interface ChannelPrefs {
   onPlatform: boolean;
@@ -226,9 +244,7 @@ export interface ProfileVisibility {
 export interface Settings {
   displayMode: DisplayMode;
   accentColor: AccentColor;
-  newsOrder: NewsSection[];
-  eventsOrder: EventSection[];
-  trendingOrder: TrendingSection[];
+  sectionOrder: SectionOrder;
   profileVisibility: ProfileVisibility;
   notificationPrefs: NotificationPrefs;
 }
@@ -236,9 +252,7 @@ export interface Settings {
 export type SettingsPatch = Partial<{
   displayMode: DisplayMode;
   accentColor: AccentColor;
-  newsOrder: NewsSection[];
-  eventsOrder: EventSection[];
-  trendingOrder: TrendingSection[];
+  sectionOrder: SectionOrder;
   profileVisibility: Partial<ProfileVisibility>;
   notificationPrefs: Partial<Record<keyof NotificationPrefs, Partial<ChannelPrefs>>>;
 }>;
@@ -386,7 +400,7 @@ export interface AdminCase {
 export interface AdminSource {
   key: string;
   name: string;
-  kind: 'NEWS' | 'EVENT' | 'TRENDING';
+  kind: 'DISCOVER' | 'TECHNOLOGY' | 'DEVELOPMENT' | 'CYBERSECURITY';
   section: string;
   url: string;
   enabled: boolean;

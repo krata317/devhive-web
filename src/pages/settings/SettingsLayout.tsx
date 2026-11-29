@@ -31,7 +31,7 @@ export function SettingsLayout() {
       <PageHeader
         eyebrow="Preferences"
         title="Settings"
-        description="Customize your theme, profile, feed layout, privacy, and account security."
+        description="Your account, your look, your rules."
       />
 
       <div className="grid gap-6 md:grid-cols-[176px_minmax(0,1fr)]">
@@ -48,9 +48,9 @@ export function SettingsLayout() {
                 end={item.end}
                 className={({ isActive }) =>
                   cn(
-                    'focus-ring flex shrink-0 items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors',
+                    'focus-ring flex shrink-0 items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors',
                     isActive
-                      ? 'bg-raised text-ink'
+                      ? 'bg-accent/10 text-accent'
                       : 'text-muted hover:bg-raised/60 hover:text-ink',
                   )
                 }
@@ -62,7 +62,7 @@ export function SettingsLayout() {
                       className={isActive ? 'text-accent' : 'text-subtle'}
                       aria-hidden="true"
                     />
-                    {item.label}
+                    <span className={isActive ? 'font-semibold' : undefined}>{item.label}</span>
                   </>
                 )}
               </NavLink>

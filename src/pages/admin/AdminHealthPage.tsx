@@ -65,7 +65,7 @@ export function AdminHealthPage() {
     <div>
       <AdminHeader
         title="Health"
-        description="Live dependency checks. This page answers even when the database is down."
+        description="What's up, what's down, and how fast."
         actions={
           <Button
             variant="secondary"

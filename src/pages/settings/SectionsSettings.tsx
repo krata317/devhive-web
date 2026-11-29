@@ -1,71 +1,35 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
-import type { Settings } from '@/lib/api/types';
-import {
-  EVENT_LABELS,
-  EVENT_SECTIONS,
-  NEWS_LABELS,
-  NEWS_SECTIONS,
-  TRENDING_LABELS,
-  TRENDING_SECTIONS,
-} from '@/lib/sections';
+import type { ContentTabSlug, SectionOrder } from '@/lib/api/types';
+import { CONTENT_TABS, tabBySlug } from '@/lib/sections';
 import { useSettings, useUpdateSettings } from '@/features/settings/queries';
 import { errorMessage } from '@/lib/api';
 import { useToast } from '@/providers/ToastProvider';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/feedback';
+import { cn } from '@/lib/cn';
 import { SettingsCard } from './SettingsLayout';
-
-type OrderKey = 'newsOrder' | 'eventsOrder' | 'trendingOrder';
-
-const GROUPS: Array<{
-  key: OrderKey;
-  title: string;
-  description: string;
-  defaults: string[];
-  labels: Record<string, string>;
-}> = [
-  {
-    key: 'newsOrder',
-    title: 'News sections',
-    description: 'Choose the order of sections on the News page and sidebar.',
-    defaults: [...NEWS_SECTIONS],
-    labels: NEWS_LABELS,
-  },
-  {
-    key: 'eventsOrder',
-    title: 'Event categories',
-    description: 'Choose the order of hackathons, coding contests, and CTFs.',
-    defaults: [...EVENT_SECTIONS],
-    labels: EVENT_LABELS,
-  },
-  {
-    key: 'trendingOrder',
-    title: 'Trending sections',
-    description: 'Choose the order of repositories, models, datasets, papers, and videos.',
-    defaults: [...TRENDING_SECTIONS],
-    labels: TRENDING_LABELS,
-  },
-];
-
-type Orders = Record<OrderKey, string[]>;
 
 const sameOrder = (a: string[], b: string[]) =>
   a.length === b.length && a.every((value, index) => value === b[index]);
+
+const sameMap = (a: SectionOrder, b: SectionOrder) =>
+  CONTENT_TABS.every((tab) => sameOrder(a[tab.slug] ?? [], b[tab.slug] ?? []));
 
 export function SectionsSettings() {
   const settings = useSettings();
   const update = useUpdateSettings();
   const toast = useToast();
-  const [orders, setOrders] = useState<Orders | null>(null);
+  const [orders, setOrders] = useState<SectionOrder | null>(null);
+  const [active, setActive] = useState<ContentTabSlug>('discover');
 
   useEffect(() => {
     if (!settings.data || orders) return;
-    setOrders({
-      newsOrder: [...settings.data.newsOrder],
-      eventsOrder: [...settings.data.eventsOrder],
-      trendingOrder: [...settings.data.trendingOrder],
-    });
+    setOrders(
+      Object.fromEntries(
+        CONTENT_TABS.map((tab) => [tab.slug, [...(settings.data.sectionOrder[tab.slug] ?? [])]]),
+      ),
+    );
   }, [settings.data, orders]);
 
   if (settings.isLoading || !orders) {
@@ -78,35 +42,35 @@ export function SectionsSettings() {
     }
     return (
       <div className="space-y-4">
-        <Skeleton className="h-44 w-full rounded-xl" />
-        <Skeleton className="h-32 w-full rounded-xl" />
+        <Skeleton className="h-10 w-full rounded-xl" />
+        <Skeleton className="h-64 w-full rounded-xl" />
       </div>
     );
   }
 
-  const dirty = GROUPS.some(
-    (group) => !sameOrder(orders[group.key], (settings.data as Settings)[group.key] as string[]),
-  );
+  const definition = tabBySlug(active) ?? CONTENT_TABS[0]!;
+  const order = orders[definition.slug] ?? definition.sections.map((section) => section.key);
+  const defaults = definition.sections.map((section) => section.key);
+  const labels = new Map(definition.sections.map((section) => [section.key, section.label]));
+  const dirty = !sameMap(orders, settings.data?.sectionOrder ?? {});
 
-  const move = (key: OrderKey, index: number, direction: -1 | 1) => {
+  const move = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= order.length) return;
+
     setOrders((current) => {
       if (!current) return current;
-      const next = [...current[key]];
-      const target = index + direction;
-      if (target < 0 || target >= next.length) return current;
+      const next = [...order];
       const [item] = next.splice(index, 1);
+      if (!item) return current;
       next.splice(target, 0, item);
-      return { ...current, [key]: next };
+      return { ...current, [definition.slug]: next };
     });
   };
 
   const save = () => {
     update.mutate(
-      {
-        newsOrder: orders.newsOrder as Settings['newsOrder'],
-        eventsOrder: orders.eventsOrder as Settings['eventsOrder'],
-        trendingOrder: orders.trendingOrder as Settings['trendingOrder'],
-      },
+      { sectionOrder: orders },
       {
         onSuccess: () => toast.push({ title: 'Section order saved', tone: 'success' }),
         onError: (error) =>
@@ -121,61 +85,72 @@ export function SectionsSettings() {
 
   return (
     <div className="space-y-4">
-      {GROUPS.map((group) => (
-        <SettingsCard
-          key={group.key}
-          title={group.title}
-          description={group.description}
-          footer={
-            <Button
-              variant="ghost"
-              size="sm"
-              iconLeft={<RotateCcw size={12} />}
-              onClick={() =>
-                setOrders((current) =>
-                  current ? { ...current, [group.key]: [...group.defaults] } : current,
-                )
-              }
+      <SettingsCard
+        title="Section order"
+        description="Choose the order sections appear in on each tab."
+        footer={
+          <Button
+            variant="ghost"
+            size="sm"
+            iconLeft={<RotateCcw size={12} />}
+            onClick={() =>
+              setOrders((current) =>
+                current ? { ...current, [definition.slug]: [...defaults] } : current,
+              )
+            }
+          >
+            Reset this tab
+          </Button>
+        }
+      >
+        <div className="mb-4 flex flex-wrap gap-1.5">
+          {CONTENT_TABS.map((tab) => (
+            <button
+              key={tab.slug}
+              type="button"
+              onClick={() => setActive(tab.slug)}
+              className={cn('chip', active === tab.slug && 'border-accent/35 bg-accent/10 text-accent')}
+              aria-pressed={active === tab.slug}
             >
-              Reset to default
-            </Button>
-          }
-        >
-          <ul className="space-y-1">
-            {orders[group.key].map((section, index, list) => (
-              <li
-                key={section}
-                className="flex items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-2"
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <ul className="space-y-1">
+          {order.map((section, index, list) => (
+            <li
+              key={section}
+              className="flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-2"
+            >
+              <span className="w-5 shrink-0 font-mono text-[10.5px] text-subtle">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="min-w-0 flex-1 truncate text-[13px] text-ink">
+                {labels.get(section) ?? section}
+              </span>
+              <button
+                type="button"
+                aria-label={`Move ${labels.get(section) ?? section} up`}
+                disabled={index === 0}
+                onClick={() => move(index, -1)}
+                className="focus-ring inline-flex h-6 w-6 items-center justify-center rounded text-subtle transition-colors hover:bg-raised hover:text-ink disabled:pointer-events-none disabled:opacity-30"
               >
-                <span className="w-5 shrink-0 font-mono text-[10.5px] text-subtle">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="min-w-0 flex-1 truncate text-[13px] text-ink">
-                  {group.labels[section] ?? section}
-                </span>
-                <button
-                  type="button"
-                  aria-label={`Move ${group.labels[section] ?? section} up`}
-                  disabled={index === 0}
-                  onClick={() => move(group.key, index, -1)}
-                  className="focus-ring inline-flex h-6 w-6 items-center justify-center rounded text-subtle transition-colors hover:bg-raised hover:text-ink disabled:pointer-events-none disabled:opacity-30"
-                >
-                  <ChevronUp size={14} />
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Move ${group.labels[section] ?? section} down`}
-                  disabled={index === list.length - 1}
-                  onClick={() => move(group.key, index, 1)}
-                  className="focus-ring inline-flex h-6 w-6 items-center justify-center rounded text-subtle transition-colors hover:bg-raised hover:text-ink disabled:pointer-events-none disabled:opacity-30"
-                >
-                  <ChevronDown size={14} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </SettingsCard>
-      ))}
+                <ChevronUp size={14} />
+              </button>
+              <button
+                type="button"
+                aria-label={`Move ${labels.get(section) ?? section} down`}
+                disabled={index === list.length - 1}
+                onClick={() => move(index, 1)}
+                className="focus-ring inline-flex h-6 w-6 items-center justify-center rounded text-subtle transition-colors hover:bg-raised hover:text-ink disabled:pointer-events-none disabled:opacity-30"
+              >
+                <ChevronDown size={14} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </SettingsCard>
 
       <div className="flex flex-wrap items-center justify-end gap-2">
         {update.isError ? (
@@ -187,11 +162,14 @@ export function SectionsSettings() {
           disabled={!dirty || update.isPending}
           onClick={() => {
             if (!settings.data) return;
-            setOrders({
-              newsOrder: [...settings.data.newsOrder],
-              eventsOrder: [...settings.data.eventsOrder],
-              trendingOrder: [...settings.data.trendingOrder],
-            });
+            setOrders(
+              Object.fromEntries(
+                CONTENT_TABS.map((tab) => [
+                  tab.slug,
+                  [...(settings.data.sectionOrder[tab.slug] ?? [])],
+                ]),
+              ),
+            );
           }}
         >
           Discard changes

@@ -18,7 +18,7 @@ export function AdminUsersPage() {
     <div>
       <AdminHeader
         title="User lookup"
-        description="Search is exact-substring on username and email, case-insensitive on display name."
+        description="Find an account by username, display name or email."
       />
 
       <div className="relative max-w-md">

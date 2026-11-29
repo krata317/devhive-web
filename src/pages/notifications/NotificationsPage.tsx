@@ -66,7 +66,7 @@ export function NotificationsPage() {
       <PageHeader
         eyebrow="Inbox"
         title="Notifications"
-        description="Stay up to date with replies, mentions, new followers, and moderation updates. Notifications are kept for 14 days."
+        description="Replies, mentions, new followers and updates about your account."
         actions={
           <Button
             variant="secondary"

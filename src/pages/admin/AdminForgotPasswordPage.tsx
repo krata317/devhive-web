@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { adminApi, errorMessage } from '@/lib/api';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { validatePassword } from '@/lib/validation';
+import { validateAdminPassword } from '@/lib/validation';
 import { useToast } from '@/providers/ToastProvider';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/Button';
@@ -50,7 +50,7 @@ export function AdminForgotPasswordPage() {
       setError('Enter the six-digit code from the email.');
       return;
     }
-    const policyError = validatePassword(password);
+    const policyError = validateAdminPassword(password);
     if (policyError) {
       setError(policyError);
       return;
@@ -78,8 +78,10 @@ export function AdminForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-4 py-12">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-canvas">
+      <div className="hero-wash pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+      <div className="relative mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-4 py-12">
         <div className="mb-10 flex items-center justify-between">
           <Logo />
           <ThemeToggle />
@@ -91,18 +93,18 @@ export function AdminForgotPasswordPage() {
             Operator access
           </span>
         </div>
-        <h1 className="mt-3 text-[24px] font-semibold tracking-[-0.02em] text-ink">
-          Reset operator password
+        <h1 className="mt-3 font-serif text-[30px] leading-[1.05] tracking-[-0.02em] text-ink">
+          Reset the operator password
         </h1>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-          We&apos;ll send a 6-digit verification code to the configured operator email address.
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
+          We&apos;ll email a code to the operator address.
         </p>
 
         {step === 'request' ? (
           <div className="card mt-6 space-y-4 p-5">
             {error ? <InlineError>{error}</InlineError> : null}
             <Button variant="primary" size="lg" fullWidth loading={busy} onClick={requestCode}>
-              Send verification code
+              Email me a code
             </Button>
           </div>
         ) : (

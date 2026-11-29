@@ -34,7 +34,7 @@ export function eventStatusLabel(item: ExternalItem): string {
   return eventStatus(item) === 'ongoing' ? 'Happening now' : 'Upcoming';
 }
 
-export function EventCard({ item, section }: { item: ExternalItem; section: string }) {
+export function EventCard({ item, section }: { item: ExternalItem; section?: string }) {
   const status = eventStatus(item);
   const deadline = isDeadlineEvent(item) && item.startsAt !== null;
   const platform = platformLabel(item.metadata?.platform) ?? stringMeta(item.metadata, 'platform');
@@ -116,7 +116,7 @@ export function EventCard({ item, section }: { item: ExternalItem; section: stri
             <span className="inline-flex items-center gap-1 transition-colors group-hover:text-accent">
               Source <ArrowUpRight size={10} aria-hidden="true" />
             </span>
-            <span className="sr-only">Section: {section}</span>
+            {section ? <span className="sr-only">Section: {section}</span> : null}
           </div>
         </div>
       </a>

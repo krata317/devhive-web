@@ -2,22 +2,16 @@ import type { ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { useSections } from '@/features/external/queries';
+import { useContentTab } from '@/features/external/queries';
 import { usePost } from '@/features/posts/queries';
 import { useProfile } from '@/features/users/queries';
+import type { ContentTabSlug, ExternalItem } from '@/lib/api/types';
 import { Avatar } from '@/components/ui/Avatar';
 import { FollowButton } from '@/components/users/FollowButton';
 import { Skeleton } from '@/components/ui/feedback';
 import { SectionJumpNav } from '@/components/external/SectionJumpNav';
 import { NewsCompactRow } from '@/components/external/NewsCard';
-import {
-  EVENT_SECTIONS,
-  NEWS_SECTIONS,
-  PODCAST_SECTIONS,
-  TRENDING_SECTIONS,
-  platformLabel,
-  type SectionKind,
-} from '@/lib/sections';
+import { CONTENT_TABS, TAB_PATHS, platformLabel, tabBySlug } from '@/lib/sections';
 import { formatCount, formatDayNumber, formatMonth, formatTime } from '@/lib/format';
 
 function RailCard({
@@ -52,27 +46,27 @@ function ViewMore({ to, label }: { to: string; label: string }) {
   );
 }
 
-function SectionRail({
-  kind,
-  basePath,
-  sections,
-}: {
-  kind: SectionKind;
-  basePath: string;
-  sections: readonly string[];
-}) {
+function SectionRail({ tab }: { tab: ContentTabSlug }) {
+  const definition = tabBySlug(tab);
+  if (!definition) return null;
+
   return (
     <RailCard title="Jump to section">
-      <SectionJumpNav kind={kind} basePath={basePath} sections={sections} />
+      <SectionJumpNav tab={tab} sections={definition.sections.map((section) => section.key)} />
     </RailCard>
   );
 }
 
-function LatestNewsRail() {
-  const news = useSections('news');
-  const items = news.data?.flatMap((section) => section.items).slice(0, 3) ?? [];
+const sectionItems = (
+  data: { sections: Array<{ key: string; items: ExternalItem[] }> } | undefined,
+  key: string,
+): ExternalItem[] => data?.sections.find((section) => section.key === key)?.items ?? [];
 
-  if (news.isLoading) {
+function LatestNewsRail() {
+  const content = useContentTab('technology');
+  const items = sectionItems(content.data, 'news').slice(0, 3);
+
+  if (content.isLoading) {
     return (
       <RailCard title="Latest news">
         <div className="space-y-2.5">
@@ -88,14 +82,14 @@ function LatestNewsRail() {
     return (
       <RailCard title="Latest news">
         <p className="text-[12.5px] leading-relaxed text-muted">
-          Fresh tech stories will show up here as soon as feeds update.
+          Today&apos;s stories are still arriving.
         </p>
       </RailCard>
     );
   }
 
   return (
-    <RailCard title="Latest news" action={<ViewMore to="/news" label="See all" />}>
+    <RailCard title="Latest news" action={<ViewMore to="/technology" label="See all" />}>
       <div className="divide-y divide-line">
         {items.map((item) => (
           <NewsCompactRow key={item.id} item={item} />
@@ -106,11 +100,11 @@ function LatestNewsRail() {
 }
 
 function UpcomingEventsRail() {
-  const events = useSections('events');
+  const content = useContentTab('discover');
   const now = Date.now();
 
-  const upcoming = (events.data ?? [])
-    .flatMap((section) => section.items)
+  const upcoming = ['hackathons', 'contests', 'ctf']
+    .flatMap((key) => sectionItems(content.data, key))
     .filter((item) => {
       const end = item.endsAt ? new Date(item.endsAt).getTime() : null;
       return end === null || end > now;
@@ -122,9 +116,9 @@ function UpcomingEventsRail() {
     })
     .slice(0, 3);
 
-  if (events.isLoading) {
+  if (content.isLoading) {
     return (
-      <RailCard title="Upcoming events">
+      <RailCard title="Coming up">
         <div className="space-y-2.5">
           {[0, 1, 2].map((index) => (
             <Skeleton key={index} className="h-8 w-full" />
@@ -136,16 +130,16 @@ function UpcomingEventsRail() {
 
   if (upcoming.length === 0) {
     return (
-      <RailCard title="Upcoming events">
+      <RailCard title="Coming up">
         <p className="text-[12.5px] leading-relaxed text-muted">
-          Upcoming hackathons, contests, and CTFs will appear here as they are announced.
+          Nothing on the calendar just yet.
         </p>
       </RailCard>
     );
   }
 
   return (
-    <RailCard title="Upcoming events" action={<ViewMore to="/events" label="See all" />}>
+    <RailCard title="Coming up" action={<ViewMore to="/discover" label="See all" />}>
       <ul className="space-y-2.5">
         {upcoming.map((item) => (
           <li key={item.id}>
@@ -223,6 +217,11 @@ function AuthorRail({ postId }: { postId: string }) {
   );
 }
 
+const activeTab = (pathname: string): ContentTabSlug | null =>
+  CONTENT_TABS.find(
+    (tab) => pathname === TAB_PATHS[tab.slug] || pathname.startsWith(`${TAB_PATHS[tab.slug]}/`),
+  )?.slug ?? null;
+
 export function RightRail() {
   const { pathname } = useLocation();
   const params = useParams();
@@ -241,6 +240,7 @@ export function RightRail() {
     return null;
   }
 
+  const tab = activeTab(pathname);
   let content: ReactNode = null;
 
   if (pathname === '/buzz' || pathname === '/') {
@@ -250,19 +250,8 @@ export function RightRail() {
         <UpcomingEventsRail />
       </>
     );
-  } else if (pathname.startsWith('/news')) {
-    content = <SectionRail kind="news" basePath="/news" sections={NEWS_SECTIONS} />;
-  } else if (pathname.startsWith('/trending')) {
-    content = <SectionRail kind="trending" basePath="/trending" sections={TRENDING_SECTIONS} />;
-  } else if (pathname.startsWith('/podcasts')) {
-    content = <SectionRail kind="podcasts" basePath="/podcasts" sections={PODCAST_SECTIONS} />;
-  } else if (pathname.startsWith('/events')) {
-    content = (
-      <>
-        <UpcomingEventsRail />
-        <SectionRail kind="events" basePath="/events" sections={EVENT_SECTIONS} />
-      </>
-    );
+  } else if (tab) {
+    content = <SectionRail tab={tab} />;
   } else if (pathname.startsWith('/posts/') && params.id) {
     content = <AuthorRail postId={params.id} />;
   }

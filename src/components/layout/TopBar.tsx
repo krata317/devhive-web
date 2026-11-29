@@ -1,13 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
-import {
-  Bell,
-  CalendarDays,
-  MessageSquare,
-  Mic,
-  Newspaper,
-  Settings,
-  TrendingUp,
-} from 'lucide-react';
+import { Bell, Code2, Compass, MessageSquare, Newspaper, Settings, Shield } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useAuth } from '@/providers/AuthProvider';
 import { useUnreadCount } from '@/features/notifications/queries';
@@ -66,10 +58,10 @@ export function TopBar() {
 
 const TABS = [
   { to: '/buzz', label: 'Buzz', icon: MessageSquare },
-  { to: '/news', label: 'News', icon: Newspaper },
-  { to: '/trending', label: 'Trending', icon: TrendingUp },
-  { to: '/podcasts', label: 'Podcasts', icon: Mic },
-  { to: '/events', label: 'Events', icon: CalendarDays },
+  { to: '/discover', label: 'Discover', icon: Compass },
+  { to: '/technology', label: 'Technology', icon: Newspaper },
+  { to: '/development', label: 'Development', icon: Code2 },
+  { to: '/cybersecurity', label: 'Cybersecurity', icon: Shield },
 ] as const;
 
 export function MobileTabBar() {

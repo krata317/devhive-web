@@ -47,7 +47,7 @@ export function AdminModerationPage() {
     <div>
       <AdminHeader
         title="Moderation"
-        description="Only posts whose author appealed an automated decision appear here. Accepting restores the post; rejecting removes it and issues a warning."
+        description="Appeals waiting on a decision. Accepting restores the post; rejecting removes it and issues a warning."
       />
 
       <div className="mb-4">

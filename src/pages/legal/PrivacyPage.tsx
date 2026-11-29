@@ -8,8 +8,8 @@ export function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="27 November 2026"
-      intro="What DevHive collects, why it is collected, how long it is kept, and what you can ask us to do with it."
+      updated="29 November 2026"
+      intro="What we collect, why we keep it, and how to get a copy or have it removed."
     >
       <section>
         <h2>1. What we collect</h2>
@@ -96,8 +96,8 @@ export function PrivacyPage() {
             articles from external publications, never to your posts.
           </li>
           <li>
-            <strong>Publishers:</strong> news, podcast, event and trending items link to external
-            sites. We do not send them your account information.
+            <strong>Publishers:</strong> articles, podcasts, events, videos and projects link to
+            external sites. We do not send them your account information.
           </li>
         </ul>
       </section>

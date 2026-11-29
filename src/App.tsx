@@ -29,36 +29,19 @@ const BuzzPage = lazy(() =>
 const PostPage = lazy(() =>
   import('@/pages/buzz/PostPage').then((module) => ({ default: module.PostPage })),
 );
-const NewsPage = lazy(() =>
-  import('@/pages/news/NewsPage').then((module) => ({ default: module.NewsPage })),
-);
-const NewsSectionPage = lazy(() =>
-  import('@/pages/news/NewsSectionPage').then((module) => ({
-    default: module.NewsSectionPage,
+const ContentTabPage = lazy(() =>
+  import('@/pages/content/ContentTabPage').then((module) => ({
+    default: module.ContentTabPage,
   })),
 );
-const TrendingPage = lazy(() =>
-  import('@/pages/trending/TrendingPage').then((module) => ({ default: module.TrendingPage })),
-);
-const TrendingSectionPage = lazy(() =>
-  import('@/pages/trending/TrendingSectionPage').then((module) => ({
-    default: module.TrendingSectionPage,
+const ContentSectionPage = lazy(() =>
+  import('@/pages/content/ContentSectionPage').then((module) => ({
+    default: module.ContentSectionPage,
   })),
 );
-const EventsPage = lazy(() =>
-  import('@/pages/events/EventsPage').then((module) => ({ default: module.EventsPage })),
-);
-const EventsSectionPage = lazy(() =>
-  import('@/pages/events/EventsSectionPage').then((module) => ({
-    default: module.EventsSectionPage,
-  })),
-);
-const PodcastsPage = lazy(() =>
-  import('@/pages/podcasts/PodcastsPage').then((module) => ({ default: module.PodcastsPage })),
-);
-const PodcastsSectionPage = lazy(() =>
-  import('@/pages/podcasts/PodcastsSectionPage').then((module) => ({
-    default: module.PodcastsSectionPage,
+const NotificationsPage = lazy(() =>
+  import('@/pages/notifications/NotificationsPage').then((module) => ({
+    default: module.NotificationsPage,
   })),
 );
 const TermsPage = lazy(() =>
@@ -66,11 +49,6 @@ const TermsPage = lazy(() =>
 );
 const PrivacyPage = lazy(() =>
   import('@/pages/legal/PrivacyPage').then((module) => ({ default: module.PrivacyPage })),
-);
-const NotificationsPage = lazy(() =>
-  import('@/pages/notifications/NotificationsPage').then((module) => ({
-    default: module.NotificationsPage,
-  })),
 );
 const ProfilePage = lazy(() =>
   import('@/pages/profile/ProfilePage').then((module) => ({ default: module.ProfilePage })),
@@ -198,14 +176,26 @@ export default function App() {
                 >
                   <Route path="buzz" element={<BuzzPage />} />
                   <Route path="posts/:id" element={<PostPage />} />
-                  <Route path="news" element={<NewsPage />} />
-                  <Route path="news/:section" element={<NewsSectionPage />} />
-                  <Route path="trending" element={<TrendingPage />} />
-                  <Route path="trending/:section" element={<TrendingSectionPage />} />
-                  <Route path="events" element={<EventsPage />} />
-                  <Route path="events/:section" element={<EventsSectionPage />} />
-                  <Route path="podcasts" element={<PodcastsPage />} />
-                  <Route path="podcasts/:section" element={<PodcastsSectionPage />} />
+                  <Route path="discover" element={<ContentTabPage tab="discover" />} />
+                  <Route
+                    path="discover/:section"
+                    element={<ContentSectionPage tab="discover" />}
+                  />
+                  <Route path="technology" element={<ContentTabPage tab="technology" />} />
+                  <Route
+                    path="technology/:section"
+                    element={<ContentSectionPage tab="technology" />}
+                  />
+                  <Route path="development" element={<ContentTabPage tab="development" />} />
+                  <Route
+                    path="development/:section"
+                    element={<ContentSectionPage tab="development" />}
+                  />
+                  <Route path="cybersecurity" element={<ContentTabPage tab="cybersecurity" />} />
+                  <Route
+                    path="cybersecurity/:section"
+                    element={<ContentSectionPage tab="cybersecurity" />}
+                  />
                   <Route path="users/:username" element={<ProfilePage />} />
                   <Route path="notifications" element={<NotificationsPage />} />
                   <Route path="settings" element={<SettingsLayout />}>

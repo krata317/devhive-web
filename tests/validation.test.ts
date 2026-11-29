@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   passwordStrength,
+  validateAdminPassword,
   validateDisplayName,
   validateEmail,
   validateOtp,
@@ -82,5 +83,14 @@ describe('passwordStrength', () => {
   it('scores longer mixed passwords higher', () => {
     expect(passwordStrength('abc').label).toBe('Too short');
     expect(passwordStrength('Abcdef12').score).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('admin password policy', () => {
+  it('requires twelve characters, unlike the member policy', () => {
+    expect(validateAdminPassword('')).toBe('Enter a new password.');
+    expect(validateAdminPassword('short123')).toBe('Use at least 12 characters.');
+    expect(validateAdminPassword('a-brand-new-password')).toBeNull();
+    expect(validatePassword('short123')).toBeNull();
   });
 });

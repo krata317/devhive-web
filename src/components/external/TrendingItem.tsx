@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from 'react';
 import { ArrowUpRight, Download, Heart, Play, Star } from 'lucide-react';
-import type { ExternalItem } from '@/lib/api/types';
+import type { ExternalItem, SectionPresentation } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { formatCount, formatDate, hostOf } from '@/lib/format';
 import { numberMeta, stringListMeta, stringMeta } from '@/lib/sections';
 import { ShareButton } from '@/components/share/ShareButton';
+import { Badge } from '@/components/ui/feedback';
 
 function Stat({ icon: Icon, value }: { icon: typeof Star; value: number | null }) {
   if (value === null) return null;
@@ -104,10 +105,12 @@ function RepositoryCard({ item }: { item: ExternalItem }) {
   );
 }
 
+/** Hugging Face models and datasets share a section, so one card covers both. */
 function ModelCard({ item }: { item: ExternalItem }) {
   const likes = numberMeta(item.metadata, 'likes');
   const downloads = numberMeta(item.metadata, 'downloads');
   const pipeline = stringMeta(item.metadata, 'pipelineTag');
+  const assetKind = stringMeta(item.metadata, 'assetKind');
   const tags = stringListMeta(item.metadata, 'tags').slice(0, 3);
 
   return (
@@ -125,6 +128,11 @@ function ModelCard({ item }: { item: ExternalItem }) {
       </div>
 
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
+        {assetKind ? (
+          <Badge tone={assetKind === 'dataset' ? 'neutral' : 'accent'}>
+            {assetKind === 'dataset' ? 'Dataset' : 'Model'}
+          </Badge>
+        ) : null}
         {pipeline ? <Topic>{pipeline.replace(/-/g, ' ')}</Topic> : null}
         {downloads !== null ? (
           <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-subtle">
@@ -135,32 +143,6 @@ function ModelCard({ item }: { item: ExternalItem }) {
           <Topic key={tag}>{tag}</Topic>
         ))}
       </div>
-    </Shell>
-  );
-}
-
-function DatasetCard({ item }: { item: ExternalItem }) {
-  const downloads = numberMeta(item.metadata, 'downloads');
-  const likes = numberMeta(item.metadata, 'likes');
-  const tags = stringListMeta(item.metadata, 'tags').slice(0, 3);
-
-  return (
-    <Shell href={item.url} title={item.title}>
-      <h3 className="truncate font-mono text-[13px] font-medium text-ink transition-colors group-hover:text-accent">
-        {item.title}
-      </h3>
-      <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-        {item.author ? <span className="text-[11.5px] text-subtle">{item.author}</span> : null}
-        <Stat icon={Download} value={downloads} />
-        <Stat icon={Heart} value={likes} />
-      </div>
-      {tags.length > 0 ? (
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {tags.map((tag) => (
-            <Topic key={tag}>{tag}</Topic>
-          ))}
-        </div>
-      ) : null}
     </Shell>
   );
 }
@@ -196,12 +178,7 @@ function VideoCard({ item }: { item: ExternalItem }) {
 
   return (
     <article className="group relative overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft">
-      <a
-        href={item.url}
-        target="_blank"
-        rel="noreferrer noopener"
-        className="focus-ring block pb-10"
-      >
+      <a href={item.url} target="_blank" rel="noreferrer noopener" className="focus-ring block pb-10">
         {item.imageUrl && !failed ? (
           <div className="relative aspect-video w-full overflow-hidden bg-raised">
             <img
@@ -241,21 +218,19 @@ function VideoCard({ item }: { item: ExternalItem }) {
 
 export function TrendingItem({
   item,
-  section,
+  presentation,
 }: {
   item: ExternalItem;
-  section: string;
+  presentation: SectionPresentation;
 }) {
-  switch (section) {
-    case 'repositories':
+  switch (presentation) {
+    case 'repository':
       return <RepositoryCard item={item} />;
-    case 'models':
+    case 'model':
       return <ModelCard item={item} />;
-    case 'datasets':
-      return <DatasetCard item={item} />;
-    case 'papers':
+    case 'paper':
       return <PaperCard item={item} />;
-    case 'youtube':
+    case 'video':
       return <VideoCard item={item} />;
     default:
       return (
@@ -268,16 +243,16 @@ export function TrendingItem({
 }
 
 export function TrendingGrid({
-  section,
+  presentation,
   items,
 }: {
-  section: string;
+  presentation: SectionPresentation;
   items: ExternalItem[];
 }) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {items.map((item) => (
-        <TrendingItem key={item.id} item={item} section={section} />
+        <TrendingItem key={item.id} item={item} presentation={presentation} />
       ))}
     </div>
   );

@@ -8,7 +8,7 @@ import { getSiteUrl } from './publicConfig';
  */
 
 const INVITATION = (appUrl: string): string =>
-  `Found on DevHive — join the developer community: ${appUrl}`;
+  `Shared from DevHive — a quieter place to keep up with the work of building software. Join us: ${appUrl}`;
 
 /** Absolute, shareable URL of a Buzz post. */
 export const postShareUrl = (postId: string, base: string = getSiteUrl()): string =>

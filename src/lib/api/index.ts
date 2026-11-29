@@ -2,7 +2,7 @@ export { API_BASE_URL, ApiError, NetworkError, api, errorMessage, isApiError, is
 export { authApi } from './auth';
 export { postsApi } from './posts';
 export { usersApi } from './users';
-export { externalApi, type ExternalKind } from './external';
+export { contentApi, type SectionPage } from './external';
 export { notificationsApi } from './notifications';
 export { settingsApi } from './settings';
 export { adminApi, ADMIN_USERNAME } from './admin';

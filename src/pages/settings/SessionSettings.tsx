@@ -110,7 +110,7 @@ export function SessionSettings() {
   return (
     <SettingsCard
       title="Active sessions"
-      description="Manage devices currently signed in to your account. Changing your password signs out all sessions."
+      description="Where you're signed in. Changing your password signs out every other device."
       footer={
         <div className="flex flex-wrap items-center gap-2">
           <Button

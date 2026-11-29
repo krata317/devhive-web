@@ -7,10 +7,10 @@ The web client for **DevHive** — a fast, chronological developer community for
 ## Sections
 
 - **Buzz** — Chronological engineering discussions, Q&A, replies, votes, and reposts.
-- **News** — Curated tech reporting from leading publications, opening directly at the source.
-- **Trending** — Popular GitHub repositories, Hugging Face models & datasets, research papers, and videos.
-- **Podcasts** — Engineering shows from builders and maintainers.
-- **Events** — Upcoming hackathons, coding contests, and CTF competitions in your local timezone.
+- **Discover** — Hackathons, coding contests, CTFs, trending videos, open-source projects, models, datasets and podcasts.
+- **Technology** — Reporting, developer communities and the Indian tech press.
+- **Development** — Architecture, platform releases, AI engineering and research.
+- **Cybersecurity** — Breaches, threat intelligence and official advisories.
 
 ---
 

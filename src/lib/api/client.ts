@@ -61,7 +61,18 @@ export function isNetworkError(error: unknown): error is NetworkError {
 }
 
 export function errorMessage(error: unknown): string {
-  if (isApiError(error) || isNetworkError(error)) return error.message;
+  if (isApiError(error)) {
+    // Validation responses carry per-field details. Showing the first one is more useful than
+    // the generic "Request validation failed" headline.
+    if (Array.isArray(error.details)) {
+      const first = error.details[0] as { message?: unknown } | undefined;
+      if (first && typeof first.message === 'string' && first.message.trim()) {
+        return first.message;
+      }
+    }
+    return error.message;
+  }
+  if (isNetworkError(error)) return error.message;
   if (error instanceof Error && error.message) return error.message;
   return 'Something went wrong.';
 }

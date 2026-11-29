@@ -1,7 +1,11 @@
 import { api } from './client';
-import type { ApiEnvelope, ExternalItem, ExternalSection, PageEnvelope } from './types';
-
-export type ExternalKind = 'news' | 'events' | 'trending' | 'podcasts';
+import type {
+  ApiEnvelope,
+  ContentTabResponse,
+  ContentTabSlug,
+  ExternalItem,
+  PageEnvelope,
+} from './types';
 
 export interface SectionPage {
   items: ExternalItem[];
@@ -10,19 +14,25 @@ export interface SectionPage {
   nextCursor: string | null;
 }
 
-export const externalApi = {
-  sections: (kind: ExternalKind, signal?: AbortSignal) =>
+export const contentApi = {
+  tab: (
+    tab: ContentTabSlug,
+    options: { q?: string; preview?: number; signal?: AbortSignal } = {},
+  ) =>
     api
-      .get<ApiEnvelope<{ sections: ExternalSection[] }>>(`/${kind}`, { signal })
-      .then((response) => response.data.sections),
+      .get<ApiEnvelope<ContentTabResponse>>(`/content/${tab}`, {
+        query: { q: options.q || undefined, preview: options.preview },
+        signal: options.signal,
+      })
+      .then((response) => response.data),
 
   sectionPage: (
-    kind: ExternalKind,
+    tab: ContentTabSlug,
     section: string,
     options: { cursor?: string; limit?: number; signal?: AbortSignal } = {},
   ): Promise<SectionPage> =>
     api
-      .get<PageEnvelope<ExternalItem>>(`/${kind}/${encodeURIComponent(section)}`, {
+      .get<PageEnvelope<ExternalItem>>(`/content/${tab}/${encodeURIComponent(section)}`, {
         query: {
           cursor: options.cursor,
           limit: options.limit,

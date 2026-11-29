@@ -76,7 +76,7 @@ export function AppearanceSettings() {
 
       <SettingsCard
         title="Accent colour"
-        description="Applied to primary buttons, active tabs, and links across both themes."
+        description="One colour, used sparingly."
       >
         <div className="flex flex-wrap gap-2.5">
           {ACCENT_COLORS.map((option) => {
@@ -138,11 +138,12 @@ export function AppearanceSettings() {
 /** Mirrors the accent values defined in the stylesheet, for the swatch preview only. */
 function accentRgb(accent: AccentColor): string {
   const map: Record<AccentColor, string> = {
+    ember: '184 67 31',
     violet: '99 102 241',
     blue: '37 99 235',
     green: '5 150 105',
-    amber: '217 119 6',
-    rose: '225 29 72',
+    amber: '180 83 9',
+    rose: '190 24 93',
     teal: '13 148 136',
     slate: '71 85 105',
   };

@@ -137,7 +137,7 @@ export function RegisterPage() {
   return (
     <AuthShell
       title="Create your account"
-      description="Verify your email, choose a permanent username, and you're in."
+      description="Three short steps, then you're in."
       footer={
         <>
           Already have an account?{' '}

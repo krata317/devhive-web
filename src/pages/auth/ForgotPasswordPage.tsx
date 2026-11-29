@@ -106,7 +106,7 @@ export function ForgotPasswordPage() {
   return (
     <AuthShell
       title="Reset your password"
-      description="Enter your email to receive a 6-digit verification code."
+      description="We'll send a code to get you back in."
       backTo="/login"
       backLabel="Back to sign in"
       footer={

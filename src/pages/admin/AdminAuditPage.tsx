@@ -26,7 +26,7 @@ export function AdminAuditPage() {
     <div>
       <AdminHeader
         title="Audit log"
-        description="Every admin and system action that changes state, newest first."
+        description="A record of every action taken in this console."
         actions={
           <Button
             variant="danger"

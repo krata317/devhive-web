@@ -12,7 +12,7 @@ export function NotFoundPage() {
         <Compass size={22} aria-hidden="true" />
       </span>
       <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">404</p>
-      <h1 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-ink">
+      <h1 className="mt-2 font-serif text-[30px] leading-none tracking-[-0.025em] text-ink">
         Page not found
       </h1>
       <p className="mt-2 text-[13.5px] leading-relaxed text-muted">

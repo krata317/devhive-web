@@ -46,72 +46,75 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-canvas">
       <ConnectionBanner />
-      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-4 py-12">
-        <div className="mb-10 flex items-center justify-between">
-          <Logo />
-          <ThemeToggle />
+      <div className="hero-wash pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+
+      <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-6 sm:px-6">
+        <Logo />
+        <ThemeToggle />
+      </header>
+
+      <main className="relative flex flex-1 items-center justify-center px-4 pb-20 sm:px-6">
+        <div className="w-full max-w-[380px]">
+          <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-surface text-accent shadow-soft">
+            <ShieldCheck size={20} strokeWidth={1.9} aria-hidden="true" />
+          </div>
+
+          <p className="eyebrow">Restricted</p>
+          <h1 className="mt-3 font-serif text-[36px] leading-[0.95] tracking-[-0.03em] text-ink">
+            Admin console
+          </h1>
+          <p className="mt-3 text-[13px] leading-relaxed text-muted">
+            Operator credentials only.
+          </p>
+
+          <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
+            <Field label="Username" htmlFor="admin-username">
+              <Input
+                id="admin-username"
+                value={username}
+                autoComplete="username"
+                autoCapitalize="none"
+                onChange={(event) => {
+                  setUsername(event.target.value);
+                  setError(null);
+                }}
+                invalid={Boolean(error)}
+              />
+            </Field>
+
+            <Field label="Password" htmlFor="admin-password">
+              <Input
+                id="admin-password"
+                type="password"
+                value={password}
+                autoComplete="current-password"
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setError(null);
+                }}
+                invalid={Boolean(error)}
+              />
+            </Field>
+
+            {error ? <InlineError>{error}</InlineError> : null}
+
+            <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
+              Sign in
+            </Button>
+          </form>
+
+          <p className="mt-6 text-[11.5px] leading-relaxed text-subtle">
+            Forgotten the password?{' '}
+            <Link to="/admin/forgot-password" className="link-quiet">
+              Reset it by email
+            </Link>
+            . That signs out every other operator session.
+          </p>
         </div>
-
-        <div className="mt-10 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-raised px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
-            <ShieldCheck size={10} aria-hidden="true" />
-            Operator access
-          </span>
-        </div>
-        <h1 className="mt-3 text-[24px] font-semibold tracking-[-0.02em] text-ink">Admin console</h1>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-          Sign in with your operator credentials. Sessions remain active for 12 hours.
-        </p>
-
-        <form onSubmit={submit} className="card mt-6 space-y-4 p-5" noValidate>
-          <Field label="Username" htmlFor="admin-username">
-            <Input
-              id="admin-username"
-              value={username}
-              autoComplete="username"
-              autoCapitalize="none"
-              onChange={(event) => {
-                setUsername(event.target.value);
-                setError(null);
-              }}
-              invalid={Boolean(error)}
-            />
-          </Field>
-
-          <Field label="Password" htmlFor="admin-password">
-            <Input
-              id="admin-password"
-              type="password"
-              value={password}
-              autoComplete="current-password"
-              onChange={(event) => {
-                setPassword(event.target.value);
-                setError(null);
-              }}
-              invalid={Boolean(error)}
-            />
-          </Field>
-
-          {error ? <InlineError>{error}</InlineError> : null}
-
-          <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
-            Sign in
-          </Button>
-        </form>
-
-        <p className="mt-5 text-[12px] leading-relaxed text-subtle">
-          Forgot your password?{' '}
-          <Link
-            to="/admin/forgot-password"
-            className="font-medium text-accent underline underline-offset-2"
-          >
-            Reset via email
-          </Link>
-          . Resetting signs out all active operator sessions.
-        </p>
-      </div>
+      </main>
     </div>
   );
 }

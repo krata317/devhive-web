@@ -23,7 +23,7 @@ export function BuzzPage() {
         serif
         eyebrow="Community"
         title="Buzz"
-        description="Share ideas, ask technical questions, and discuss what you're building — newest first."
+        description="Questions worth asking. Answers worth keeping."
         actions={
           <IconButton
             label="Refresh feed"
@@ -56,8 +56,8 @@ export function BuzzPage() {
       {feed.data && posts.length === 0 ? (
         <EmptyState
           icon={<Inbox size={20} />}
-          title="No posts yet"
-          description="It's quiet in here — publish the first post to kick off the conversation."
+          title="Nothing here yet"
+          description="Start the first conversation — someone else is probably wondering the same thing."
         />
       ) : null}
 

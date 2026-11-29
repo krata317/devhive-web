@@ -53,7 +53,7 @@ export function LoginPage() {
       if (isApiError(loginError) && loginError.status === 429) {
         setError(loginError.message);
       } else if (isApiError(loginError) && loginError.status === 401) {
-        setError('Incorrect username/email or password. Please try again.');
+        setError('That username and password do not match.');
       } else {
         setError(errorMessage(loginError));
       }
@@ -65,7 +65,7 @@ export function LoginPage() {
   return (
     <AuthShell
       title="Welcome back"
-      description="Sign in with your username or email to continue to DevHive."
+      description="Pick up where you left off."
       footer={
         <>
           Don&apos;t have an account?{' '}

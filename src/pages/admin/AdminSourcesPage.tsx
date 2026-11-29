@@ -6,6 +6,7 @@ import { AdminHeader, AdminTable, StatusDot, Td, Th } from './adminUi';
 import { ErrorState, LoadingBlock } from '@/components/ui/feedback';
 import { Button } from '@/components/ui/Button';
 import { useToast } from '@/providers/ToastProvider';
+import { CONTENT_TABS, sectionOf } from '@/lib/sections';
 
 export function AdminSourcesPage() {
   const sources = useAdminSources();
@@ -27,18 +28,17 @@ export function AdminSourcesPage() {
     );
   }
 
-  const groups = [
-    { kind: 'NEWS', label: 'News' },
-    { kind: 'EVENT', label: 'Events' },
-    { kind: 'TRENDING', label: 'Trending' },
-    { kind: 'PODCAST', label: 'Podcasts' },
-  ] as const;
+  const groups = CONTENT_TABS.map((tab) => ({
+    kind: tab.kind,
+    slug: tab.slug,
+    label: tab.label,
+  }));
 
   return (
     <div>
       <AdminHeader
-        title="Source health"
-        description="Every external feed the worker refreshes, with the last attempt and the cached item count."
+        title="Sources"
+        description="Where content comes from, and how each source is holding up."
         actions={
           <Button
             variant="secondary"
@@ -80,7 +80,9 @@ export function AdminSourcesPage() {
                       <span className="font-medium text-ink">{source.name}</span>
                       <span className="ml-2 font-mono text-[10px] text-subtle">{source.key}</span>
                     </Td>
-                    <Td className="font-mono text-[11px] text-muted">{source.section}</Td>
+                    <Td className="font-mono text-[11px] text-muted">
+                      {sectionOf(group.slug, source.section)?.label ?? source.section}
+                    </Td>
                     <Td>
                       <StatusDot status={source.healthy ? 'up' : 'failed'} />
                       {source.consecutiveFailures > 0 ? (

@@ -251,8 +251,8 @@ export function PostPage() {
           <EmptyState
             compact
             icon={<MessageSquare size={18} />}
-            title="No replies yet"
-            description="Start the discussion by adding the first reply."
+          title="No replies yet"
+          description="Be the first to say something."
           />
         ) : null}
 

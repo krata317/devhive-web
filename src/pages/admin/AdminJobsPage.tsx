@@ -35,13 +35,13 @@ export function AdminJobsPage() {
     <div>
       <AdminHeader
         title="Background jobs"
-        description="Queue depth for the last seven days, read directly from the pg-boss tables."
+        description="Background work over the last seven days."
       />
 
       {queues.length === 0 ? (
         <EmptyState
           title="No job history"
-          description="The worker has not created jobs yet, or pg-boss tables are not readable with the current database role."
+          description="Nothing has run yet. Work appears here as soon as the worker starts."
         />
       ) : (
         <AdminTable>

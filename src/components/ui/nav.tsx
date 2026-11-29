@@ -79,7 +79,6 @@ export function PageHeader({
   title,
   description,
   actions,
-  serif,
   className,
 }: PageHeaderProps) {
   return (
@@ -90,19 +89,12 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0">
-        {eyebrow ? <p className="eyebrow mb-2">{eyebrow}</p> : null}
-        <h1
-          className={cn(
-            'tracking-[-0.025em] text-ink',
-            serif
-              ? 'font-serif text-[34px] leading-[1.02] sm:text-[42px]'
-              : 'text-[24px] font-semibold leading-[1.15] sm:text-[28px]',
-          )}
-        >
+        {eyebrow ? <p className="eyebrow mb-2.5">{eyebrow}</p> : null}
+        <h1 className="font-serif text-[clamp(2rem,4vw,2.75rem)] leading-[1.0] tracking-[-0.03em] text-ink">
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-2.5 max-w-2xl text-[13.5px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}

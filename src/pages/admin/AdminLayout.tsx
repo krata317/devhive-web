@@ -58,10 +58,10 @@ export function AdminLayout() {
       <ConnectionBanner />
 
       <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 w-full max-w-[1360px] items-center gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 w-full max-w-[1360px] items-center gap-3 px-4 sm:px-6">
           <Logo />
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
-            <ShieldCheck size={11} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.12em] text-accent">
+            <ShieldCheck size={10} aria-hidden="true" />
             Admin
           </span>
 

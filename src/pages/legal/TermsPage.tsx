@@ -8,8 +8,8 @@ export function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      updated="27 November 2026"
-      intro="These terms describe what you can expect from DevHive and what we expect from you."
+      updated="29 November 2026"
+      intro="What you can expect from DevHive, and what we expect from you."
     >
       <section>
         <h2>1. Who we are</h2>
@@ -121,7 +121,7 @@ export function TermsPage() {
       <section>
         <h2>6. External content</h2>
         <p>
-          News, trending items, podcasts and events link to third-party websites. We do not control
+          Articles, podcasts, events and projects link to third-party websites. We do not control
           that content and are not responsible for it. Following an external link is subject to that
           site&apos;s own terms and privacy policy.
         </p>

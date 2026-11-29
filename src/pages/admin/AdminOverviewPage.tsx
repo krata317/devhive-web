@@ -41,7 +41,7 @@ export function AdminOverviewPage() {
     <div>
       <AdminHeader
         title="Overview"
-        description="Live platform metrics and moderation queues."
+        description="Activity across the platform, and the cases waiting on you."
         actions={
           <Button
             variant="secondary"

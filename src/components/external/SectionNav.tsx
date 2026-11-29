@@ -1,15 +1,16 @@
 import { Link, useLocation } from 'react-router-dom';
-import { sectionLabel, type SectionKind } from '@/lib/sections';
+import { sectionOf, TAB_PATHS } from '@/lib/sections';
+import type { ContentTabSlug } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 
 interface SectionNavProps {
-  kind: SectionKind;
-  basePath: string;
+  tab: ContentTabSlug;
   sections: readonly string[];
 }
 
-export function SectionNav({ kind, basePath, sections }: SectionNavProps) {
+export function SectionNav({ tab, sections }: SectionNavProps) {
   const { pathname } = useLocation();
+  const basePath = TAB_PATHS[tab];
 
   return (
     <nav aria-label="Sections" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 no-scrollbar">
@@ -23,7 +24,7 @@ export function SectionNav({ kind, basePath, sections }: SectionNavProps) {
           className="chip shrink-0"
           data-active={pathname === `${basePath}/${section}`}
         >
-          {sectionLabel(kind, section)}
+          {sectionOf(tab, section)?.label ?? section}
         </Link>
       ))}
     </nav>

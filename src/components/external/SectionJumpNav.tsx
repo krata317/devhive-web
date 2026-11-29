@@ -1,12 +1,12 @@
 import type { MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/cn';
-import { sectionLabel, type SectionKind } from '@/lib/sections';
+import { sectionOf, TAB_PATHS } from '@/lib/sections';
+import type { ContentTabSlug } from '@/lib/api/types';
 import { prefersReducedMotion, useActiveSection } from '@/hooks/useActiveSection';
 
 interface SectionJumpNavProps {
-  kind: SectionKind;
-  basePath: string;
+  tab: ContentTabSlug;
   sections: readonly string[];
 }
 
@@ -14,8 +14,9 @@ interface SectionJumpNavProps {
  * Lists the sections on the page and jumps to them. On a section's own page the entries
  * navigate instead, so the control is never a dead link.
  */
-export function SectionJumpNav({ kind, basePath, sections }: SectionJumpNavProps) {
+export function SectionJumpNav({ tab, sections }: SectionJumpNavProps) {
   const { pathname } = useLocation();
+  const basePath = TAB_PATHS[tab];
   const onBasePage = pathname === basePath;
   const active = useActiveSection(onBasePage ? [...sections] : []);
 
@@ -59,7 +60,7 @@ export function SectionJumpNav({ kind, basePath, sections }: SectionJumpNavProps
                 )}
                 aria-hidden="true"
               />
-              <span className="truncate">{sectionLabel(kind, section)}</span>
+              <span className="truncate">{sectionOf(tab, section)?.label ?? section}</span>
             </Link>
           </li>
         );

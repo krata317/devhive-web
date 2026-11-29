@@ -1,81 +1,101 @@
-import type { EventSection, NewsSection, PodcastSection, TrendingSection } from './api/types';
+import type { ContentTabSlug, SectionPresentation } from './api/types';
 
-export const NEWS_SECTIONS: NewsSection[] = ['trending', 'leaders', 'ai', 'security', 'india'];
-export const EVENT_SECTIONS: EventSection[] = ['contests', 'hackathons', 'ctf'];
-export const TRENDING_SECTIONS: TrendingSection[] = [
-  'youtube',
-  'repositories',
-  'models',
-  'datasets',
-  'papers',
+export interface SectionDefinition {
+  key: string;
+  label: string;
+  description: string;
+  presentation: SectionPresentation;
+}
+
+export type ContentTabKind = 'DISCOVER' | 'TECHNOLOGY' | 'DEVELOPMENT' | 'CYBERSECURITY';
+
+export interface TabDefinition {
+  slug: ContentTabSlug;
+  /** The server's `SourceKind` value for this tab. */
+  kind: ContentTabKind;
+  label: string;
+  description: string;
+  /** Maximum items the API keeps per section. */
+  limit: number;
+  sections: SectionDefinition[];
+}
+
+/**
+ * Mirrors the server's content hierarchy. The API also returns these labels and descriptions,
+ * so this copy is only used for navigation and for the first paint before data arrives.
+ */
+export const CONTENT_TABS: TabDefinition[] = [
+  {
+    slug: 'discover',
+    kind: 'DISCOVER',
+    label: 'Discover',
+    description: 'Hackathons, contests, open source and the shows worth your commute.',
+    limit: 30,
+    sections: [
+      { key: 'hackathons', label: 'Hackathons', description: 'Weekend builds, online jams and open challenges.', presentation: 'event' },
+      { key: 'contests', label: 'Coding Contests', description: 'Timed rounds on LeetCode, CodeChef and Codeforces.', presentation: 'event' },
+      { key: 'ctf', label: 'CTF', description: 'Security competitions from around the world.', presentation: 'event' },
+      { key: 'youtube', label: 'YouTube', description: 'What developers are watching this week.', presentation: 'video' },
+      { key: 'open-source', label: 'Open Source Trends', description: 'Projects people are starring.', presentation: 'repository' },
+      { key: 'hugging-face', label: 'Hugging Face', description: 'Models and datasets people keep reaching for.', presentation: 'model' },
+      { key: 'podcasts', label: 'Podcasts', description: 'Long conversations with the people behind the tools.', presentation: 'podcast' },
+    ],
+  },
+  {
+    slug: 'technology',
+    kind: 'TECHNOLOGY',
+    label: 'Technology',
+    description: "The industry as it's being reported, and the people talking about it.",
+    limit: 60,
+    sections: [
+      { key: 'news', label: 'News', description: "The industry, as it's being reported.", presentation: 'article' },
+      { key: 'communities', label: 'Communities', description: 'Where developers talk shop.', presentation: 'article' },
+      { key: 'indian-tech', label: 'Indian Tech', description: 'The Indian technology and startup press.', presentation: 'article' },
+    ],
+  },
+  {
+    slug: 'development',
+    kind: 'DEVELOPMENT',
+    label: 'Development',
+    description: 'How systems are built, and what the people building them are learning.',
+    limit: 60,
+    sections: [
+      { key: 'architecture', label: 'Software Architecture', description: 'How systems get designed, and why.', presentation: 'article' },
+      { key: 'platforms', label: 'Developer Platforms', description: 'Releases and guidance from the platforms you build on.', presentation: 'article' },
+      { key: 'ai-engineering', label: 'AI Engineering', description: 'Building with models, in practice.', presentation: 'article' },
+      { key: 'research-labs', label: 'Research Labs', description: 'What the labs are working on.', presentation: 'article' },
+      { key: 'papers', label: 'Research Papers', description: 'Papers with momentum behind them.', presentation: 'paper' },
+    ],
+  },
+  {
+    slug: 'cybersecurity',
+    kind: 'CYBERSECURITY',
+    label: 'Cybersecurity',
+    description: 'Breaches, advisories and the research that lands before the patch.',
+    limit: 40,
+    sections: [
+      { key: 'news', label: 'News', description: 'Breaches, vulnerabilities and the people covering them.', presentation: 'article' },
+      { key: 'threat-intel', label: 'Threat Intelligence', description: 'What defenders are seeing.', presentation: 'article' },
+      { key: 'advisories', label: 'Advisories', description: 'Official notices worth acting on.', presentation: 'article' },
+    ],
+  },
 ];
-export const PODCAST_SECTIONS: PodcastSection[] = [
-  'changelog',
-  'freecodecamp',
-  'sedaily',
-  'infoq',
-  'syntax',
-];
 
-export const NEWS_LABELS: Record<NewsSection, string> = {
-  trending: 'Trending',
-  ai: 'AI, ML & Research',
-  security: 'Cybersecurity',
-  leaders: 'Tech Leaders',
-  india: 'Indian Tech',
+export const TAB_PATHS: Record<ContentTabSlug, string> = {
+  discover: '/discover',
+  technology: '/technology',
+  development: '/development',
+  cybersecurity: '/cybersecurity',
 };
 
-export const NEWS_DESCRIPTIONS: Record<NewsSection, string> = {
-  trending: 'What the wider technology press is covering right now.',
-  ai: 'Model releases, research notes and machine-learning coverage.',
-  security: 'Vulnerabilities, breaches and defensive research.',
-  leaders: 'Platform and company announcements from engineering teams.',
-  india: 'The Indian technology and startup press.',
-};
+export const tabBySlug = (slug: string): TabDefinition | undefined =>
+  CONTENT_TABS.find((tab) => tab.slug === slug);
 
-export const EVENT_LABELS: Record<EventSection, string> = {
-  hackathons: 'Hackathons',
-  contests: 'Coding contests',
-  ctf: 'Capture the Flag',
-};
+export const isContentTab = (value: string): value is ContentTabSlug =>
+  CONTENT_TABS.some((tab) => tab.slug === value);
 
-export const EVENT_DESCRIPTIONS: Record<EventSection, string> = {
-  hackathons: 'Build weekends, online jams and open innovation challenges.',
-  contests: 'Rated rounds on LeetCode, CodeChef and Codeforces.',
-  ctf: 'Security competitions listed on CTFtime.',
-};
-
-export const TRENDING_LABELS: Record<TrendingSection, string> = {
-  youtube: 'YouTube',
-  repositories: 'Repositories',
-  models: 'Models',
-  datasets: 'Datasets',
-  papers: 'Research papers',
-};
-
-export const TRENDING_DESCRIPTIONS: Record<TrendingSection, string> = {
-  youtube: 'Popular developer videos this week.',
-  repositories: 'The most-starred open-source projects on GitHub.',
-  models: 'Trending models on Hugging Face.',
-  datasets: 'The most-downloaded datasets on Hugging Face.',
-  papers: 'Trending papers tracked by Papers with Code.',
-};
-
-export const PODCAST_LABELS: Record<PodcastSection, string> = {
-  changelog: 'The Changelog',
-  freecodecamp: 'freeCodeCamp',
-  sedaily: 'Software Engineering Daily',
-  infoq: 'InfoQ',
-  syntax: 'Syntax',
-};
-
-export const PODCAST_DESCRIPTIONS: Record<PodcastSection, string> = {
-  changelog: 'Conversations with the people building and maintaining open source.',
-  freecodecamp: 'Practical lessons for people learning to build software.',
-  sedaily: 'Interviews about the engineering behind production systems.',
-  infoq: 'Architecture, delivery and engineering practice from InfoQ.',
-  syntax: 'Two developers working through the details of web development.',
-};
+export const sectionOf = (tab: string, section: string): SectionDefinition | undefined =>
+  tabBySlug(tab)?.sections.find((entry) => entry.key === section);
 
 const PLATFORM_LABELS: Record<string, string> = {
   youtube: 'YouTube',
@@ -98,38 +118,6 @@ const PLATFORM_LABELS: Record<string, string> = {
 export function platformLabel(value: unknown): string | null {
   if (typeof value !== 'string' || !value) return null;
   return PLATFORM_LABELS[value] ?? value;
-}
-
-export type SectionKind = 'news' | 'trending' | 'events' | 'podcasts';
-
-export function sectionLabel(kind: SectionKind, section: string): string {
-  if (kind === 'news') return NEWS_LABELS[section as NewsSection] ?? section;
-  if (kind === 'trending') return TRENDING_LABELS[section as TrendingSection] ?? section;
-  if (kind === 'podcasts') return PODCAST_LABELS[section as PodcastSection] ?? section;
-  return EVENT_LABELS[section as EventSection] ?? section;
-}
-
-export function sectionDescription(kind: SectionKind, section: string): string | null {
-  if (kind === 'news') return NEWS_DESCRIPTIONS[section as NewsSection] ?? null;
-  if (kind === 'trending') return TRENDING_DESCRIPTIONS[section as TrendingSection] ?? null;
-  if (kind === 'podcasts') return PODCAST_DESCRIPTIONS[section as PodcastSection] ?? null;
-  return EVENT_DESCRIPTIONS[section as EventSection] ?? null;
-}
-
-export function isNewsSection(value: string): value is NewsSection {
-  return (NEWS_SECTIONS as string[]).includes(value);
-}
-
-export function isTrendingSection(value: string): value is TrendingSection {
-  return (TRENDING_SECTIONS as string[]).includes(value);
-}
-
-export function isEventSection(value: string): value is EventSection {
-  return (EVENT_SECTIONS as string[]).includes(value);
-}
-
-export function isPodcastSection(value: string): value is PodcastSection {
-  return (PODCAST_SECTIONS as string[]).includes(value);
 }
 
 /** Human-readable metadata values coming from the external sources. */

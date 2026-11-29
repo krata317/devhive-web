@@ -1,21 +1,37 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { externalApi, type ExternalKind } from '@/lib/api';
+import { contentApi } from '@/lib/api';
+import type { ContentTabSlug } from '@/lib/api/types';
 import { queryKeys } from '@/features/queryKeys';
 
-export function useSections(kind: ExternalKind, enabled = true) {
+/**
+ * One tab, with preview items for every section. Passing `q` searches titles across the whole
+ * tab on the server, so the client never has to hold the full cache.
+ */
+export function useContentTab(
+  tab: ContentTabSlug,
+  options: { q?: string; preview?: number; enabled?: boolean } = {},
+) {
+  const query = options.q?.trim() ?? '';
   return useQuery({
-    queryKey: queryKeys.sections(kind),
-    queryFn: ({ signal }) => externalApi.sections(kind, signal),
-    staleTime: 2 * 60_000,
-    enabled,
+    queryKey: queryKeys.contentTab(tab, query),
+    queryFn: ({ signal }) => contentApi.tab(tab, { q: query || undefined, signal }),
+    staleTime: 60_000,
+    enabled: options.enabled ?? true,
+    placeholderData: (previous) => previous,
   });
 }
 
-export function useSectionItems(kind: ExternalKind, section: string, pageSize = 12) {
+export function useSectionItems(
+  tab: ContentTabSlug,
+  section: string,
+  pageSize = 12,
+  enabled = true,
+) {
   return useInfiniteQuery({
-    queryKey: queryKeys.sectionPage(kind, section),
+    enabled,
+    queryKey: queryKeys.contentSection(tab, section),
     queryFn: ({ pageParam, signal }) =>
-      externalApi.sectionPage(kind, section, {
+      contentApi.sectionPage(tab, section, {
         cursor: pageParam,
         limit: pageSize,
         signal,

@@ -167,7 +167,7 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
             setTitle(event.target.value);
             setError(null);
           }}
-          placeholder="Give your post a clear, specific title…"
+          placeholder="Title"
           className="w-full border-0 bg-transparent px-0 py-1 text-[17px] font-semibold tracking-[-0.015em] text-ink outline-none placeholder:font-normal placeholder:text-subtle"
         />
         <div className="mt-2">

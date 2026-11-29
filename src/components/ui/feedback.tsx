@@ -58,12 +58,12 @@ export function FeedSkeleton({ count = 3 }: { count?: number }) {
 type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'muted';
 
 const BADGE_TONES: Record<BadgeTone, string> = {
-  neutral: 'border-line bg-raised text-muted',
+  neutral: 'border-line bg-raised/70 text-muted',
   accent: 'border-accent/25 bg-accent/10 text-accent',
   success: 'border-up/25 bg-up/10 text-up',
   warning: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300',
   danger: 'border-danger/25 bg-danger/10 text-danger',
-  muted: 'border-transparent bg-transparent text-subtle',
+  muted: 'border-transparent bg-transparent px-0 text-subtle',
 };
 
 export function Badge({
@@ -78,7 +78,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-[0.02em]',
+        'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10.5px] font-medium tracking-[0.02em]',
         BADGE_TONES[tone],
         className,
       )}
@@ -100,18 +100,18 @@ export function EmptyState({ icon, title, description, action, compact }: EmptyS
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-xl border border-dashed border-line bg-surface/50 text-center',
+        'flex flex-col items-center justify-center rounded-xl border border-line bg-surface text-center shadow-soft',
         compact ? 'px-5 py-10' : 'px-6 py-16',
       )}
     >
       {icon ? (
-        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-raised text-subtle">
+        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-raised/70 text-accent">
           {icon}
         </div>
       ) : null}
-      <p className="text-[14.5px] font-semibold text-ink">{title}</p>
+      <p className="font-serif text-[19px] leading-tight tracking-[-0.01em] text-ink">{title}</p>
       {description ? (
-        <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-muted">{description}</p>
+        <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">{description}</p>
       ) : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
@@ -133,12 +133,12 @@ export function ErrorState({
 }: ErrorStateProps) {
   return (
     <div className="card flex flex-col items-center justify-center px-6 py-14 text-center">
-      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-raised text-muted">
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-raised/70 text-muted">
         {offline ? <WifiOff size={20} /> : <AlertTriangle size={20} />}
       </div>
-      <p className="text-[14.5px] font-semibold text-ink">{title}</p>
+      <p className="font-serif text-[19px] leading-tight tracking-[-0.01em] text-ink">{title}</p>
       {description ? (
-        <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted">{description}</p>
+        <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted">{description}</p>
       ) : null}
       {onRetry ? (
         <Button
@@ -159,7 +159,7 @@ export function InlineError({ children }: { children: ReactNode }) {
   return (
     <p
       role="alert"
-      className="flex items-start gap-2 rounded-lg border border-danger/25 bg-danger/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-danger"
+      className="flex items-start gap-2 rounded-xl border border-danger/25 bg-danger/[0.07] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-danger"
     >
       <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
       <span>{children}</span>

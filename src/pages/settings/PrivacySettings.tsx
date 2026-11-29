@@ -65,7 +65,7 @@ export function PrivacySettings() {
   return (
     <SettingsCard
       title="Profile visibility"
-      description="Control what others can see on your public profile. Hidden details are never shared."
+      description="What people see when they find you."
       footer={
         <SaveIndicator
           saving={update.isPending}

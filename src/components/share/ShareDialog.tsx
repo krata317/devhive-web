@@ -35,8 +35,8 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
       await copyShareText(url, includeInvitation);
       setCopied(true);
       toast.push({
-        title: 'Copied to clipboard',
-        description: includeInvitation ? 'Link and DevHive invite are ready to paste.' : undefined,
+        title: 'Copied',
+        description: includeInvitation ? 'The link and the invitation are ready to paste.' : undefined,
         tone: 'success',
       });
       window.setTimeout(() => setCopied(false), 2000);
@@ -44,8 +44,8 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
       inputRef.current?.focus();
       inputRef.current?.select();
       toast.push({
-        title: 'Unable to copy automatically',
-        description: 'The link is highlighted — press Ctrl+C or ⌘C to copy.',
+        title: "Couldn't copy",
+        description: 'The link is selected — press Ctrl+C or ⌘C.',
         tone: 'error',
       });
     }
@@ -103,8 +103,8 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
         <Switch
           checked={includeInvitation}
           onChange={setIncludeInvitation}
-          label="Include DevHive invite"
-          description="Adds a short note inviting others to join the community."
+          label="Add an invitation"
+          description="A short note inviting the reader to join DevHive."
         />
 
         {canUseNativeShare() ? (
@@ -115,7 +115,7 @@ export function ShareDialog({ open, onClose, url, title }: ShareDialogProps) {
             iconLeft={<Share2 size={13} />}
             onClick={() => void nativeShare()}
           >
-            Share using device…
+            Share via device
           </Button>
         ) : null}
       </div>
