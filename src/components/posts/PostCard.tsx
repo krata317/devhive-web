@@ -8,7 +8,6 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { PostSummary } from '@/lib/api/types';
-import { cn } from '@/lib/cn';
 import { formatCount, formatDateTime, relativeTime } from '@/lib/format';
 import { useAuth } from '@/providers/AuthProvider';
 import { useDeletePost } from '@/features/posts/queries';
@@ -27,11 +26,9 @@ import { RepostDialog } from './RepostDialog';
 
 interface PostCardProps {
   post: PostSummary;
-  flush?: boolean;
-  onDeleted?: () => void;
 }
 
-export function PostCard({ post, flush, onDeleted }: PostCardProps) {
+export function PostCard({ post }: PostCardProps) {
   const { user, isAuthenticated } = useAuth();
   const [reportOpen, setReportOpen] = useState(false);
   const [repostOpen, setRepostOpen] = useState(false);
@@ -66,12 +63,7 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
   ];
 
   return (
-    <article
-      className={cn(
-        'group relative transition-[border-color,box-shadow] duration-200',
-        flush ? 'py-5' : 'card-interactive p-5',
-      )}
-    >
+    <article className="card-interactive group relative p-5 transition-[border-color,box-shadow] duration-200">
       <header className="flex items-start gap-3">
         <Link to={authorHref} className="focus-ring shrink-0 rounded-full" tabIndex={-1}>
           <Avatar src={post.author.avatarUrl} name={post.author.displayName} size="md" ring />
@@ -184,7 +176,6 @@ export function PostCard({ post, flush, onDeleted }: PostCardProps) {
                   onSuccess: () => {
                     setDeleteOpen(false);
                     toast.push({ title: 'Post deleted', tone: 'success' });
-                    onDeleted?.();
                   },
                   onError: (error) =>
                     toast.push({

@@ -1,12 +1,13 @@
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Compass } from 'lucide-react';
 import type { ContentTabSlug } from '@/lib/api/types';
 import { isNetworkError } from '@/lib/api';
-import { sectionOf, tabBySlug } from '@/lib/sections';
+import { sectionOf, TAB_PATHS, tabBySlug } from '@/lib/sections';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useSectionItems } from '@/features/external/queries';
 import { LoadMore, PageHeader } from '@/components/ui/nav';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/feedback';
+import { buttonStyles } from '@/components/ui/Button';
 import { SectionNav } from '@/components/external/SectionNav';
 import { ContentItems } from '@/components/external/ContentSection';
 
@@ -22,13 +23,29 @@ export function ContentSectionPage({ tab }: { tab: ContentTabSlug }) {
   const offline = items.isError && isNetworkError(items.error);
   const list = items.data?.pages.flatMap((page) => page.items) ?? [];
 
-  if (!definition || !section) {
+  if (!definition) return null;
+
+  // An unknown section keeps the tab around it, so the reader can pick another one instead of
+  // landing on a dead end.
+  if (!section) {
     return (
-      <EmptyState
-        icon={<Compass size={20} />}
-        title="That section does not exist"
-        description="Pick one of the sections above."
-      />
+      <div className="space-y-6">
+        <PageHeader title={definition.label} description={definition.description} />
+        <SectionNav tab={tab} sections={definition.sections.map((entry) => entry.key)} />
+        <EmptyState
+          icon={<Compass size={20} />}
+          title="That section does not exist"
+          description="Pick one from the list above."
+          action={
+            <Link
+              to={TAB_PATHS[tab]}
+              className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+            >
+              Back to {definition.label}
+            </Link>
+          }
+        />
+      </div>
     );
   }
 
@@ -64,7 +81,6 @@ export function ContentSectionPage({ tab }: { tab: ContentTabSlug }) {
         <EmptyState
           icon={<Compass size={20} />}
           title="Nothing here yet"
-          description="This section fills up as sources publish."
         />
       ) : null}
 

@@ -19,7 +19,6 @@ import { useClickOutside } from '@/hooks/useClickOutside';
 import { useAuth } from '@/providers/AuthProvider';
 import { useUnreadCount } from '@/features/notifications/queries';
 import { Avatar } from '@/components/ui/Avatar';
-import { buttonStyles } from '@/components/ui/Button';
 import { Logo } from '@/components/Logo';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -28,7 +27,7 @@ const PRIMARY_NAV = [
   { to: '/discover', label: 'Discover', icon: Compass },
   { to: '/technology', label: 'Technology', icon: Newspaper },
   { to: '/development', label: 'Development', icon: Code2 },
-  { to: '/cybersecurity', label: 'Cybersecurity', icon: Shield },
+  { to: '/security', label: 'Security', icon: Shield },
 ] as const;
 
 const SECONDARY_NAV = [
@@ -130,22 +129,9 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
       );
     }
 
-    return (
-      <div className="space-y-2">
-        <Link
-          to="/register"
-          className={buttonStyles({ variant: 'primary', size: 'md', fullWidth: true })}
-        >
-          Create account
-        </Link>
-        <Link
-          to="/login"
-          className={buttonStyles({ variant: 'secondary', size: 'sm', fullWidth: true })}
-        >
-          Sign in
-        </Link>
-      </div>
-    );
+    // The expanded sidebar carries the invitation in the card above this slot, so a second
+    // pair of buttons here would just repeat it.
+    return null;
   }
 
   return (
@@ -269,19 +255,25 @@ export function Sidebar({
         ))}
       </nav>
 
-      <div className={cn('my-4 h-px bg-line', collapsed && 'mx-1')} />
+      {/* Notifications and settings are personal, so they only exist once there is an account
+          to open them for. */}
+      {isAuthenticated ? (
+        <>
+          <div className={cn('my-4 h-px bg-line', collapsed && 'mx-1')} />
 
-      <nav aria-label="Your account" className="space-y-1">
-        {!collapsed ? <p className="px-3 pb-1.5 stat-label">You</p> : null}
-        {SECONDARY_NAV.map((item) => (
-          <NavItem
-            key={item.to}
-            {...item}
-            collapsed={collapsed}
-            badge={item.to === '/notifications' ? unreadCount : undefined}
-          />
-        ))}
-      </nav>
+          <nav aria-label="Your account" className="space-y-1">
+            {!collapsed ? <p className="px-3 pb-1.5 stat-label">You</p> : null}
+            {SECONDARY_NAV.map((item) => (
+              <NavItem
+                key={item.to}
+                {...item}
+                collapsed={collapsed}
+                badge={item.to === '/notifications' ? unreadCount : undefined}
+              />
+            ))}
+          </nav>
+        </>
+      ) : null}
 
       <div className="mt-auto space-y-3 pt-6">
         {!isAuthenticated && !collapsed ? (
@@ -290,13 +282,21 @@ export function Sidebar({
             <p className="mt-1 text-[12px] leading-relaxed text-muted">
               Join to post, reply and follow the people building alongside you.
             </p>
-            <Link
-              to="/register"
-              className="focus-ring mt-2.5 inline-flex items-center gap-1 text-[12px] font-medium text-accent hover:text-ink"
-            >
-              Create an account
-              <ArrowRight size={12} aria-hidden="true" />
-            </Link>
+            <div className="mt-2.5 flex items-center gap-3">
+              <Link
+                to="/register"
+                className="focus-ring inline-flex items-center gap-1 text-[12px] font-medium text-accent hover:text-ink"
+              >
+                Create an account
+                <ArrowRight size={12} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/login"
+                className="focus-ring text-[12px] font-medium text-muted hover:text-ink"
+              >
+                Sign in
+              </Link>
+            </div>
           </div>
         ) : null}
 

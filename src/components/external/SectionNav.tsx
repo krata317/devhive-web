@@ -13,7 +13,10 @@ export function SectionNav({ tab, sections }: SectionNavProps) {
   const basePath = TAB_PATHS[tab];
 
   return (
-    <nav aria-label="Sections" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 no-scrollbar">
+    <nav
+      aria-label="Sections"
+      className="fade-right -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 pr-8 no-scrollbar"
+    >
       <Link to={basePath} className={cn('chip shrink-0')} data-active={pathname === basePath}>
         All
       </Link>

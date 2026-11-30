@@ -12,7 +12,11 @@ import {
 } from 'lucide-react';
 import type { AppNotification, NotificationCategory } from '@/lib/api/types';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { useNotificationMutations, useNotifications } from '@/features/notifications/queries';
+import {
+  useNotificationMutations,
+  useNotifications,
+  useUnreadCount,
+} from '@/features/notifications/queries';
 import { errorMessage } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { formatDateTime, relativeTime } from '@/lib/format';
@@ -53,7 +57,10 @@ export function NotificationsPage() {
   const toast = useToast();
 
   const items = notifications.data?.pages.flatMap((page) => page.items) ?? [];
-  const unreadCount = items.filter((item) => !item.read).length;
+  // The badge and the "mark all read" button need the real total, not the number of unread
+  // items that happen to be on the loaded pages.
+  const unread = useUnreadCount();
+  const unreadCount = unread.data ?? 0;
 
   const open = (notification: AppNotification) => {
     if (!notification.read) markRead.mutate(notification.id);

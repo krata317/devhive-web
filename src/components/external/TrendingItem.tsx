@@ -4,6 +4,7 @@ import type { ExternalItem, SectionPresentation } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { formatCount, formatDate, hostOf } from '@/lib/format';
 import { numberMeta, stringListMeta, stringMeta } from '@/lib/sections';
+import { ShareButton } from '@/components/share/ShareButton';
 import { ShareRail } from '@/components/share/ShareRail';
 import { Badge } from '@/components/ui/feedback';
 
@@ -170,13 +171,28 @@ function PaperCard({ item }: { item: ExternalItem }) {
   );
 }
 
+/**
+ * A video is the only card whose artwork carries the item, so it gets the full width of the
+ * card and the share control only shares the text row below it. Splitting the card this way
+ * keeps the thumbnail as large as the grid allows without a rail running down its side.
+ */
 function VideoCard({ item }: { item: ExternalItem }) {
   const [failed, setFailed] = useState(false);
   const views = numberMeta(item.metadata, 'views');
 
   return (
-    <article className="group flex overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft">
-      <a href={item.url} target="_blank" rel="noreferrer noopener" className="focus-ring min-w-0 flex-1">
+    <article className="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft">
+      {/* The artwork links to the same video as the title below. It is hidden from assistive
+          technology and from the tab order so the card is announced once, not twice; the title
+          link carries the accessible name. Do not remove these two attributes. */}
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-hidden="true"
+        tabIndex={-1}
+        className="block"
+      >
         {item.imageUrl && !failed ? (
           <div className="relative aspect-video w-full overflow-hidden bg-raised">
             <img
@@ -197,7 +213,15 @@ function VideoCard({ item }: { item: ExternalItem }) {
             <Play size={20} className="text-subtle" aria-hidden="true" />
           </div>
         )}
-        <div className="p-3.5">
+      </a>
+
+      <div className="flex items-stretch">
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="focus-ring min-w-0 flex-1 rounded-bl-lg p-3.5"
+        >
           <h3 className="line-clamp-2 text-[13.5px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
             {item.title}
           </h3>
@@ -205,9 +229,12 @@ function VideoCard({ item }: { item: ExternalItem }) {
             {item.author ?? 'YouTube'}
             {views !== null ? ` · ${formatCount(views)} views` : ''}
           </p>
+        </a>
+
+        <div className="flex w-9 shrink-0 items-start justify-center pt-3">
+          <ShareButton url={item.url} title={item.title} iconOnly />
         </div>
-      </a>
-      <ShareRail url={item.url} title={item.title} />
+      </div>
     </article>
   );
 }
@@ -238,18 +265,3 @@ export function TrendingItem({
   }
 }
 
-export function TrendingGrid({
-  presentation,
-  items,
-}: {
-  presentation: SectionPresentation;
-  items: ExternalItem[];
-}) {
-  return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      {items.map((item) => (
-        <TrendingItem key={item.id} item={item} presentation={presentation} />
-      ))}
-    </div>
-  );
-}

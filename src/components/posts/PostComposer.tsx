@@ -159,6 +159,9 @@ export function PostComposer({ onPublished }: { onPublished?: (id: string) => vo
         <label htmlFor="composer-title" className="sr-only">
           Post title
         </label>
+        <label htmlFor="composer-title" className="sr-only">
+          Title
+        </label>
         <input
           id="composer-title"
           value={title}

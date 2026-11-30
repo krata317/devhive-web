@@ -1,16 +1,16 @@
 # DevHive Web
 
-The web client for **DevHive** — a fast, chronological developer community for discussions, tech news, trending open source, podcasts, and upcoming events.
+The web app for **DevHive** — a quieter place to keep up with the work of building software.
 
 ---
 
 ## Sections
 
-- **Buzz** — Chronological engineering discussions, Q&A, replies, votes, and reposts.
+- **Buzz** — Conversations, questions and answers from people who build.
 - **Discover** — Hackathons, coding contests, CTFs, trending videos, open-source projects, models, datasets and podcasts.
 - **Technology** — Reporting, developer communities and the Indian tech press.
 - **Development** — Architecture, platform releases, AI engineering and research.
-- **Cybersecurity** — Breaches, threat intelligence and official advisories.
+- **Security** — Breaches, threat intelligence and official advisories.
 
 ---
 
@@ -35,7 +35,24 @@ npm run build      # Type-check and build production bundle into dist/
 npm run typecheck  # Run TypeScript type checking
 npm run lint       # Run ESLint
 npm test           # Run unit tests
+npm run test:e2e   # Run the browser journeys
 ```
+
+### Browser tests
+
+`npm run test:e2e` drives a real Chrome through five journeys: reading as a guest, being sent to
+sign in when a guest votes, signing in, publishing a post, and replying and voting. It starts both
+servers itself — the API on 4000 and this app on 3000 — so both ports must be free.
+
+The API runs against a separate database, `devhive_e2e`, which the suite prepares and seeds on
+every run. Create it once:
+
+```bash
+createdb -h localhost -U devhive -O devhive devhive_e2e
+```
+
+The connection string is taken from `devhive-backend/.env` with the database name swapped, so no
+credentials live in the test config. Set `E2E_DATABASE_URL` to override it.
 
 ---
 

@@ -40,7 +40,8 @@ export function ContentTabPage({ tab }: { tab: ContentTabSlug }) {
   const offline = content.isError && isNetworkError(content.error);
   const sections = content.data?.sections ?? [];
   const searching = search.length > 0;
-  const matches = sections.reduce((total, section) => total + section.items.length, 0);
+  const matches = sections.reduce((total, section) => total + section.total, 0);
+  const shown = sections.reduce((total, section) => total + section.items.length, 0);
 
   if (!definition) return null;
 
@@ -55,8 +56,8 @@ export function ContentTabPage({ tab }: { tab: ContentTabSlug }) {
       <SearchField
         value={query}
         onChange={setQuery}
-        label={`Search titles in ${label}`}
-        placeholder={`Search titles in ${label}`}
+        label={`Search ${label}`}
+        placeholder={`Search ${label}`}
         busy={content.isFetching && searching}
       />
 
@@ -77,9 +78,20 @@ export function ContentTabPage({ tab }: { tab: ContentTabSlug }) {
         />
       ) : null}
 
+      {/* The visible line only exists when there is something to count. This region always
+          exists, so a reader who searches and finds nothing still hears the result. */}
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {searching && !content.isLoading && !content.isError
+          ? matches > 0
+            ? `${matches} ${matches === 1 ? 'match' : 'matches'} for ${search}`
+            : `No matches for ${search}`
+          : ''}
+      </p>
+
       {searching && matches > 0 && !content.isLoading && !content.isError ? (
-        <p className="text-[12px] text-muted" aria-live="polite">
+        <p className="text-[12px] text-muted">
           {matches} {matches === 1 ? 'match' : 'matches'} for “{search}”.
+          {shown < matches ? ` Showing the first ${shown}.` : ''}
         </p>
       ) : null}
 
@@ -94,7 +106,6 @@ export function ContentTabPage({ tab }: { tab: ContentTabSlug }) {
           <EmptyState
             icon={<SearchX size={20} />}
             title="Nothing here yet"
-            description="This tab fills up as sources publish."
           />
         )
       ) : null}

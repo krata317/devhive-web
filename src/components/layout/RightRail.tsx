@@ -63,8 +63,8 @@ const sectionItems = (
 ): ExternalItem[] => data?.sections.find((section) => section.key === key)?.items ?? [];
 
 function LatestNewsRail() {
-  const content = useContentTab('technology');
-  const items = sectionItems(content.data, 'news').slice(0, 3);
+  const content = useContentTab('technology', { sections: ['news'], preview: 3 });
+  const items = sectionItems(content.data, 'news');
 
   if (content.isLoading) {
     return (

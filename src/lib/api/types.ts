@@ -176,7 +176,7 @@ export interface ExternalItem {
   metadata: Record<string, unknown> | null;
 }
 
-export type ContentTabSlug = 'discover' | 'technology' | 'development' | 'cybersecurity';
+export type ContentTabSlug = 'discover' | 'technology' | 'development' | 'security';
 
 export type SectionPresentation =
   | 'article'
@@ -400,10 +400,9 @@ export interface AdminCase {
 export interface AdminSource {
   key: string;
   name: string;
-  kind: 'DISCOVER' | 'TECHNOLOGY' | 'DEVELOPMENT' | 'CYBERSECURITY';
+  kind: 'DISCOVER' | 'TECHNOLOGY' | 'DEVELOPMENT' | 'SECURITY';
   section: string;
   url: string;
-  enabled: boolean;
   lastAttemptAt: string | null;
   lastSuccessAt: string | null;
   responseTimeMs: number | null;

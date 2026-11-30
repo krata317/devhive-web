@@ -17,24 +17,28 @@ export function TopBar() {
       <Logo />
       <div className="flex items-center gap-1">
         <ThemeToggle />
-        <Link
-          to="/settings"
-          aria-label="Settings"
-          title="Settings"
-          className="focus-ring inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-ink"
-        >
-          <Settings size={17} aria-hidden="true" />
-        </Link>
-        <Link
-          to="/notifications"
-          aria-label={count > 0 ? `Notifications, ${count} unread` : 'Notifications'}
-          className="focus-ring relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-ink"
-        >
-          <Bell size={17} aria-hidden="true" />
-          {count > 0 ? (
-            <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent ring-2 ring-canvas" />
-          ) : null}
-        </Link>
+        {user ? (
+          <>
+            <Link
+              to="/settings"
+              aria-label="Settings"
+              title="Settings"
+              className="focus-ring inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-ink"
+            >
+              <Settings size={17} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/notifications"
+              aria-label={count > 0 ? `Notifications, ${count} unread` : 'Notifications'}
+              className="focus-ring relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-ink"
+            >
+              <Bell size={17} aria-hidden="true" />
+              {count > 0 ? (
+                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent ring-2 ring-canvas" />
+              ) : null}
+            </Link>
+          </>
+        ) : null}
         {user ? (
           <Link
             to={`/users/${user.username}`}
@@ -61,7 +65,7 @@ const TABS = [
   { to: '/discover', label: 'Discover', icon: Compass },
   { to: '/technology', label: 'Technology', icon: Newspaper },
   { to: '/development', label: 'Development', icon: Code2 },
-  { to: '/cybersecurity', label: 'Cybersecurity', icon: Shield },
+  { to: '/security', label: 'Security', icon: Shield },
 ] as const;
 
 export function MobileTabBar() {

@@ -41,7 +41,6 @@ export function AdminUsersPage() {
           <EmptyState
             compact
             title="Enter at least one character"
-            description="Showing the first 20 matches, newest first."
           />
         ) : null}
 

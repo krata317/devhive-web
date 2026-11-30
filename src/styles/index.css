@@ -391,10 +391,6 @@
     );
   }
 
-  .divider {
-    @apply h-px w-full bg-line;
-  }
-
   /* Motion --------------------------------------------------------------- */
   .reveal {
     opacity: 0;
@@ -536,10 +532,6 @@
     scrollbar-width: none;
   }
 
-  .text-balance {
-    text-wrap: balance;
-  }
-
   /* Pointer-tracked highlight (adapted from Magic UI's Spotlight Card). */
   .spotlight {
     position: relative;
@@ -580,18 +572,6 @@
     mask-image: radial-gradient(80% 60% at 50% 0%, black, transparent 75%);
   }
 
-  .text-gradient {
-    background-image: linear-gradient(
-      100deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-2)) 70%,
-      rgb(var(--accent))
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   /* A single light sweep across primary actions. */
   .sheen {
     position: relative;
@@ -625,6 +605,12 @@
 
   .edge-fade {
     mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  /* A horizontal strip that scrolls: the right edge fades so a cut-off chip reads as
+     "there is more" rather than "the layout is broken". */
+  .fade-right {
+    mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
   }
 }
 

@@ -14,7 +14,7 @@ const NAV = [
   { to: '/discover', label: 'Discover' },
   { to: '/technology', label: 'Technology' },
   { to: '/development', label: 'Development' },
-  { to: '/cybersecurity', label: 'Cybersecurity' },
+  { to: '/security', label: 'Security' },
 ];
 
 function useScrollProgress(): number {

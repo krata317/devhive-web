@@ -228,9 +228,6 @@ export function PostPage() {
               {data.replyCount}
             </span>
           </h2>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-subtle">
-            Up to 10 replies per person
-          </p>
         </div>
 
         <div className="mb-4">

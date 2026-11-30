@@ -28,16 +28,10 @@ export function eventStatus(item: ExternalItem, now = Date.now()): EventStatus {
 export const isDeadlineEvent = (item: ExternalItem): boolean =>
   stringMeta(item.metadata, 'dateKind') === 'deadline';
 
-/** Short status used on cards, the landing page and the right rail. */
-export function eventStatusLabel(item: ExternalItem): string {
-  if (isDeadlineEvent(item)) return 'Registration open';
-  return eventStatus(item) === 'ongoing' ? 'Happening now' : 'Upcoming';
-}
-
-export function EventCard({ item, section }: { item: ExternalItem; section?: string }) {
+export function EventCard({ item }: { item: ExternalItem }) {
   const status = eventStatus(item);
   const deadline = isDeadlineEvent(item) && item.startsAt !== null;
-  const platform = platformLabel(item.metadata?.platform) ?? stringMeta(item.metadata, 'platform');
+  const platform = platformLabel(item.metadata?.platform);
   const organizers = stringListMeta(item.metadata, 'organizers');
   const format = stringMeta(item.metadata, 'format');
 
@@ -116,7 +110,6 @@ export function EventCard({ item, section }: { item: ExternalItem; section?: str
             <span className="inline-flex items-center gap-1 transition-colors group-hover:text-accent">
               Source <ArrowUpRight size={10} aria-hidden="true" />
             </span>
-            {section ? <span className="sr-only">Section: {section}</span> : null}
           </div>
         </div>
       </a>

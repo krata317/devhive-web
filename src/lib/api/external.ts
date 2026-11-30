@@ -17,11 +17,20 @@ export interface SectionPage {
 export const contentApi = {
   tab: (
     tab: ContentTabSlug,
-    options: { q?: string; preview?: number; signal?: AbortSignal } = {},
+    options: {
+      q?: string;
+      preview?: number;
+      sections?: readonly string[];
+      signal?: AbortSignal;
+    } = {},
   ) =>
     api
       .get<ApiEnvelope<ContentTabResponse>>(`/content/${tab}`, {
-        query: { q: options.q || undefined, preview: options.preview },
+        query: {
+          q: options.q || undefined,
+          preview: options.preview,
+          sections: options.sections?.join(',') || undefined,
+        },
         signal: options.signal,
       })
       .then((response) => response.data),

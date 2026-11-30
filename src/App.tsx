@@ -165,15 +165,10 @@ export default function App() {
                   <Route path="privacy" element={<PrivacyPage />} />
                 </Route>
 
-                {/* Everything below the landing page requires a session. The public API stays
-                    open so the landing previews keep working for signed-out visitors. */}
-                <Route
-                  element={
-                    <RequireAuth>
-                      <AppShell />
-                    </RequireAuth>
-                  }
-                >
+                {/* Reading is open to everyone. Only personal surfaces — notifications and
+                    settings — need a session, so they are guarded individually rather than
+                    wrapping the whole shell. */}
+                <Route element={<AppShell />}>
                   <Route path="buzz" element={<BuzzPage />} />
                   <Route path="posts/:id" element={<PostPage />} />
                   <Route path="discover" element={<ContentTabPage tab="discover" />} />
@@ -191,14 +186,26 @@ export default function App() {
                     path="development/:section"
                     element={<ContentSectionPage tab="development" />}
                   />
-                  <Route path="cybersecurity" element={<ContentTabPage tab="cybersecurity" />} />
-                  <Route
-                    path="cybersecurity/:section"
-                    element={<ContentSectionPage tab="cybersecurity" />}
-                  />
+                  <Route path="security" element={<ContentTabPage tab="security" />} />
+                  <Route path="security/:section" element={<ContentSectionPage tab="security" />} />
                   <Route path="users/:username" element={<ProfilePage />} />
-                  <Route path="notifications" element={<NotificationsPage />} />
-                  <Route path="settings" element={<SettingsLayout />}>
+
+                  <Route
+                    path="notifications"
+                    element={
+                      <RequireAuth>
+                        <NotificationsPage />
+                      </RequireAuth>
+                    }
+                  />
+                  <Route
+                    path="settings"
+                    element={
+                      <RequireAuth>
+                        <SettingsLayout />
+                      </RequireAuth>
+                    }
+                  >
                     <Route index element={<AppearanceSettings />} />
                     <Route path="profile" element={<ProfileSettings />} />
                     <Route path="sections" element={<SectionsSettings />} />

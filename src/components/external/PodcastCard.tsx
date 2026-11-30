@@ -90,12 +90,3 @@ export function PodcastCard({ item }: { item: ExternalItem }) {
   );
 }
 
-export function PodcastGrid({ items }: { items: ExternalItem[] }) {
-  return (
-    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-      {items.map((item) => (
-        <PodcastCard key={item.id} item={item} />
-      ))}
-    </div>
-  );
-}

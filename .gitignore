@@ -3,6 +3,10 @@ dist/
 dist-ssr/
 coverage/
 
+# Playwright
+test-results/
+playwright-report/
+
 # Local environment files (may contain machine-specific URLs or secrets)
 .env
 .env.local

@@ -7,7 +7,7 @@ export interface SectionDefinition {
   presentation: SectionPresentation;
 }
 
-export type ContentTabKind = 'DISCOVER' | 'TECHNOLOGY' | 'DEVELOPMENT' | 'CYBERSECURITY';
+export type ContentTabKind = 'DISCOVER' | 'TECHNOLOGY' | 'DEVELOPMENT' | 'SECURITY';
 
 export interface TabDefinition {
   slug: ContentTabSlug;
@@ -68,9 +68,9 @@ export const CONTENT_TABS: TabDefinition[] = [
     ],
   },
   {
-    slug: 'cybersecurity',
-    kind: 'CYBERSECURITY',
-    label: 'Cybersecurity',
+    slug: 'security',
+    kind: 'SECURITY',
+    label: 'Security',
     description: 'Breaches, advisories and the research that lands before the patch.',
     limit: 40,
     sections: [
@@ -85,14 +85,11 @@ export const TAB_PATHS: Record<ContentTabSlug, string> = {
   discover: '/discover',
   technology: '/technology',
   development: '/development',
-  cybersecurity: '/cybersecurity',
+  security: '/security',
 };
 
 export const tabBySlug = (slug: string): TabDefinition | undefined =>
   CONTENT_TABS.find((tab) => tab.slug === slug);
-
-export const isContentTab = (value: string): value is ContentTabSlug =>
-  CONTENT_TABS.some((tab) => tab.slug === value);
 
 export const sectionOf = (tab: string, section: string): SectionDefinition | undefined =>
   tabBySlug(tab)?.sections.find((entry) => entry.key === section);
@@ -112,11 +109,13 @@ const PLATFORM_LABELS: Record<string, string> = {
   devfolio: 'Devfolio',
   hackerearth: 'HackerEarth',
   mlh: 'MLH',
-  generic: 'External',
 };
 
 export function platformLabel(value: unknown): string | null {
   if (typeof value !== 'string' || !value) return null;
+  // `generic` is what an adapter writes when it has no platform to name. A badge reading
+  // "External" tells the reader nothing, so it is treated as absent.
+  if (value === 'generic') return null;
   return PLATFORM_LABELS[value] ?? value;
 }
 
