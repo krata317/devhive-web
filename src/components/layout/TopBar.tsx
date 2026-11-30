@@ -40,10 +40,12 @@ export function TopBar() {
           </>
         ) : null}
         {user ? (
+          // The avatar sits in the same 32px cell as the icon buttons. Left inline, its box is
+          // a line box around a 24px circle, which puts the circle half a pixel below the icons.
           <Link
             to={`/users/${user.username}`}
             aria-label="Your profile"
-            className="focus-ring ml-1 rounded-full"
+            className="focus-ring ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full"
           >
             <Avatar src={user.avatarUrl} name={user.displayName} size="xs" ring />
           </Link>

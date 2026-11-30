@@ -85,7 +85,12 @@ export function ContentSectionPage({ tab }: { tab: ContentTabSlug }) {
       ) : null}
 
       {list.length > 0 ? (
-        <ContentItems presentation={section.presentation} items={list} lead />
+        <ContentItems
+          presentation={section.presentation}
+          sectionKey={section.key}
+          items={list}
+          lead
+        />
       ) : null}
 
       {items.hasNextPage ? (

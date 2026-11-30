@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { ContentTabSlug } from '@/lib/api/types';
 import { useAuth } from '@/providers/AuthProvider';
+import { useTheme } from '@/providers/ThemeProvider';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { buttonStyles } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
@@ -124,20 +125,25 @@ const PRINCIPLES = [
  */
 function ProductTour() {
   const [active, setActive] = useState<ShotKey>('discover');
+  const { resolvedMode } = useTheme();
   const shot = SHOTS.find((entry) => entry.key === active) ?? SHOTS[0]!;
 
-  // The first screenshot carries the page; the other four are fetched once the page is idle so
-  // switching is instant without making the initial load pay for all five.
+  // The first screenshot carries the page; the other four in this theme, plus this tab in the
+  // other theme, are fetched once the page is idle. Switching tabs or themes is then instant
+  // without making the initial load pay for all ten.
   useEffect(() => {
+    const other = resolvedMode === 'dark' ? 'light' : 'dark';
     const timer = window.setTimeout(() => {
       for (const entry of SHOTS) {
         if (entry.key === active) continue;
         const image = new Image();
-        image.src = `/shots/${entry.key}.webp`;
+        image.src = `/shots/${resolvedMode}/${entry.key}.webp`;
       }
+      const mirror = new Image();
+      mirror.src = `/shots/${other}/${active}.webp`;
     }, 1200);
     return () => window.clearTimeout(timer);
-  }, [active]);
+  }, [active, resolvedMode]);
 
   return (
     <div className="relative mt-12 sm:mt-16">
@@ -183,8 +189,8 @@ function ProductTour() {
 
           <div className="aspect-[16/10] bg-canvas">
             <img
-              key={shot.key}
-              src={`/shots/${shot.key}.webp`}
+              key={`${shot.key}-${resolvedMode}`}
+              src={`/shots/${resolvedMode}/${shot.key}.webp`}
               alt={`The ${shot.label} tab in DevHive`}
               width={1440}
               height={900}

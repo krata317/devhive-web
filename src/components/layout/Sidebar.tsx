@@ -122,7 +122,7 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
           to="/login"
           aria-label="Sign in"
           data-tooltip="Sign in"
-          className="focus-ring flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-lineStrong hover:text-ink"
+          className="focus-ring mx-auto flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-lineStrong hover:text-ink"
         >
           <User size={16} />
         </Link>

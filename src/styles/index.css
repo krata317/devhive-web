@@ -612,6 +612,25 @@
   .fade-right {
     mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
   }
+
+  /* Exactly two lines of prose, with the overflow fading into the card instead of ending in an
+     ellipsis. Pair it with `leading-relaxed` (1.625), which the height is calculated from: the
+     overlay covers the tail of the second line only, so text that fits is left untouched. */
+  .fade-clamp-2 {
+    position: relative;
+    max-height: 3.25em;
+    overflow: hidden;
+  }
+
+  .fade-clamp-2::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 1.625em;
+    width: 4.5rem;
+    background: linear-gradient(to right, rgb(var(--surface) / 0), rgb(var(--surface)));
+  }
 }
 
 /* ---------------------------------------------------------------------------

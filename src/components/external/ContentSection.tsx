@@ -14,10 +14,12 @@ import { TrendingItem } from './TrendingItem';
 /** One renderer per presentation, so a section's card never depends on which tab it is in. */
 export function ContentItems({
   presentation,
+  sectionKey,
   items,
   lead = false,
 }: {
   presentation: SectionPresentation;
+  sectionKey: string;
   items: ContentSectionData['items'];
   lead?: boolean;
 }) {
@@ -37,10 +39,12 @@ export function ContentItems({
   }
 
   if (presentation === 'event') {
+    // Events are two-up, like podcasts: the card is wide enough for a title and two lines of
+    // description, and four of them fit in two rows instead of one long column.
     return (
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {items.map((item) => (
-          <EventCard key={item.id} item={item} />
+          <EventCard key={item.id} item={item} section={sectionKey} />
         ))}
       </div>
     );
@@ -101,7 +105,12 @@ export function ContentSectionBlock({
         </Link>
       </div>
 
-      <ContentItems presentation={section.presentation} items={section.items} lead={lead} />
+      <ContentItems
+        presentation={section.presentation}
+        sectionKey={section.key}
+        items={section.items}
+        lead={lead}
+      />
     </section>
   );
 }

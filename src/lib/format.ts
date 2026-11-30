@@ -81,6 +81,24 @@ export function formatDuration(seconds: number | null | undefined): string | nul
   return `${Math.max(1, minutes)}m`;
 }
 
+/**
+ * The clock portion of a range, for an event whose date is already printed on its own line.
+ * A range that crosses midnight keeps the full end date, since a bare time would be ambiguous.
+ */
+export function formatTimeRange(start: string | null, end: string | null): string {
+  if (!start) return '';
+  const startDate = new Date(start);
+  if (Number.isNaN(startDate.getTime())) return '';
+  if (!end) return formatTime(start);
+
+  const endDate = new Date(end);
+  if (Number.isNaN(endDate.getTime())) return formatTime(start);
+  if (startDate.toDateString() !== endDate.toDateString()) {
+    return `${formatTime(start)} → ${formatDateTime(end)}`;
+  }
+  return `${formatTime(start)} – ${formatTime(end)}`;
+}
+
 export function formatDateRange(start: string | null, end: string | null): string {
   if (!start && !end) return 'Date to be announced';
   if (start && !end) return formatDateTime(start);

@@ -22,10 +22,13 @@ export function AuthShell({
   backLabel = 'Back home',
 }: AuthShellProps) {
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="flex min-h-screen flex-col bg-canvas">
       <ConnectionBanner />
 
-      <div className="lg:grid lg:min-h-[calc(100vh-2.5rem)] lg:grid-cols-[1.02fr_0.98fr]">
+      {/* The banner's height is never assumed: it is absent most of the time and wraps to two
+          lines on a narrow screen. The row simply takes whatever is left of the viewport and
+          grows past it when the form is taller, so the left panel always reaches the bottom. */}
+      <div className="flex-1 lg:grid lg:grid-cols-[1.02fr_0.98fr]">
         <aside className="relative hidden overflow-hidden border-r border-line bg-surface lg:flex lg:flex-col lg:justify-between lg:p-12">
         <div className="hero-wash pointer-events-none absolute inset-0" aria-hidden="true" />
         <div
