@@ -4,7 +4,7 @@ import type { ExternalItem, SectionPresentation } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { formatCount, formatDate, hostOf } from '@/lib/format';
 import { numberMeta, stringListMeta, stringMeta } from '@/lib/sections';
-import { ShareButton } from '@/components/share/ShareButton';
+import { ShareRail } from '@/components/share/ShareRail';
 import { Badge } from '@/components/ui/feedback';
 
 function Stat({ icon: Icon, value }: { icon: typeof Star; value: number | null }) {
@@ -26,8 +26,8 @@ function Topic({ children }: { children: string }) {
 }
 
 /**
- * Shared card frame: the link wraps the content (so text stays selectable), and the share
- * control sits in a reserved strip at the bottom of the card.
+ * Shared card frame: the link wraps the content (so text stays selectable) and the share control
+ * sits in its own column on the right, so the card is only as tall as its content.
  */
 function Shell({
   href,
@@ -43,7 +43,7 @@ function Shell({
   return (
     <article
       className={cn(
-        'group relative rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft',
+        'group flex rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft',
         className,
       )}
     >
@@ -51,13 +51,11 @@ function Shell({
         href={href}
         target="_blank"
         rel="noreferrer noopener"
-        className="focus-ring block rounded-lg p-4 pb-10"
+        className="focus-ring min-w-0 flex-1 rounded-l-lg p-4"
       >
         {children}
       </a>
-      <span className="absolute bottom-2 right-2">
-        <ShareButton url={href} title={title} iconOnly />
-      </span>
+      <ShareRail url={href} title={title} />
     </article>
   );
 }
@@ -177,8 +175,8 @@ function VideoCard({ item }: { item: ExternalItem }) {
   const views = numberMeta(item.metadata, 'views');
 
   return (
-    <article className="group relative overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft">
-      <a href={item.url} target="_blank" rel="noreferrer noopener" className="focus-ring block pb-10">
+    <article className="group flex overflow-hidden rounded-lg border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft">
+      <a href={item.url} target="_blank" rel="noreferrer noopener" className="focus-ring min-w-0 flex-1">
         {item.imageUrl && !failed ? (
           <div className="relative aspect-video w-full overflow-hidden bg-raised">
             <img
@@ -199,7 +197,7 @@ function VideoCard({ item }: { item: ExternalItem }) {
             <Play size={20} className="text-subtle" aria-hidden="true" />
           </div>
         )}
-        <div className="p-3.5 pb-0">
+        <div className="p-3.5">
           <h3 className="line-clamp-2 text-[13.5px] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
             {item.title}
           </h3>
@@ -209,9 +207,7 @@ function VideoCard({ item }: { item: ExternalItem }) {
           </p>
         </div>
       </a>
-      <span className="absolute bottom-2 right-2">
-        <ShareButton url={item.url} title={item.title} iconOnly />
-      </span>
+      <ShareRail url={item.url} title={item.title} />
     </article>
   );
 }

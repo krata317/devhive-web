@@ -13,11 +13,11 @@ export function Logo({
     <Link
       to="/"
       aria-label="DevHive home"
-      className={cn('focus-ring inline-flex items-center gap-2.5 rounded-md', className)}
+      className={cn('focus-ring group inline-flex items-center gap-2.5 rounded-md', className)}
     >
-      <BugMark className="h-7 w-7 shrink-0 text-ink" />
+      <BugMark className="shrink-0" />
       {showWordmark ? (
-        <span className="font-serif text-[21px] leading-none tracking-[-0.02em] text-ink">
+        <span className="font-serif text-[26px] leading-none tracking-[-0.03em] text-ink">
           DevHive
         </span>
       ) : null}

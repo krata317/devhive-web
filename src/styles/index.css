@@ -31,6 +31,14 @@
   --accent-2: 31 111 92;
   --accent-2-ink: 255 255 255;
 
+  /* The brand mark is fixed ember regardless of the reader's accent choice. */
+  --mark-1: 251 143 73;
+  --mark-2: 208 82 27;
+  --mark-3: 124 34 7;
+  --mark-cream: 249 207 178;
+  --mark-face: 255 244 234;
+  --mark-pupil: 87 26 5;
+
   --radius-card: 1.125rem;
 }
 
@@ -55,6 +63,14 @@
   --accent-soft: 255 122 77;
   --accent-2: 94 234 212;
   --accent-2-ink: 6 26 22;
+
+  /* Lifted so the mark keeps its shape against a near-black canvas. */
+  --mark-1: 255 158 98;
+  --mark-2: 224 100 40;
+  --mark-3: 158 52 14;
+  --mark-cream: 255 214 188;
+  --mark-face: 255 247 241;
+  --mark-pupil: 61 17 3;
 }
 
 [data-accent='ember'] {

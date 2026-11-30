@@ -4,7 +4,7 @@ import type { ExternalItem } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { formatDate, formatDuration } from '@/lib/format';
 import { numberMeta, stringMeta } from '@/lib/sections';
-import { ShareButton } from '@/components/share/ShareButton';
+import { ShareRail } from '@/components/share/ShareRail';
 
 /**
  * Artwork fallback for an episode that has no picture. The microphone is a static SVG asset,
@@ -36,7 +36,7 @@ export function PodcastCard({ item }: { item: ExternalItem }) {
   return (
     <article
       className={cn(
-        'group relative rounded-lg border border-line bg-surface',
+        'group flex rounded-lg border border-line bg-surface',
         'transition-[border-color,box-shadow,transform] duration-200 ease-out',
         'hover:-translate-y-0.5 hover:border-lineStrong hover:shadow-soft',
       )}
@@ -45,7 +45,7 @@ export function PodcastCard({ item }: { item: ExternalItem }) {
         href={item.url}
         target="_blank"
         rel="noreferrer noopener"
-        className="focus-ring flex gap-3.5 rounded-lg p-3.5 pb-10"
+        className="focus-ring flex min-w-0 flex-1 gap-3.5 rounded-l-lg p-3.5"
       >
         <div className="h-[74px] w-[74px] shrink-0 overflow-hidden rounded-md border border-line bg-raised">
           {showArtwork ? (
@@ -85,9 +85,7 @@ export function PodcastCard({ item }: { item: ExternalItem }) {
         </div>
       </a>
 
-      <span className="absolute bottom-2 right-2">
-        <ShareButton url={item.url} title={item.title} iconOnly />
-      </span>
+      <ShareRail url={item.url} title={item.title} />
     </article>
   );
 }

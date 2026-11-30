@@ -14,7 +14,10 @@ export function useContentTab(
   const query = options.q?.trim() ?? '';
   return useQuery({
     queryKey: queryKeys.contentTab(tab, query),
-    queryFn: ({ signal }) => contentApi.tab(tab, { q: query || undefined, signal }),
+    // `preview` is a layout choice: the tab page leaves it unset so the server's per-tab
+    // default applies, and a denser surface can ask for a different number.
+    queryFn: ({ signal }) =>
+      contentApi.tab(tab, { q: query || undefined, preview: options.preview, signal }),
     staleTime: 60_000,
     enabled: options.enabled ?? true,
     placeholderData: (previous) => previous,

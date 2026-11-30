@@ -53,7 +53,9 @@ function PublicHeader() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Logo />
 
-        <nav aria-label="Sections" className="hidden items-center gap-0.5 md:flex">
+        {/* The bottom tab bar covers navigation below `lg`, so the header links only appear
+            once there is room for the wordmark, the links and the account actions together. */}
+        <nav aria-label="Sections" className="hidden items-center gap-0.5 lg:flex">
           {NAV.map((item) => (
             <NavLink
               key={item.to}

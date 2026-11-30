@@ -166,6 +166,14 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
           >
             <User size={14} className="text-subtle" /> View profile
           </Link>
+          <Link
+            to="/settings"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-raised"
+          >
+            <Settings size={14} className="text-subtle" /> Settings
+          </Link>
           <div className="my-1 h-px bg-line" />
           <button
             type="button"
@@ -186,11 +194,11 @@ function AccountMenu({ collapsed }: { collapsed: boolean }) {
         aria-label="Account menu"
         data-tooltip={collapsed ? user.displayName : undefined}
         className={cn(
-          'focus-ring flex w-full items-center gap-2.5 rounded-xl border border-line bg-surface p-2 text-left shadow-soft transition-colors hover:border-lineStrong hover:bg-raised',
-          collapsed && 'justify-center p-1.5',
+          'focus-ring flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-raised/70',
+          collapsed && 'justify-center p-1',
         )}
       >
-        <Avatar src={user.avatarUrl} name={user.displayName} size="sm" ring />
+        <Avatar src={user.avatarUrl} name={user.displayName} size="sm" />
         {!collapsed ? (
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[13px] font-semibold leading-tight text-ink">
@@ -242,9 +250,8 @@ export function Sidebar({
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           data-tooltip={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           className={cn(
-            'focus-ring inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
-            'border border-line bg-surface text-muted shadow-soft',
-            'transition-all duration-150 ease-out hover:border-lineStrong hover:bg-raised hover:text-ink active:scale-95',
+            'focus-ring inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md',
+            'text-subtle transition-colors hover:bg-raised hover:text-ink active:scale-95',
           )}
         >
           {collapsed ? (
@@ -278,7 +285,7 @@ export function Sidebar({
 
       <div className="mt-auto space-y-3 pt-6">
         {!isAuthenticated && !collapsed ? (
-          <div className="rounded-2xl border border-line bg-raised/50 p-3.5">
+          <div className="rounded-xl border border-line bg-raised/50 p-3.5">
             <p className="font-serif text-[15px] leading-tight text-ink">Pull up a chair.</p>
             <p className="mt-1 text-[12px] leading-relaxed text-muted">
               Join to post, reply and follow the people building alongside you.

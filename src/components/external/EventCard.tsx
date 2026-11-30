@@ -10,7 +10,7 @@ import {
 } from '@/lib/format';
 import { platformLabel, stringListMeta, stringMeta } from '@/lib/sections';
 import { Badge } from '@/components/ui/feedback';
-import { ShareButton } from '@/components/share/ShareButton';
+import { ShareRail } from '@/components/share/ShareRail';
 
 export type EventStatus = 'ongoing' | 'upcoming' | 'undated';
 
@@ -44,7 +44,7 @@ export function EventCard({ item, section }: { item: ExternalItem; section?: str
   return (
     <article
       className={cn(
-        'group relative rounded-xl border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft',
+        'group flex rounded-xl border border-line bg-surface transition-[border-color,box-shadow] hover:border-lineStrong hover:shadow-soft',
         (status === 'ongoing' || deadline) && 'border-l-[3px] border-l-accent',
       )}
     >
@@ -52,7 +52,7 @@ export function EventCard({ item, section }: { item: ExternalItem; section?: str
         href={item.url}
         target="_blank"
         rel="noreferrer noopener"
-        className="focus-ring grid grid-cols-[56px_1fr] gap-4 rounded-xl p-4 pb-10 sm:grid-cols-[64px_1fr] sm:p-5 sm:pb-11"
+        className="focus-ring grid min-w-0 flex-1 grid-cols-[56px_1fr] gap-4 rounded-l-xl p-4 sm:grid-cols-[64px_1fr] sm:p-5"
       >
         {item.startsAt ? (
           <div
@@ -121,9 +121,7 @@ export function EventCard({ item, section }: { item: ExternalItem; section?: str
         </div>
       </a>
 
-      <span className="absolute bottom-3 right-3">
-        <ShareButton url={item.url} title={item.title} iconOnly />
-      </span>
+      <ShareRail url={item.url} title={item.title} />
     </article>
   );
 }

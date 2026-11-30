@@ -44,15 +44,19 @@ export function ContentTabPage({ tab }: { tab: ContentTabSlug }) {
 
   if (!definition) return null;
 
+  // The API owns the tab copy. The local definition is only the first-paint fallback.
+  const label = content.data?.tab.label ?? definition.label;
+  const description = content.data?.tab.description ?? definition.description;
+
   return (
     <div className="space-y-6">
-      <PageHeader title={definition.label} description={definition.description} />
+      <PageHeader title={label} description={description} />
 
       <SearchField
         value={query}
         onChange={setQuery}
-        label={`Search titles in ${definition.label}`}
-        placeholder={`Search titles in ${definition.label}`}
+        label={`Search titles in ${label}`}
+        placeholder={`Search titles in ${label}`}
         busy={content.isFetching && searching}
       />
 
@@ -73,11 +77,9 @@ export function ContentTabPage({ tab }: { tab: ContentTabSlug }) {
         />
       ) : null}
 
-      {searching && !content.isLoading && !content.isError ? (
+      {searching && matches > 0 && !content.isLoading && !content.isError ? (
         <p className="text-[12px] text-muted" aria-live="polite">
-          {matches === 0
-            ? `No titles match “${search}”.`
-            : `${matches} ${matches === 1 ? 'match' : 'matches'} for “${search}”.`}
+          {matches} {matches === 1 ? 'match' : 'matches'} for “{search}”.
         </p>
       ) : null}
 
